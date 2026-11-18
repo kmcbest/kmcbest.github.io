@@ -3210,6 +3210,33 @@
             box-shadow: 0 0 14px rgba(16, 185, 129, 0.4);
             transform: translateY(-1px);
         }
+        .btn-sync-all-abilities {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(14, 165, 233, 0.4));
+            border: 1px solid rgba(56, 189, 248, 0.55);
+            color: #BAE6FD;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+            margin-left: 8px;
+        }
+        .btn-sync-all-abilities:hover {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.4), rgba(14, 165, 233, 0.65));
+            border-color: #38BDF8;
+            color: #FFFFFF;
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+            transform: translateY(-1px);
+        }
+        .btn-sync-all-abilities:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
         .add-bot-modal-content {
             max-width: 920px;
             width: 94%;
@@ -3371,6 +3398,9 @@
                 <span class="logo-badge">SQLite Database Live</span>
                 <button type="button" class="btn-create-bot" onclick="openAddBotModal()" title="新建并录入新机器人">
                     <span style="font-size: 14px; margin-right: 4px;">➕</span>新建机器人
+                </button>
+                <button type="button" class="btn-sync-all-abilities" onclick="rebuildAndSyncAllAbilitiesFromCloud(this)" title="全量从云端 81 位角色档案聚合最新技能总库，刷新自动匹配与复制库">
+                    <span style="font-size: 13px; margin-right: 4px;">🔄</span>全量同步技能库
                 </button>
             </div>
             <div class="controls-bar">
@@ -6353,6 +6383,9 @@
         }
 
         function closeCharModal() {
+            if (typeof triggerSyncAllAbilitiesToCloud === 'function') {
+                triggerSyncAllAbilitiesToCloud(true);
+            }
             document.getElementById('charModal').classList.remove('active');
         }
 
@@ -7407,9 +7440,10 @@
         let gLoadingAllAbilitiesPromise = null;
 
         let gSyncAllAbilitiesTimer = null;
-        function triggerSyncAllAbilitiesToCloud() {
+        function triggerSyncAllAbilitiesToCloud(immediate = false) {
             if (gSyncAllAbilitiesTimer) clearTimeout(gSyncAllAbilitiesTimer);
-            gSyncAllAbilitiesTimer = setTimeout(async () => {
+            const syncFn = async () => {
+                gSyncAllAbilitiesTimer = null;
                 if (!gAllAbilitiesData || !gAllAbilitiesData.bots) return;
                 try {
                     const bots = gAllAbilitiesData.bots;
@@ -7428,7 +7462,95 @@
                 } catch (e) {
                     console.warn("[Cloud Sync] Failed to sync tftf:all_abilities to Upstash:", e);
                 }
-            }, 1200);
+            };
+
+            if (immediate) {
+                return syncFn();
+            } else {
+                gSyncAllAbilitiesTimer = setTimeout(syncFn, 1200);
+            }
+        }
+
+        // 全量聚合同步云端所有角色档案至全局技能库
+        async function rebuildAndSyncAllAbilitiesFromCloud(btn = null) {
+            const origHtml = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = `<span style="font-size: 13px; margin-right: 4px;">⏳</span>正在聚合同步...`;
+            }
+            showToast("正在从云端角色档案全量聚合最新技能库...", 3000);
+
+            try {
+                if (!gOverviewData || !Array.isArray(gOverviewData.characters)) {
+                    throw new Error("角色概览数据未就绪");
+                }
+
+                const characters = gOverviewData.characters;
+                const charKeys = characters.map(c => 'tftf:char:' + c.bot_id);
+                const chunkSize = 25;
+                const allBots = {};
+                let totalAbilities = 0;
+
+                for (let i = 0; i < charKeys.length; i += chunkSize) {
+                    const chunk = charKeys.slice(i, i + chunkSize);
+                    const cmds = chunk.map(k => ["GET", k]);
+                    const results = await kvPipeline(cmds);
+                    if (results && Array.isArray(results)) {
+                        chunk.forEach((k, idx) => {
+                            const resObj = results[idx];
+                            if (resObj && resObj.result) {
+                                const val = typeof resObj.result === 'string' ? JSON.parse(resObj.result) : resObj.result;
+                                const bId = k.replace('tftf:char:', '');
+                                if (val) {
+                                    allBots[bId] = val;
+                                    if (Array.isArray(val.abilities)) {
+                                        totalAbilities += val.abilities.length;
+                                    }
+                                }
+                            }
+                        });
+                    }
+                }
+
+                const botCount = Object.keys(allBots).length;
+                if (botCount === 0) {
+                    throw new Error("未能从云端获取角色档案，同步中止");
+                }
+
+                gAllAbilitiesData = {
+                    status: "success",
+                    total_bots: botCount,
+                    total_abilities: totalAbilities,
+                    bots: allBots
+                };
+                gAllBotsData = allBots;
+
+                buildUniqueAbilityTemplates();
+                computeAllBotAbilityStats(allBots);
+                updateImplementedSummary();
+
+                // Persist full aggregate to cloud
+                await Promise.all([
+                    kvSet('tftf:all_abilities', gAllAbilitiesData),
+                    (() => {
+                        gOverviewData.total_abilities = totalAbilities;
+                        return kvSet('tftf:overview', gOverviewData);
+                    })()
+                ]);
+
+                const statAb = document.getElementById('statTotalAbilities');
+                if (statAb) statAb.innerText = `${totalAbilities.toLocaleString()} 条`;
+
+                showToast(`✅ 全量聚合同步完成！已更新 ${botCount} 位角色、共 ${totalAbilities} 条技能入库！`);
+            } catch (err) {
+                console.error("Rebuild all abilities failed:", err);
+                alert("聚合同步失败: " + err.message);
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = origHtml;
+                }
+            }
         }
 
         // 实时增量更新全局技能模板库 (使刚写好/修改/删除的技能立即能在“新建能力”匹配库中检索到并持久化至云端)
@@ -7888,29 +8010,42 @@
             // Re-render bot list to reflect active state
             renderCopyFromBotList();
 
-            // Load bot abilities
-            let botData = null;
-            if (gAllAbilitiesData && gAllAbilitiesData.bots && gAllAbilitiesData.bots[bid]) {
-                botData = gAllAbilitiesData.bots[bid];
-            } else {
-                try {
-                    botData = await fetchCharacterData(bid);
-                    if (botData && gAllAbilitiesData && gAllAbilitiesData.bots) {
-                        gAllAbilitiesData.bots[bid] = botData;
-                    }
-                } catch (e) {
-                    console.error("Failed to load source bot data:", e);
-                }
-            }
-
+            // 1. 先用本地缓存即时渲染，保证界面零卡顿
+            let botData = (gAllAbilitiesData && gAllAbilitiesData.bots && gAllAbilitiesData.bots[bid]) || null;
             const srcBotTitle = document.getElementById('copyFromSourceBotTitle');
             if (srcBotTitle) {
                 const name = (botData && (botData.name_zh || botData.name_en)) || bid;
                 srcBotTitle.innerText = `来自【${name}】的技能`;
             }
+            if (botData) {
+                renderCopyFromAbilitiesList(botData);
+                updateCopyFromUI();
+            }
 
-            renderCopyFromAbilitiesList(botData);
-            updateCopyFromUI();
+            // 2. 并行拉取云端 tftf:char:{bid} 最真实最新档案，杜绝使用过时缓存
+            try {
+                const freshData = await fetchCharacterData(bid);
+                if (freshData && freshData.abilities && gCopyFromSelectedBotId === bid) {
+                    botData = freshData;
+                    if (!gAllAbilitiesData) gAllAbilitiesData = { bots: {} };
+                    if (!gAllAbilitiesData.bots) gAllAbilitiesData.bots = {};
+                    gAllAbilitiesData.bots[bid] = freshData;
+                    if (gAllBotsData) gAllBotsData[bid] = freshData;
+                    buildUniqueAbilityTemplates();
+                    if (srcBotTitle) {
+                        const name = (botData.name_zh || botData.name_en) || bid;
+                        srcBotTitle.innerText = `来自【${name}】的技能`;
+                    }
+                    renderCopyFromAbilitiesList(freshData);
+                    updateCopyFromUI();
+                }
+            } catch (e) {
+                console.warn("Failed to refresh live source bot data:", e);
+                if (!botData) {
+                    renderCopyFromAbilitiesList(null);
+                    updateCopyFromUI();
+                }
+            }
         }
 
         function filterCopyFromAbilities(query) {
@@ -9539,6 +9674,35 @@
                 btn.innerHTML = '<span>💾 确认录入并同步至云端</span>';
             }
         }
+
+        // 页面卸载或刷新前强制落盘未保存的全局技能库
+        window.addEventListener('beforeunload', () => {
+            if (gSyncAllAbilitiesTimer) {
+                clearTimeout(gSyncAllAbilitiesTimer);
+                if (gAllAbilitiesData && gAllAbilitiesData.bots) {
+                    try {
+                        const bots = gAllAbilitiesData.bots;
+                        let totalBots = 0;
+                        let totalAbilities = 0;
+                        for (const bid in bots) {
+                            totalBots++;
+                            if (Array.isArray(bots[bid].abilities)) totalAbilities += bots[bid].abilities.length;
+                        }
+                        gAllAbilitiesData.total_bots = totalBots;
+                        gAllAbilitiesData.total_abilities = totalAbilities;
+                        fetch(`${UPSTASH.url}/set/tftf%3Aall_abilities`, {
+                            method: 'POST',
+                            headers: {
+                                'Authorization': `Bearer ${UPSTASH.token}`,
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(gAllAbilitiesData),
+                            keepalive: true
+                        });
+                    } catch (e) {}
+                }
+            }
+        });
 
     </script>
 </body>

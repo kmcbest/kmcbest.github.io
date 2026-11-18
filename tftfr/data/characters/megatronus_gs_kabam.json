@@ -20,7 +20,7 @@
   "note": "十三元祖 震天尊",
   "pua_faction_icon": "E133",
   "pua_class_icon": "",
-  "updated_at": "2026-11-03 07:54:00",
+  "updated_at": "2026-11-09 08:19:06",
   "hp": 35206,
   "attack": 2375,
   "rating": 11520,
@@ -245,6 +245,18 @@
       "pua_icon": "E607",
       "status": "unimplemented",
       "sort_order": 17
+    },
+    {
+      "id": 1793029715909,
+      "bot_id": "megatronus_gs_kabam",
+      "category": "signature",
+      "title_zh": "顺从遗迹",
+      "title_en": "Relic of Obedience",
+      "desc_zh": "全程降低对手20%增益和减益的强度  // 比如对方获得50%的护甲增益，变成40%，对方向震天尊施加攻击力100%的流血，变成80%，全场有效，无图标\n每次充满1格能量，有65%的概率向对手施加顺从遗迹，阻止对方得到增益和施加减益，持续7秒。 //激活时红图标出现在对方侧，红字跳“顺从遗迹”。",
+      "desc_en": "",
+      "pua_icon": "E91A",
+      "status": "priority",
+      "sort_order": 18
     }
   ]
 }

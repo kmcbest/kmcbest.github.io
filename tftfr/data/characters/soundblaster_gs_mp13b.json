@@ -20,7 +20,7 @@
   "note": "经典G1 战术系",
   "pua_faction_icon": "E133",
   "pua_class_icon": "",
-  "updated_at": "2026-11-02 08:40:35",
+  "updated_at": "2026-11-03 13:30:57",
   "hp": 29910,
   "attack": 2375,
   "rating": 10390,
@@ -63,7 +63,7 @@
       "raw_data_json": "",
       "sort_order": 6,
       "synergy_bots": [],
-      "status": "unimplemented"
+      "status": "priority"
     },
     {
       "id": 3366,
@@ -77,7 +77,7 @@
       "raw_data_json": "",
       "sort_order": 14,
       "synergy_bots": [],
-      "status": "unimplemented"
+      "status": "priority"
     },
     {
       "id": 3370,

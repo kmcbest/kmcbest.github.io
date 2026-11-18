@@ -20,7 +20,7 @@
   "note": "经典G1 爆破系",
   "pua_faction_icon": "E133",
   "pua_class_icon": "",
-  "updated_at": "2026-11-03 07:50:48",
+  "updated_at": "2026-11-09 08:13:46",
   "hp": 33025,
   "attack": 2237,
   "rating": 10822,
@@ -55,15 +55,15 @@
       "id": 3238,
       "bot_id": "ramjet_gs_deluxe2008",
       "category": "signature",
-      "title_zh": "势头",
+      "title_zh": "冲量",
       "title_en": "Momentum",
-      "desc_zh": "冲压发动机在撞击对手后产生动力。\n\n冲压发动机有 {{var_4}} 几率获得永久特殊奖励增益，每个增益可增加 {{var_5}} 的特殊技伤害。对于他身上已有的每个特殊奖励增益，获得增益的机会会增加 {{var_6}}。 [最多 10 个 Buffs] 每激活一个特殊奖励 Buff，他自己的眩晕效果就会更快 {{var_7}}。\n\n+{{var_8}} 每级",
+      "desc_zh": "重击命中对手有50%的概率获得1层永久特殊伤害增益，提升10%的特殊技伤害，最大叠加10层。//橙色图标\n每层已有的特殊伤害增益为下次重击命中提升5%的概率。\n每层特殊伤害增益缩短喷气机自己受到的眩晕减益的过期时间10%。",
       "desc_en": "Momentum\nRamjet builds momentum after ramming opponents.\nRamjet has a {{var_4}} chance to gain a permanent Special Bonus Buff that increases Special Attack Damage by {{var_5}} each. The chance to gain the Buff increases by {{var_6}} for each Special Bonus Buff already on him. [Max 10 Buffs] Stuns on himself expire {{var_7}} faster for each active Special Bonus Buff.\n+{{var_8}} per level",
-      "pua_icon": "",
+      "pua_icon": "E41C",
       "raw_data_json": "",
       "sort_order": 7,
       "synergy_bots": [],
-      "status": "unimplemented"
+      "status": "priority"
     },
     {
       "id": 3242,
@@ -268,6 +268,42 @@
       "pua_icon": "E915",
       "status": "unimplemented",
       "sort_order": 17
+    },
+    {
+      "id": 3258,
+      "bot_id": "ramjet_gs_deluxe2008",
+      "category": "passive",
+      "title_zh": "天然护甲",
+      "title_en": "Permanent Armor",
+      "desc_zh": "+10%的永久护甲增益，无图标，不可被破甲移除",
+      "desc_en": "This bot’s naturally tough Cybertronian exterior provides a permanent {{var_8}} passive Armor Buff.",
+      "pua_icon": "",
+      "status": "priority",
+      "sort_order": 18
+    },
+    {
+      "id": 3259,
+      "bot_id": "ramjet_gs_deluxe2008",
+      "category": "sp2",
+      "title_zh": "眩晕",
+      "title_en": "Stun",
+      "desc_zh": "最后1击80%的概率造成眩晕，持续3.5秒",
+      "desc_en": "Temporarily paralyzes the target, preventing all actions.",
+      "pua_icon": "E605",
+      "status": "priority",
+      "sort_order": 19
+    },
+    {
+      "id": 3260,
+      "bot_id": "ramjet_gs_deluxe2008",
+      "category": "sp3",
+      "title_zh": "抗性减益",
+      "title_en": "Resistance Debuff",
+      "desc_zh": "技能结束后施加1层25%的抗性减益，持续30秒//红色图标，对手侧",
+      "desc_en": "Resistance Debuff 4",
+      "pua_icon": "E60A",
+      "status": "priority",
+      "sort_order": 20
     }
   ]
 }

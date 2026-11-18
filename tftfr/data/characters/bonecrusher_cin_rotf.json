@@ -20,7 +20,7 @@
   "note": "真人电影2·卷土重来",
   "pua_faction_icon": "E135",
   "pua_class_icon": "",
-  "updated_at": "2026-11-02 15:29:14",
+  "updated_at": "2026-11-06 16:57:57",
   "hp": 31468,
   "attack": 2398,
   "rating": 10815,
@@ -71,13 +71,13 @@
       "category": "signature",
       "title_zh": "纯粹的仇恨",
       "title_en": "Pure Hate",
-      "desc_zh": "对手流血会加剧碎骨者的仇恨，提高他的攻击力和力量值，同时降低对手的攻击力和力量值。\n\n被动：流血的对手会加剧碎骨者的仇恨，每层流血都会将他的攻击力提高 {{var_10}}，将功率提高 {{var_11}}。对手的攻击力和力量值减少相同的量。\n\n+ 每级大约 {{var_12}}。",
+      "desc_zh": "对手身上每多一层流血，碎骨魔得到一个16%的攻击增益和30%的能量功率增益，对方得到16%的攻击减益和30%的能量功率减益\n//解释：在流血的同时马上给碎骨魔这边加橙色的e406和紫色的e608，给对方加红色的e406和红色的e608，倒计时和这1层流血的时间相同",
       "desc_en": "Pure Hate\nBleeding opponents fuel Bonecrusher's hatred, raising his Attack and Power Rate while reducing the opponent's.\nPassive: Bleeding opponents fuel Bonecrusher's hatred, raising his Attack by {{var_10}} and Power Rate by {{var_11}} per stack of Bleed. Opponent's Attack and Power Rate are reduced by the same amount.\n+ about {{var_12}} per level.",
       "pua_icon": "",
       "raw_data_json": "",
       "sort_order": 6,
       "synergy_bots": [],
-      "status": "unimplemented"
+      "status": "priority"
     },
     {
       "id": 2963,
@@ -236,6 +236,30 @@
       "pua_icon": "E401",
       "status": "unimplemented",
       "sort_order": 15
+    },
+    {
+      "id": 2974,
+      "bot_id": "bonecrusher_cin_rotf",
+      "category": "passive",
+      "title_zh": "规避克制",
+      "title_en": "Anti Evade",
+      "desc_zh": "每1层流血降低对方25%的规避概率  //在流血的同时马上给对方加红色的E92A，倒计时和这1层流血的时间相同",
+      "desc_en": "",
+      "pua_icon": "E92A",
+      "status": "priority",
+      "sort_order": 15
+    },
+    {
+      "id": 2975,
+      "bot_id": "bonecrusher_cin_rotf",
+      "category": "passive",
+      "title_zh": "暴击几率",
+      "title_en": "Crit Rate",
+      "desc_zh": "对方发动特殊技时，碎骨魔立即得到1层暴击几率增益，提升重击和所有特殊攻击的暴击率22%，持续8秒。",
+      "desc_en": "",
+      "pua_icon": "0xe40d",
+      "status": "priority",
+      "sort_order": 16
     }
   ]
 }

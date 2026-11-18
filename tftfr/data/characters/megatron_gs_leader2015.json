@@ -20,15 +20,15 @@
   "note": "经典G1 战术系",
   "pua_faction_icon": "E133",
   "pua_class_icon": "",
-  "updated_at": "2026-11-02 08:50:14",
+  "updated_at": "2026-11-03 13:34:02",
   "hp": 30845,
   "attack": 2421,
   "rating": 10989,
-  "sp1_name_zh": "能量粉碎",
+  "sp1_name_zh": "能量晶体碰撞",
   "sp1_name_en": "Energon Crush",
   "sp2_name_zh": "原子弹头",
   "sp2_name_en": "Atomic Slug",
-  "sp3_name_zh": "太简单了",
+  "sp3_name_zh": "小菜一碟",
   "sp3_name_en": "All Too Easy",
   "effective_crit_chance": 0.14,
   "effective_crit_damage": 1.5,
@@ -207,7 +207,7 @@
       "id": 3137,
       "title_zh": "破甲",
       "title_en": "Armor Break",
-      "desc_zh": "100%的概率施加38%的破甲，持续10秒。",
+      "desc_zh": "移除对手身上的护甲并100%的概率施加38%的破甲，持续10秒。",
       "desc_en": "Gavel Crush - When the hammer strikes, judgment has been made.",
       "pua_icon": "0xe516",
       "status": "implemented",
@@ -275,6 +275,18 @@
       "pua_icon": "E910",
       "status": "unimplemented",
       "sort_order": 17
+    },
+    {
+      "id": 3143,
+      "bot_id": "megatron_gs_leader2015",
+      "category": "passive",
+      "title_zh": "近战刷新",
+      "title_en": "Melee Refresh",
+      "desc_zh": "用M2击中对手会刷对方身上所有减益的倒计时。",
+      "desc_en": "Successful melee hits refresh all Melee Buffs on Thundercracker.",
+      "pua_icon": "",
+      "status": "priority",
+      "sort_order": 18
     }
   ]
 }

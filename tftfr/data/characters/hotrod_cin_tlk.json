@@ -20,7 +20,7 @@
   "note": "真人电影5·最后的骑士",
   "pua_faction_icon": "E134",
   "pua_class_icon": "",
-  "updated_at": "2026-11-02 15:28:15",
+  "updated_at": "2026-11-06 16:48:45",
   "hp": 30222,
   "attack": 2445,
   "rating": 10942,
@@ -43,13 +43,13 @@
       "category": "passive",
       "title_zh": "减速",
       "title_en": "Deceleration",
-      "desc_zh": "远程攻击命中或被防御时，有60%的概率施加减速，持续3.2秒。",
+      "desc_zh": "远程攻击命中或被防御时，有60%的概率施加减速，持续3.2秒。\n减速状态下的对手无法触发任何规避\n每层减速减益降低对手37.5%的能量功率   // 用例：挂3层减益就无法通过攻击获得能量了",
       "desc_en": "Ranged Attacks",
       "pua_icon": "E952",
       "raw_data_json": "",
       "sort_order": 2,
       "synergy_bots": [],
-      "status": "unimplemented"
+      "status": "priority"
     },
     {
       "id": 2550,
@@ -69,27 +69,13 @@
       "id": 2552,
       "bot_id": "hotrod_cin_tlk",
       "category": "signature",
-      "title_zh": "加速 - 成功连接特殊技会使 Hot Rod 的引擎超频，暂时增加他的攻击能量流和躲避远程攻击。",
-      "title_en": "Acceleration - Successfully connecting with a Special Attack overclocks Hot Rod’s engines, temporarily increasing his Power Flow on attacks and Evading Ranged Attacks.",
-      "desc_zh": "特殊技：超频 Hot Rod 的引擎，增加 {{var_8}} 对 {{var_9}} 攻击的功率流。此外，当加速处于活动状态时，Hot Rod 有 {{var_10}} 几率躲避远程攻击。\n\n每级 +{{var_11}}",
+      "title_zh": "加速",
+      "title_en": "Acceleration",
+      "desc_zh": "任意特殊技发动瞬间：热破的引擎超频运转，所有攻击的能量功率增加120%，持续7秒。\n在此期间，热破有30的几率规避远程攻击。 //紫色的E952图标和绿色的e518图标同时出现在热破侧",
       "desc_en": "Acceleration - Successfully connecting with a Special Attack overclocks Hot Rod’s engines, temporarily increasing his Power Flow on attacks and Evading Ranged Attacks.\nSpecial Attacks: Overclocks Hot Rod’s engines, increasing his Power Flow on attacks by {{var_8}} for {{var_9}}. Additionally, while Acceleration is active, Hot Rod has a {{var_10}} chance to Evade Ranged Attacks.\n+{{var_11}} per level",
-      "pua_icon": "",
+      "pua_icon": "E952",
       "raw_data_json": "",
       "sort_order": 10,
-      "synergy_bots": [],
-      "status": "unimplemented"
-    },
-    {
-      "id": 2553,
-      "bot_id": "hotrod_cin_tlk",
-      "category": "sp1",
-      "title_zh": "惩罚性旋转",
-      "title_en": "Punishing Pirouette",
-      "desc_zh": "一阵空中踢击将对手击倒。",
-      "desc_en": "Punishing Pirouette - A flurry of aerial kicks to knockdown the opponent.",
-      "pua_icon": "",
-      "raw_data_json": "",
-      "sort_order": 11,
       "synergy_bots": [],
       "status": "unimplemented"
     },
@@ -180,22 +166,10 @@
       "status": "unimplemented"
     },
     {
-      "id": 2562,
-      "bot_id": "hotrod_cin_tlk",
-      "category": "passive",
-      "title_zh": "能量功率减益",
-      "title_en": "Power Rate Debuff",
-      "desc_zh": "减速中的对方无法规避\n每层减速降低对手能量功率27.2%",
-      "desc_en": "",
-      "pua_icon": "E606",
-      "status": "priority",
-      "sort_order": 21
-    },
-    {
       "id": 2563,
       "title_zh": "减速",
       "title_en": "Deceleration",
-      "desc_zh": "远程攻击命中或被防御时，有60%的概率施加减速，持续3.2秒。",
+      "desc_zh": "最后1击命中时施加减速，持续8秒。",
       "desc_en": "Ranged Attacks",
       "pua_icon": "E952",
       "status": "priority",
@@ -208,7 +182,7 @@
       "id": 2564,
       "title_zh": "减速",
       "title_en": "Deceleration",
-      "desc_zh": "远程攻击命中或被防御时，有60%的概率施加减速，持续3.2秒。",
+      "desc_zh": "最后1击命中时施加减速，持续23.6秒。",
       "desc_en": "Ranged Attacks",
       "pua_icon": "E952",
       "status": "priority",
@@ -240,6 +214,42 @@
       "pua_icon": "E40D",
       "status": "unimplemented",
       "sort_order": 15
+    },
+    {
+      "id": 2567,
+      "bot_id": "hotrod_cin_tlk",
+      "category": "passive",
+      "title_zh": "暴击几率增益",
+      "title_en": "Crit Rate Buff",
+      "desc_zh": "成功施加1层减速，热破自己获得1层暴击几率增益，提升18%的暴击几率，持续2.8秒，可叠加。",
+      "desc_en": "Sidestepping:",
+      "pua_icon": "0xe40d",
+      "status": "priority",
+      "sort_order": 16
+    },
+    {
+      "id": 2568,
+      "bot_id": "hotrod_cin_tlk",
+      "category": "passive",
+      "title_zh": "眩晕",
+      "title_en": "Stun",
+      "desc_zh": "重击命中有40%的概率眩晕，持续1.2秒",
+      "desc_en": "{{var_14}} chance for each Melee Buff on Tantrum to inflict Burn, dealing heat damage equal to {{var_15}} of Attack Rating over {{var_16}}.",
+      "pua_icon": "E605",
+      "status": "priority",
+      "sort_order": 16
+    },
+    {
+      "id": 2569,
+      "bot_id": "hotrod_cin_tlk",
+      "category": "sp1",
+      "title_zh": "暴击伤害",
+      "title_en": "Crit Damage",
+      "desc_zh": "有76%的概率获得暴击伤害增益，增加75%的暴击伤害，持续4秒//黄图标",
+      "desc_en": "{{var_13}} chance to Stun for {{var_14}}.",
+      "pua_icon": "E906",
+      "status": "priority",
+      "sort_order": 17
     }
   ]
 }

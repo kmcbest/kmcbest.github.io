@@ -20,7 +20,7 @@
   "note": "经典G1 爆破系",
   "pua_faction_icon": "E132",
   "pua_class_icon": "",
-  "updated_at": "2026-11-03 07:48:43",
+  "updated_at": "2026-11-09 07:50:59",
   "hp": 32402,
   "attack": 2306,
   "rating": 10009,
@@ -55,15 +55,15 @@
       "id": 3539,
       "bot_id": "cliffjumper_gs_kabam",
       "category": "signature",
-      "title_zh": "脆化粉碎",
-      "title_en": "Glass Shatter",
-      "desc_zh": "暴击命中处于脆化状态的敌人时，有 60% 概率触发玻璃粉碎爆炸，造成巨额真实伤害并击晕对手 2 秒。",
+      "title_zh": "身先士卒",
+      "title_en": "First to Fight",
+      "desc_zh": "如果开局飞过山先击中对方，飞过山获得1层30%的永久暴击几率增益。\n如果开局对方先击中飞过山，飞过山获得1层15%的远程射速增益。\n如果增益被驱散，10秒后又会重新得到。",
       "desc_en": "Critical Hits against Brittle opponents have a 60% chance to trigger Glass Shatter, inflicting massive true damage and 2s Stun.",
       "pua_icon": "",
       "raw_data_json": "{}",
       "sort_order": 3,
       "synergy_bots": [],
-      "status": "unimplemented"
+      "status": "priority"
     },
     {
       "id": 3541,
@@ -71,7 +71,7 @@
       "category": "sp2",
       "title_zh": "无法格挡",
       "title_en": "Unblockable",
-      "desc_zh": "如果对手拥有至少I0个玻璃瓦斯减益，此攻击的最后一击无法格挡。",
+      "desc_zh": "如果对手拥有至少10个玻璃瓦斯减益，此攻击的最后一击无法格挡。",
       "desc_en": "Drifts and emerges firing, with a {{var_3}} chance to Critically hit and gaining +{{var_5}} Attack for {{var_4}} seconds.",
       "pua_icon": "E41F",
       "raw_data_json": "{}",
@@ -198,6 +198,18 @@
       "pua_icon": "E41C",
       "status": "unimplemented",
       "sort_order": 12
+    },
+    {
+      "id": 3552,
+      "bot_id": "cliffjumper_gs_kabam",
+      "category": "sp2",
+      "title_zh": "特殊伤害",
+      "title_en": "Special Damage",
+      "desc_zh": "如果对方至少有3层玻璃瓦斯减益，则本技能内提升20%的特殊技伤害",
+      "desc_en": "Each projectile hit grants a {{var_22}} Melee Buff for {{var_23}}.",
+      "pua_icon": "E41C",
+      "status": "priority",
+      "sort_order": 13
     }
   ]
 }

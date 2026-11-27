@@ -606,6 +606,34 @@
             box-shadow: 0 0 6px rgba(56, 189, 248, 0.5);
         }
 
+        .card-meta-btn {
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: #BAE6FD;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 1px 6px;
+            cursor: pointer;
+            height: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .card-meta-btn:hover {
+            background: rgba(56, 189, 248, 0.3);
+            color: #FFFFFF;
+        }
+
+        .card-meta-btn.staged {
+            background: rgba(16, 185, 129, 0.22);
+            border-color: #10B981;
+            color: #A7F3D0;
+        }
+
         .card-top {
             display: flex;
             align-items: center;
@@ -3673,6 +3701,7 @@
                             <span class="tecnica-icon ability-pua-icon-glyph" id="newAbPuaGlyph">+</span>
                             <span class="ability-pua-hex-sub" id="newAbPuaHex">PUA</span>
                         </div>
+                        <button type="button" id="btnClearNewAbPua" onclick="clearNewAbPuaIcon()" style="display: none; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 6px; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #FCA5A5; font-size: 12px; cursor: pointer;" title="清除已选 PUA 图标">✕ 清除图标</button>
                         <span style="font-size: 12px; color: var(--text-sub);">点击左侧方框挑选图标</span>
                     </div>
                     <input type="hidden" id="newAbPuaIconVal" value="">
@@ -5838,11 +5867,12 @@
                     ${!isEditing ? `<span class="badge-edit-hint" title="编辑数值">✎</span>` : ''}
                 </div>
                 <div class="card-top">
-                    <div class="avatar-frame ${isEditing ? 'editable-avatar' : ''}" ${isEditing ? `onclick="triggerCardAvatarUpload('${bot.bot_id}', event)" title="点击重新上传头像"` : ''}>
+                    <div class="avatar-frame ${isEditing ? 'editable-avatar' : ''}" ${isEditing ? `onclick="triggerCardAvatarUpload('${bot.bot_id}', event, 'small')" title="点击重新上传小头像"` : ''}>
                         <img class="avatar-img" id="cavatar_img_${bot.bot_id}" src="${(isEditing && gEditingCardAvatars[bot.bot_id] && gEditingCardAvatars[bot.bot_id].portrait_url) ? gEditingCardAvatars[bot.bot_id].portrait_url : bot.portrait_url}" decoding="async" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'58\\' height=\\'58\\'><rect width=\\'100%\\' height=\\'100%\\' fill=\\'%23222\\'/><text x=\\'50%\\' y=\\'50%\\' fill=\\'%23666\\' font-size=\\'10\\' text-anchor=\\'middle\\' dy=\\'.3em\\'>TF</text></svg>'">
                         ${isEditing ? `
                             <div class="avatar-edit-overlay"><span>📷</span><span>换头像</span></div>
-                            <input type="file" id="cinput_avatar_${bot.bot_id}" accept="image/*" style="display:none" onclick="event.stopPropagation()" onchange="handleCardAvatarFileChange(event, '${bot.bot_id}')">
+                            <input type="file" id="cinput_avatar_small_${bot.bot_id}" accept="image/*" style="display:none" onclick="event.stopPropagation()" onchange="handleCardAvatarFileChange(event, '${bot.bot_id}', 'small')">
+                            <input type="file" id="cinput_avatar_large_${bot.bot_id}" accept="image/*" style="display:none" onclick="event.stopPropagation()" onchange="handleCardAvatarFileChange(event, '${bot.bot_id}', 'large')">
                         ` : ''}
                     </div>
                     <div class="card-info">
@@ -5865,6 +5895,7 @@
                                     <option value="predacon" ${bot.faction === 'predacon' ? 'selected' : ''}>原始兽</option>
                                     <option value="sharkticon" ${bot.faction === 'sharkticon' ? 'selected' : ''}>饿鲨</option>
                                 </select>
+                                <button type="button" id="cbtn_large_avatar_${bot.bot_id}" class="card-meta-btn ${(gEditingCardAvatars[bot.bot_id] && gEditingCardAvatars[bot.bot_id].portrait_large_url) ? 'staged' : ''}" onclick="triggerCardAvatarUpload('${bot.bot_id}', event, 'large')" title="重新上传大头像 (全息档案卡展示)">${(gEditingCardAvatars[bot.bot_id] && gEditingCardAvatars[bot.bot_id].portrait_large_url) ? '✓ 大头像' : '🖼️ 大头像'}</button>
                             ` : `
                                 <span class="source-tag source-${(bot.source || 'Kabam').toLowerCase()}">${bot.source || 'Kabam'}</span>
                                 <span class="faction-tag" style="background: ${factionObj.color_hex}22; color: ${factionObj.color_hex}; border-color: ${factionObj.color_hex}44;" onclick="openPuaPicker('faction', '${bot.faction}', '${facPua}')" title="点击选择 [${factionObj.name_zh}] 阵营通用图标并保存入库">
@@ -5918,13 +5949,13 @@
 
         const gEditingCardAvatars = {};
 
-        function triggerCardAvatarUpload(botId, event) {
+        function triggerCardAvatarUpload(botId, event, type = 'small') {
             if (event && event.stopPropagation) event.stopPropagation();
-            const inp = document.getElementById(`cinput_avatar_${botId}`);
+            const inp = document.getElementById(`cinput_avatar_${type}_${botId}`);
             if (inp) inp.click();
         }
 
-        function handleCardAvatarFileChange(event, botId) {
+        function handleCardAvatarFileChange(event, botId, type = 'small') {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
 
@@ -5932,26 +5963,34 @@
             reader.onload = function(e) {
                 const img = new Image();
                 img.onload = function() {
-                    const cSmall = document.createElement('canvas');
-                    cSmall.width = 220;
-                    cSmall.height = 220;
-                    cSmall.getContext('2d').drawImage(img, 0, 0, 220, 220);
-                    const smallUrl = cSmall.toDataURL('image/png');
-
-                    const cLarge = document.createElement('canvas');
-                    cLarge.width = 256;
-                    cLarge.height = 256;
-                    cLarge.getContext('2d').drawImage(img, 0, 0, 256, 256);
-                    const largeUrl = cLarge.toDataURL('image/png');
-
-                    gEditingCardAvatars[botId] = {
-                        portrait_url: smallUrl,
-                        portrait_large_url: largeUrl
-                    };
-
-                    const imgEl = document.getElementById(`cavatar_img_${botId}`);
-                    if (imgEl) imgEl.src = smallUrl;
-                    showToast("头像已预览，点击右上角 💾 保存生效");
+                    if (!gEditingCardAvatars[botId]) gEditingCardAvatars[botId] = {};
+                    if (type === 'large') {
+                        const maxDim = 400;
+                        const scale = Math.min(1, maxDim / Math.max(img.width || maxDim, img.height || maxDim));
+                        const w = Math.max(1, Math.round((img.width || 256) * scale));
+                        const h = Math.max(1, Math.round((img.height || 256) * scale));
+                        const cLarge = document.createElement('canvas');
+                        cLarge.width = w;
+                        cLarge.height = h;
+                        cLarge.getContext('2d').drawImage(img, 0, 0, w, h);
+                        gEditingCardAvatars[botId].portrait_large_url = cLarge.toDataURL('image/png');
+                        const btn = document.getElementById(`cbtn_large_avatar_${botId}`);
+                        if (btn) {
+                            btn.classList.add('staged');
+                            btn.innerText = '✓ 大头像';
+                        }
+                        showToast("大头像已就绪，点击右上角 💾 保存生效");
+                    } else {
+                        const cSmall = document.createElement('canvas');
+                        cSmall.width = 220;
+                        cSmall.height = 220;
+                        cSmall.getContext('2d').drawImage(img, 0, 0, 220, 220);
+                        const smallUrl = cSmall.toDataURL('image/png');
+                        gEditingCardAvatars[botId].portrait_url = smallUrl;
+                        const imgEl = document.getElementById(`cavatar_img_${botId}`);
+                        if (imgEl) imgEl.src = smallUrl;
+                        showToast("小头像已预览，点击右上角 💾 保存生效");
+                    }
                 };
                 img.src = e.target.result;
             };
@@ -6024,8 +6063,12 @@
                 }
             }
             if (gEditingCardAvatars[botId]) {
-                payload.portrait_url = gEditingCardAvatars[botId].portrait_url;
-                payload.portrait_large_url = gEditingCardAvatars[botId].portrait_large_url;
+                if (gEditingCardAvatars[botId].portrait_url) {
+                    payload.portrait_url = gEditingCardAvatars[botId].portrait_url;
+                }
+                if (gEditingCardAvatars[botId].portrait_large_url) {
+                    payload.portrait_large_url = gEditingCardAvatars[botId].portrait_large_url;
+                }
             }
 
             if (critEl && critEl.value.trim() !== '') {
@@ -7512,9 +7555,7 @@
                 statusEl.className = 'ability-status-select status-unimplemented';
             }
 
-            document.getElementById('newAbPuaIconVal').value = '';
-            document.getElementById('newAbPuaGlyph').innerText = '+';
-            document.getElementById('newAbPuaHex').innerText = 'PUA';
+            clearNewAbPuaIcon();
 
             const statusRow = document.getElementById('newAbStatusRow');
             if (statusRow) {
@@ -7995,15 +8036,18 @@
             if (descEnInp && tpl.desc_en) descEnInp.value = tpl.desc_en;
 
             if (puaVal && puaGlyph && puaHex) {
+                const clearBtn = document.getElementById('btnClearNewAbPua');
                 if (tpl.pua_icon) {
                     puaVal.value = tpl.pua_icon;
                     const hexVal = parseInt(tpl.pua_icon, 16);
                     puaGlyph.innerText = (!isNaN(hexVal)) ? String.fromCharCode(hexVal) : '+';
                     puaHex.innerText = tpl.pua_icon;
+                    if (clearBtn) clearBtn.style.display = 'inline-flex';
                 } else {
                     puaVal.value = '';
                     puaGlyph.innerText = '+';
                     puaHex.innerText = 'PUA';
+                    if (clearBtn) clearBtn.style.display = 'none';
                 }
             }
 
@@ -8383,11 +8427,13 @@
                     const newId = (ret && ret.id) ? ret.id : (Date.now() + Math.floor(Math.random() * 1000));
 
                     if (!gCurBotDetail.abilities) gCurBotDetail.abilities = [];
-                    gCurBotDetail.abilities.push({
-                        id: newId,
-                        ...payload,
-                        sort_order: gCurBotDetail.abilities.length + 1
-                    });
+                    if (!gCurBotDetail.abilities.some(a => String(a.id) === String(newId))) {
+                        gCurBotDetail.abilities.push({
+                            id: newId,
+                            ...payload,
+                            sort_order: gCurBotDetail.abilities.length + 1
+                        });
+                    }
                     successCount++;
                 }
 
@@ -8408,6 +8454,17 @@
                     btnConfirm.innerText = "确认导入";
                 }
             }
+        }
+
+        function clearNewAbPuaIcon() {
+            const valEl = document.getElementById('newAbPuaIconVal');
+            const glyphEl = document.getElementById('newAbPuaGlyph');
+            const hexEl = document.getElementById('newAbPuaHex');
+            const clearBtn = document.getElementById('btnClearNewAbPua');
+            if (valEl) valEl.value = '';
+            if (glyphEl) glyphEl.innerText = '+';
+            if (hexEl) hexEl.innerText = 'PUA';
+            if (clearBtn) clearBtn.style.display = 'none';
         }
 
         // PUA Picker Modal
@@ -8512,6 +8569,8 @@
                     document.getElementById('newAbPuaIconVal').value = hex;
                     document.getElementById('newAbPuaGlyph').innerText = String.fromCharCode(icon.codepoint_dec);
                     document.getElementById('newAbPuaHex').innerText = hex;
+                    const clearBtn = document.getElementById('btnClearNewAbPua');
+                    if (clearBtn) clearBtn.style.display = 'inline-flex';
                     showToast(`新技能图标已选用: ${iconLabel} (${hex})`);
                 } else if (type === 'new_sp') {
                     gNewSpecialPuaIcons[targetId] = hex;

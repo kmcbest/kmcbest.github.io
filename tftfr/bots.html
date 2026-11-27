@@ -4063,6 +4063,9 @@
                             English
                         </button>
                     </div>
+                    <button type="button" id="btnExportDossierImage" class="mode-toggle-btn" onclick="exportDossierImage()" style="background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.45); color: #6EE7B7; font-weight: 700; padding: 5px 12px;" title="将当前机体长图导出保存为高清 PNG 图片">
+                        📸 保存长图
+                    </button>
                 </div>
                 <button class="modal-close-btn" onclick="closeCardDossierModal()">&times;</button>
             </div>
@@ -9128,6 +9131,10 @@
                 txtLong.textContent = (lang === 'zh') ? '长图模式' : 'Poster View';
                 txtTab.textContent = (lang === 'zh') ? '分栏模式' : 'Tabbed View';
             }
+            const btnExport = document.getElementById('btnExportDossierImage');
+            if (btnExport && !btnExport.disabled) {
+                btnExport.textContent = (lang === 'zh') ? '📸 保存长图' : '📸 Save Poster';
+            }
             renderCardDossier();
         }
 
@@ -9163,6 +9170,82 @@
                     }
                 }
             });
+        }
+
+        async function exportDossierImage() {
+            const btn = document.getElementById('btnExportDossierImage');
+            const origText = btn ? btn.textContent : '📸 保存长图';
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = (gDossierLang === 'en') ? '⏳ Rendering...' : '⏳ 生成中...';
+            }
+            showToast((gDossierLang === 'en') ? '⏳ Rendering high-res poster...' : '⏳ 正在生成高清角色长图，请稍候...');
+
+            try {
+                const loaded = await loadHtml2CanvasIfNeeded();
+                if (!loaded || !window.html2canvas) {
+                    showToast('未能加载长图渲染引擎，请刷新重试', 3500);
+                    return;
+                }
+
+                if (gCardViewMode !== 'long') {
+                    setCardViewMode('long');
+                    await new Promise(r => setTimeout(r, 150));
+                }
+
+                const bodyEl = document.getElementById('cardDossierBody');
+                const posterEl = bodyEl ? bodyEl.querySelector('.dossier-poster') : null;
+                if (!posterEl) {
+                    showToast('未找到长图内容区域');
+                    return;
+                }
+
+                bodyEl.scrollTop = 0;
+                await new Promise(r => setTimeout(r, 150));
+
+                const canvas = await window.html2canvas(posterEl, {
+                    backgroundColor: '#060b14',
+                    scale: 2,
+                    useCORS: true,
+                    logging: false,
+                    scrollX: 0,
+                    scrollY: 0,
+                    width: posterEl.scrollWidth,
+                    height: posterEl.scrollHeight,
+                    windowWidth: posterEl.scrollWidth,
+                    windowHeight: posterEl.scrollHeight
+                });
+
+                const bot = gDossierBotData || {};
+                const rawName = (gDossierLang === 'en' ? (bot.name_en || bot.name_zh) : (bot.name_zh || bot.name_en)) || bot.bot_id || 'bot';
+                const safeName = String(rawName).replace(/[\\/:*?"<>|\s]+/g, '_');
+                const dateStr = new Date().toISOString().slice(0, 10);
+                const fileName = `TFTF_${safeName}_${gDossierLang}_${dateStr}.png`;
+
+                canvas.toBlob(blob => {
+                    if (!blob) {
+                        showToast('长图渲染失败，请重试');
+                        return;
+                    }
+                    const blobUrl = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = blobUrl;
+                    link.download = fileName;
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+                    setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+                    showToast('🎉 角色高清长图已生成并开始下载！');
+                }, 'image/png');
+            } catch (err) {
+                console.error('Export dossier image error:', err);
+                showToast('长图生成失败: ' + (err.message || err), 4000);
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = (gDossierLang === 'en') ? '📸 Save Poster' : '📸 保存长图';
+                }
+            }
         }
 
         function fmtDossierDesc(text) {

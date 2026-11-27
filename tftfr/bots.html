@@ -9200,21 +9200,28 @@
                     return;
                 }
 
-                bodyEl.scrollTop = 0;
-                await new Promise(r => setTimeout(r, 150));
+                // Clone poster into a clean off-screen wrapper with exact width so there is zero right-side gap
+                const targetWidth = posterEl.offsetWidth || 860;
+                const exportWrap = document.createElement('div');
+                exportWrap.style.cssText = `position: fixed; left: -99999px; top: 0; width: ${targetWidth + 24}px; padding: 12px; background: #060b14; box-sizing: border-box; z-index: -1;`;
+                const clonedPoster = posterEl.cloneNode(true);
+                clonedPoster.style.width = `${targetWidth}px`;
+                clonedPoster.style.margin = '0';
+                exportWrap.appendChild(clonedPoster);
+                document.body.appendChild(exportWrap);
 
-                const canvas = await window.html2canvas(posterEl, {
-                    backgroundColor: '#060b14',
-                    scale: 2,
-                    useCORS: true,
-                    logging: false,
-                    scrollX: 0,
-                    scrollY: 0,
-                    width: posterEl.scrollWidth,
-                    height: posterEl.scrollHeight,
-                    windowWidth: posterEl.scrollWidth,
-                    windowHeight: posterEl.scrollHeight
-                });
+                let canvas;
+                try {
+                    await new Promise(r => setTimeout(r, 150));
+                    canvas = await window.html2canvas(exportWrap, {
+                        backgroundColor: '#060b14',
+                        scale: 2,
+                        useCORS: true,
+                        logging: false
+                    });
+                } finally {
+                    exportWrap.remove();
+                }
 
                 const bot = gCurCardData || {};
                 const rawName = (gDossierLang === 'en' ? (bot.name_en || bot.name_zh) : (bot.name_zh || bot.name_en)) || bot.bot_id || 'bot';
@@ -9339,8 +9346,8 @@
             const heroHtml = `
                 <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:24px;align-items:center;margin-bottom:24px;">
                     <div style="display:flex;justify-content:center;background:radial-gradient(circle at 50% 50%, rgba(0,240,255,0.2) 0%, rgba(0,114,255,0.06) 50%, transparent 72%);border-radius:20px;padding:16px;border:1px solid rgba(0,240,255,0.18);">
-                        <div style="position:relative;width:100%;max-width:260px;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;">
-                            <img src="${bot.portrait_large_url || bot.portrait_url}" onerror="this.onerror=null; this.src='${bot.portrait_url}';" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 24px ${classObj.color_hex}66);position:relative;z-index:2;">
+                        <div style="position:relative;width:100%;max-width:260px;height:280px;display:flex;align-items:center;justify-content:center;">
+                            <img src="${bot.portrait_large_url || bot.portrait_url}" onerror="this.onerror=null; this.src='${bot.portrait_url}';" style="max-width:100%;max-height:100%;width:auto;height:auto;display:block;filter:drop-shadow(0 0 24px ${classObj.color_hex}66);position:relative;z-index:2;">
                             <div style="position:absolute;bottom:0;left:0;right:0;height:40px;background:linear-gradient(to top, #060b14, transparent);z-index:3;"></div>
                         </div>
                     </div>

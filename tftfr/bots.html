@@ -931,6 +931,49 @@
             box-shadow: inset 0 0 30px rgba(0, 240, 255, 0.04);
         }
 
+        .dossier-poster.mobile-export {
+            padding: 16px !important;
+            border-radius: 14px !important;
+        }
+        .dossier-poster.mobile-export h1 {
+            font-size: 28px !important;
+        }
+        .dossier-poster.mobile-export .dossier-sec-bar {
+            font-size: 15px !important;
+            padding: 7px 12px !important;
+            margin: 18px 0 10px 0 !important;
+        }
+        .dossier-poster.mobile-export div[style*="grid-template-columns:repeat(4, 1fr)"] {
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 8px !important;
+        }
+        .dossier-poster.mobile-export div[style*="font-size:15px"] {
+            font-size: 18px !important;
+        }
+        .dossier-poster.mobile-export div[style*="font-size:12px"] {
+            font-size: 14.5px !important;
+            line-height: 1.65 !important;
+        }
+        .dossier-poster.mobile-export div[style*="font-size:13px"] {
+            font-size: 15px !important;
+            line-height: 1.65 !important;
+        }
+        .dossier-poster.mobile-export span[style*="font-size:13px"] {
+            font-size: 15px !important;
+        }
+        .dossier-poster.mobile-export span[style*="font-size:14px"] {
+            font-size: 16px !important;
+        }
+        .dossier-poster.mobile-export span[style*="font-size:11px"] {
+            font-size: 12.5px !important;
+        }
+        .dossier-poster.mobile-export span[style*="font-size:10px"] {
+            font-size: 12px !important;
+        }
+        .dossier-poster.mobile-export .dossier-var-pill {
+            font-size: 13px !important;
+        }
+
         .dossier-grid-bg {
             position: absolute;
             inset: 0;
@@ -4063,9 +4106,13 @@
                             English
                         </button>
                     </div>
-                    <button type="button" id="btnExportDossierImage" class="mode-toggle-btn" onclick="exportDossierImage()" style="background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.45); color: #6EE7B7; font-weight: 700; padding: 5px 12px;" title="将当前机体长图导出保存为高清 PNG 图片">
-                        📸 保存长图
-                    </button>
+                    <div class="card-view-mode-toggle" style="border-color: rgba(16, 185, 129, 0.35);">
+                        <button type="button" id="btnExportPresetPc" class="mode-toggle-btn active" onclick="setDossierExportPreset('pc')" title="宽屏海报排版（适合电脑浏览）">🖥️ 电脑</button>
+                        <button type="button" id="btnExportPresetMobile" class="mode-toggle-btn" onclick="setDossierExportPreset('mobile')" title="窄屏大字紧凑排版（适合手机竖屏浏览）">📱 手机</button>
+                        <button type="button" id="btnExportDossierImage" class="mode-toggle-btn" onclick="exportDossierImage()" style="background: rgba(16, 185, 129, 0.22); color: #6EE7B7; font-weight: 700; padding: 5px 12px;" title="将当前机体长图导出保存为高清 PNG 图片">
+                            📸 保存长图
+                        </button>
+                    </div>
                 </div>
                 <button class="modal-close-btn" onclick="closeCardDossierModal()">&times;</button>
             </div>
@@ -9135,6 +9182,12 @@
             if (btnExport && !btnExport.disabled) {
                 btnExport.textContent = (lang === 'zh') ? '📸 保存长图' : '📸 Save Poster';
             }
+            const btnPc = document.getElementById('btnExportPresetPc');
+            const btnMobile = document.getElementById('btnExportPresetMobile');
+            if (btnPc && btnMobile) {
+                btnPc.textContent = (lang === 'zh') ? '🖥️ 电脑' : '🖥️ PC';
+                btnMobile.textContent = (lang === 'zh') ? '📱 手机' : '📱 Mobile';
+            }
             renderCardDossier();
         }
 
@@ -9172,6 +9225,18 @@
             });
         }
 
+        let gDossierExportPreset = 'pc';
+
+        function setDossierExportPreset(preset) {
+            gDossierExportPreset = (preset === 'mobile') ? 'mobile' : 'pc';
+            const btnPc = document.getElementById('btnExportPresetPc');
+            const btnMobile = document.getElementById('btnExportPresetMobile');
+            if (btnPc && btnMobile) {
+                btnPc.classList.toggle('active', gDossierExportPreset === 'pc');
+                btnMobile.classList.toggle('active', gDossierExportPreset === 'mobile');
+            }
+        }
+
         async function exportDossierImage() {
             const btn = document.getElementById('btnExportDossierImage');
             const origText = btn ? btn.textContent : '📸 保存长图';
@@ -9201,10 +9266,15 @@
                 }
 
                 // Clone poster into a clean off-screen wrapper with exact width so there is zero right-side gap
-                const targetWidth = posterEl.offsetWidth || 860;
+                const isMobilePreset = (gDossierExportPreset === 'mobile');
+                const targetWidth = isMobilePreset ? 440 : (posterEl.offsetWidth || 860);
+                const pad = isMobilePreset ? 8 : 12;
                 const exportWrap = document.createElement('div');
-                exportWrap.style.cssText = `position: fixed; left: -99999px; top: 0; width: ${targetWidth + 24}px; padding: 12px; background: #060b14; box-sizing: border-box; z-index: -1;`;
+                exportWrap.style.cssText = `position: fixed; left: -99999px; top: 0; width: ${targetWidth + pad * 2}px; padding: ${pad}px; background: #060b14; box-sizing: border-box; z-index: -1;`;
                 const clonedPoster = posterEl.cloneNode(true);
+                if (isMobilePreset) {
+                    clonedPoster.classList.add('mobile-export');
+                }
                 clonedPoster.style.width = `${targetWidth}px`;
                 clonedPoster.style.margin = '0';
                 exportWrap.appendChild(clonedPoster);
@@ -9227,7 +9297,7 @@
                 const rawName = (gDossierLang === 'en' ? (bot.name_en || bot.name_zh) : (bot.name_zh || bot.name_en)) || bot.bot_id || 'bot';
                 const safeName = String(rawName).replace(/[\\/:*?"<>|\s]+/g, '_');
                 const dateStr = new Date().toISOString().slice(0, 10);
-                const fileName = `TFTF_${safeName}_${gDossierLang}_${dateStr}.png`;
+                const fileName = `TFTF_${safeName}_${gDossierLang}_${gDossierExportPreset}_${dateStr}.png`;
 
                 canvas.toBlob(blob => {
                     if (!blob) {

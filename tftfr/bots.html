@@ -6332,6 +6332,33 @@
             }
         }
 
+        async function changeAbilityCategory(aid, newCategory) {
+            const catNames = {
+                'basic': '基础能力',
+                'passive': '被动',
+                'signature': '招牌能力',
+                'sp1': '特殊技 1',
+                'sp2': '特殊技 2',
+                'sp3': '特殊技 3',
+                'synergy': '协同加成'
+            };
+            try {
+                const ret = await saveAbilityData(aid, { category: newCategory });
+                if (ret && (ret.ok || ret.success)) {
+                    if (gCurBotDetail && gCurBotDetail.abilities) {
+                        const ab = gCurBotDetail.abilities.find(a => String(a.id) === String(aid));
+                        if (ab) ab.category = newCategory;
+                        updateBotCardProgress(gCurBotDetail.bot_id, gCurBotDetail.abilities);
+                        renderCategorizedAbilities(gCurBotDetail.abilities);
+                    }
+                    showToast(`技能已移动至：${catNames[newCategory] || newCategory}`);
+                }
+            } catch (err) {
+                console.error("Failed to update category:", err);
+                alert("切换分类失败");
+            }
+        }
+
         function createAbilityCardElement(ab) {
             const abCard = document.createElement('div');
             abCard.className = 'ability-card';
@@ -6366,6 +6393,15 @@
                     <input type="text" class="ability-title-edit-input" id="title_zh_${ab.id}" value="${escapeHtml(ab.title_zh || '')}" data-orig-val="${escapeHtml(ab.title_zh || '')}" onfocus="this.dataset.origVal = this.value" oninput="updateDraftFromInput(${ab.id})" onblur="handleAbilityInputBlur(this, ${ab.id})" placeholder="${(ab.category && ab.category.startsWith('sp')) ? '效果标题 (如: 震击伤害 / 弱点扫描)...' : '中文标题...'}">
                     <input type="text" class="ability-title-edit-input en" id="title_en_${ab.id}" value="${escapeHtml(ab.title_en || '')}" data-orig-val="${escapeHtml(ab.title_en || '')}" onfocus="this.dataset.origVal = this.value" oninput="updateDraftFromInput(${ab.id})" onblur="handleAbilityInputBlur(this, ${ab.id})" placeholder="${(ab.category && ab.category.startsWith('sp')) ? 'Effect Title (e.g. Shock Damage)...' : 'English Title...'}">
                     <div class="ability-card-actions">
+                        <select class="ability-status-select" style="background: rgba(15, 23, 42, 0.9); color: #CBD5E1; border-color: rgba(148, 163, 184, 0.35);" onchange="changeAbilityCategory(${ab.id}, this.value)" title="调整所属技能分类">
+                            <option value="basic" ${ab.category === 'basic' ? 'selected' : ''}>基础</option>
+                            <option value="passive" ${ab.category === 'passive' ? 'selected' : ''}>被动</option>
+                            <option value="signature" ${ab.category === 'signature' ? 'selected' : ''}>招牌</option>
+                            <option value="sp1" ${ab.category === 'sp1' ? 'selected' : ''}>SP1</option>
+                            <option value="sp2" ${ab.category === 'sp2' ? 'selected' : ''}>SP2</option>
+                            <option value="sp3" ${ab.category === 'sp3' ? 'selected' : ''}>SP3</option>
+                            <option value="synergy" ${ab.category === 'synergy' ? 'selected' : ''}>协同</option>
+                        </select>
                         <button class="btn-card-action save" onclick="saveAbilityItem(${ab.id})">保存</button>
                         <button type="button" class="btn-card-action copy" onclick="openCopyAbilityModal(${ab.id})" title="复制该技能给其他角色或复制到当前角色的特殊技">复制到</button>
                         <button class="btn-card-action del" onclick="deleteAbilityItem(${ab.id})">删除</button>

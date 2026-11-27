@@ -9216,7 +9216,7 @@
                     windowHeight: posterEl.scrollHeight
                 });
 
-                const bot = gDossierBotData || {};
+                const bot = gCurCardData || {};
                 const rawName = (gDossierLang === 'en' ? (bot.name_en || bot.name_zh) : (bot.name_zh || bot.name_en)) || bot.bot_id || 'bot';
                 const safeName = String(rawName).replace(/[\\/:*?"<>|\s]+/g, '_');
                 const dateStr = new Date().toISOString().slice(0, 10);

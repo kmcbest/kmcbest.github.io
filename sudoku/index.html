@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数独工坊 · 4×4 / 9×9 数独生成器与打印</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="paper">
+  <!-- 屏幕主界面（打印时隐藏） -->
+  <div id="app-shell" class="no-print">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">9</div>
+        <div>
+          <h1>数独工坊</h1>
+          <p class="brand-sub">4×4 &amp; 9×9 纯逻辑分级 · 离线可玩 · A4 批量打印</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="seg-group" role="group" aria-label="棋盘尺寸">
+          <button type="button" class="seg-btn" data-size="4">4×4</button>
+          <button type="button" class="seg-btn active" data-size="9">9×9</button>
+        </div>
+
+        <div class="seg-group" role="group" aria-label="难度选择">
+          <button type="button" class="seg-btn" data-diff="easy">简单</button>
+          <button type="button" class="seg-btn active" data-diff="medium">中等</button>
+          <button type="button" class="seg-btn" data-diff="hard">困难(不猜)</button>
+          <button type="button" class="seg-btn seg-extreme" data-diff="extreme">极难(需猜测)</button>
+        </div>
+
+        <button type="button" id="btn-new-game" class="btn btn-secondary">
+          <span>↻</span> 换一题
+        </button>
+        <button type="button" id="btn-open-print" class="btn btn-primary">
+          <span>🖨️</span> 打印 A4
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- 左侧：棋盘区 -->
+      <section class="board-section">
+        <div class="status-bar">
+          <div class="status-left">
+            <span id="badge-difficulty" class="badge badge-medium">中等</span>
+            <span id="badge-clues" class="meta-text">已知数: 32</span>
+            <span id="badge-guess-note" class="meta-text meta-warn hidden">⚠ 可能需分支猜测</span>
+          </div>
+          <div class="status-right">
+            <span class="meta-text">错误: <strong id="mistake-count">0</strong></span>
+            <button type="button" id="btn-pause" class="icon-pill" title="暂停/继续计时">
+              <span id="timer-display">00:00</span>
+              <span id="pause-icon">⏸</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="board-wrapper">
+          <div id="sudoku-board" class="sudoku-board size-9" role="grid" aria-label="数独棋盘"></div>
+          <div id="pause-overlay" class="pause-overlay hidden">
+            <p>已暂停</p>
+            <button type="button" id="btn-resume" class="btn btn-primary">继续游戏</button>
+          </div>
+        </div>
+
+        <div id="hint-banner" class="hint-banner hidden">
+          <span class="hint-tag">💡 提示</span>
+          <span id="hint-text"></span>
+        </div>
+      </section>
+
+      <!-- 右侧：操作与配置区 -->
+      <aside class="control-section">
+        <div class="card">
+          <div class="tool-grid">
+            <button type="button" id="btn-undo" class="tool-btn" title="撤销 (Ctrl+Z)">
+              <span class="tool-icon">↶</span>
+              <span>撤销</span>
+            </button>
+            <button type="button" id="btn-erase" class="tool-btn" title="擦除 (Delete / Backspace)">
+              <span class="tool-icon">⌫</span>
+              <span>擦除</span>
+            </button>
+            <button type="button" id="btn-notes" class="tool-btn" title="候选数笔记模式 (N)">
+              <span class="tool-icon">✎</span>
+              <span>笔记 <em id="notes-state">关</em></span>
+            </button>
+            <button type="button" id="btn-auto-notes" class="tool-btn" title="为所有空格自动填入候选数">
+              <span class="tool-icon">✦</span>
+              <span>自动候选</span>
+            </button>
+            <button type="button" id="btn-hint" class="tool-btn" title="获取一步逻辑提示">
+              <span class="tool-icon">💡</span>
+              <span>智能提示</span>
+            </button>
+            <button type="button" id="btn-reset" class="tool-btn" title="清空已填，重做本题">
+              <span class="tool-icon">↺</span>
+              <span>重做本题</span>
+            </button>
+          </div>
+
+          <div id="numpad" class="numpad size-9" aria-label="数字键盘"></div>
+          <p class="keyboard-tip">支持键盘方向键移动、数字键填数、N 键切换笔记、Backspace 擦除</p>
+        </div>
+
+        <div class="card config-card">
+          <div class="card-header">
+            <h3>可配置项</h3>
+            <button type="button" id="btn-io-modal" class="link-btn">导入 / 导出题面</button>
+          </div>
+
+          <div class="config-list">
+            <label class="config-row">
+              <span>挖洞对称性</span>
+              <select id="cfg-symmetry" class="select-input">
+                <option value="central">中心对称（经典）</option>
+                <option value="horizontal">左右对称</option>
+                <option value="none">完全随机</option>
+              </select>
+            </label>
+
+            <label class="config-row">
+              <span>主题配色</span>
+              <select id="cfg-theme" class="select-input">
+                <option value="paper">纸墨白</option>
+                <option value="eyecare">护眼米黄</option>
+                <option value="dark">夜间深色</option>
+              </select>
+            </label>
+
+            <label class="config-row toggle-row">
+              <span>实时冲突提示</span>
+              <input type="checkbox" id="cfg-conflicts" checked />
+            </label>
+
+            <label class="config-row toggle-row">
+              <span>高亮同行 / 列 / 宫</span>
+              <input type="checkbox" id="cfg-peers" checked />
+            </label>
+
+            <label class="config-row toggle-row">
+              <span>高亮相同数字</span>
+              <input type="checkbox" id="cfg-same-digit" checked />
+            </label>
+
+            <label class="config-row toggle-row">
+              <span>填数自动清除笔记</span>
+              <input type="checkbox" id="cfg-auto-clear-notes" checked />
+            </label>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 胜利弹窗 -->
+  <div id="win-modal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true">
+    <div class="modal-card modal-sm">
+      <div class="win-emoji">🎉</div>
+      <h2>恭喜完成！</h2>
+      <p id="win-summary" class="modal-desc"></p>
+      <div class="modal-actions">
+        <button type="button" id="btn-win-close" class="btn btn-secondary">留在本题</button>
+        <button type="button" id="btn-win-next" class="btn btn-primary">再来一题</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 打印设置弹窗 -->
+  <div id="print-modal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🖨️ A4 打印设置</h2>
+        <button type="button" class="close-btn" data-close="print-modal" aria-label="关闭">×</button>
+      </div>
+
+      <div class="print-notice">
+        <span>📌</span>
+        <span id="print-preserve-tip">当前屏幕上的数独将作为<strong>第 1 题</strong>保留，其余题目将在点击打印时自动生成。</span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">每张 A4 纸生成多少个数独？</label>
+        <div class="preset-grid" id="print-per-page-group">
+          <button type="button" class="preset-btn" data-per-page="1">1 个<small>1×1 大字</small></button>
+          <button type="button" class="preset-btn" data-per-page="2">2 个<small>1×2 竖排</small></button>
+          <button type="button" class="preset-btn active" data-per-page="4">4 个<small>2×2 推荐</small></button>
+          <button type="button" class="preset-btn" data-per-page="6">6 个<small>2×3</small></button>
+          <button type="button" class="preset-btn" data-per-page="8">8 个<small>2×4</small></button>
+          <button type="button" class="preset-btn" data-per-page="9">9 个<small>3×3 紧凑</small></button>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="print-pages">打印页数</label>
+          <input type="number" id="print-pages" class="text-input" min="1" max="20" value="1" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="print-title">试卷标题</label>
+          <input type="text" id="print-title" class="text-input" value="数独专项练习" maxlength="30" />
+        </div>
+      </div>
+
+      <div class="config-list print-toggles">
+        <label class="config-row toggle-row">
+          <span>显示姓名 / 日期 / 用时栏</span>
+          <input type="checkbox" id="print-student-bar" checked />
+        </label>
+        <label class="config-row toggle-row">
+          <span>每题显示编号与难度标签</span>
+          <input type="checkbox" id="print-show-meta" checked />
+        </label>
+        <label class="config-row toggle-row">
+          <span>末尾附带答案页（便于核对）</span>
+          <input type="checkbox" id="print-include-answers" checked />
+        </label>
+      </div>
+
+      <div id="print-progress-wrap" class="progress-wrap hidden">
+        <div class="progress-bar"><div id="print-progress-fill" class="progress-fill"></div></div>
+        <span id="print-progress-text" class="progress-text">正在生成题目...</span>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close="print-modal">取消</button>
+        <button type="button" id="btn-confirm-print" class="btn btn-primary">生成并打印</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 导入导出弹窗 -->
+  <div id="io-modal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2>导入 / 导出题面</h2>
+        <button type="button" class="close-btn" data-close="io-modal" aria-label="关闭">×</button>
+      </div>
+      <p class="modal-desc">支持 16 位 (4×4) 或 81 位 (9×9) 数字串，空格用 <code>0</code> 或 <code>.</code> 表示。</p>
+      <textarea id="io-textarea" class="io-textarea" rows="4" spellcheck="false"></textarea>
+      <p id="io-error" class="error-text hidden"></p>
+      <div class="modal-actions">
+        <button type="button" id="btn-copy-puzzle" class="btn btn-secondary">复制当前题面</button>
+        <button type="button" id="btn-import-puzzle" class="btn btn-primary">导入并游玩</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 专用于 A4 打印的隐藏容器 -->
+  <div id="print-area" class="print-only" aria-hidden="true"></div>
+
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

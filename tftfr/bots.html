@@ -606,6 +606,34 @@
             box-shadow: 0 0 6px rgba(56, 189, 248, 0.5);
         }
 
+        .card-meta-btn {
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: #BAE6FD;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 1px 6px;
+            cursor: pointer;
+            height: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .card-meta-btn:hover {
+            background: rgba(56, 189, 248, 0.3);
+            color: #FFFFFF;
+        }
+
+        .card-meta-btn.staged {
+            background: rgba(16, 185, 129, 0.22);
+            border-color: #10B981;
+            color: #A7F3D0;
+        }
+
         .card-top {
             display: flex;
             align-items: center;
@@ -901,6 +929,49 @@
             border-radius: 18px;
             padding: 24px;
             box-shadow: inset 0 0 30px rgba(0, 240, 255, 0.04);
+        }
+
+        .dossier-poster.mobile-export {
+            padding: 16px !important;
+            border-radius: 14px !important;
+        }
+        .dossier-poster.mobile-export h1 {
+            font-size: 28px !important;
+        }
+        .dossier-poster.mobile-export .dossier-sec-bar {
+            font-size: 15px !important;
+            padding: 7px 12px !important;
+            margin: 18px 0 10px 0 !important;
+        }
+        .dossier-poster.mobile-export div[style*="grid-template-columns:repeat(4, 1fr)"] {
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 8px !important;
+        }
+        .dossier-poster.mobile-export div[style*="font-size:15px"] {
+            font-size: 18px !important;
+        }
+        .dossier-poster.mobile-export div[style*="font-size:12px"] {
+            font-size: 14.5px !important;
+            line-height: 1.65 !important;
+        }
+        .dossier-poster.mobile-export div[style*="font-size:13px"] {
+            font-size: 15px !important;
+            line-height: 1.65 !important;
+        }
+        .dossier-poster.mobile-export span[style*="font-size:13px"] {
+            font-size: 15px !important;
+        }
+        .dossier-poster.mobile-export span[style*="font-size:14px"] {
+            font-size: 16px !important;
+        }
+        .dossier-poster.mobile-export span[style*="font-size:11px"] {
+            font-size: 12.5px !important;
+        }
+        .dossier-poster.mobile-export span[style*="font-size:10px"] {
+            font-size: 12px !important;
+        }
+        .dossier-poster.mobile-export .dossier-var-pill {
+            font-size: 13px !important;
         }
 
         .dossier-grid-bg {
@@ -3673,6 +3744,7 @@
                             <span class="tecnica-icon ability-pua-icon-glyph" id="newAbPuaGlyph">+</span>
                             <span class="ability-pua-hex-sub" id="newAbPuaHex">PUA</span>
                         </div>
+                        <button type="button" id="btnClearNewAbPua" onclick="clearNewAbPuaIcon()" style="display: none; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 6px; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #FCA5A5; font-size: 12px; cursor: pointer;" title="清除已选 PUA 图标">✕ 清除图标</button>
                         <span style="font-size: 12px; color: var(--text-sub);">点击左侧方框挑选图标</span>
                     </div>
                     <input type="hidden" id="newAbPuaIconVal" value="">
@@ -4032,6 +4104,13 @@
                         </button>
                         <button id="btnDossierLangEn" class="mode-toggle-btn" onclick="setDossierLang('en')">
                             English
+                        </button>
+                    </div>
+                    <div class="card-view-mode-toggle" style="border-color: rgba(16, 185, 129, 0.35);">
+                        <button type="button" id="btnExportPresetPc" class="mode-toggle-btn active" onclick="setDossierExportPreset('pc')" title="宽屏海报排版（适合电脑浏览）">🖥️ 电脑</button>
+                        <button type="button" id="btnExportPresetMobile" class="mode-toggle-btn" onclick="setDossierExportPreset('mobile')" title="窄屏大字紧凑排版（适合手机竖屏浏览）">📱 手机</button>
+                        <button type="button" id="btnExportDossierImage" class="mode-toggle-btn" onclick="exportDossierImage()" style="background: rgba(16, 185, 129, 0.22); color: #6EE7B7; font-weight: 700; padding: 5px 12px;" title="将当前机体长图导出保存为高清 PNG 图片">
+                            📸 保存长图
                         </button>
                     </div>
                 </div>
@@ -5838,11 +5917,12 @@
                     ${!isEditing ? `<span class="badge-edit-hint" title="编辑数值">✎</span>` : ''}
                 </div>
                 <div class="card-top">
-                    <div class="avatar-frame ${isEditing ? 'editable-avatar' : ''}" ${isEditing ? `onclick="triggerCardAvatarUpload('${bot.bot_id}', event)" title="点击重新上传头像"` : ''}>
+                    <div class="avatar-frame ${isEditing ? 'editable-avatar' : ''}" ${isEditing ? `onclick="triggerCardAvatarUpload('${bot.bot_id}', event, 'small')" title="点击重新上传小头像"` : ''}>
                         <img class="avatar-img" id="cavatar_img_${bot.bot_id}" src="${(isEditing && gEditingCardAvatars[bot.bot_id] && gEditingCardAvatars[bot.bot_id].portrait_url) ? gEditingCardAvatars[bot.bot_id].portrait_url : bot.portrait_url}" decoding="async" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'58\\' height=\\'58\\'><rect width=\\'100%\\' height=\\'100%\\' fill=\\'%23222\\'/><text x=\\'50%\\' y=\\'50%\\' fill=\\'%23666\\' font-size=\\'10\\' text-anchor=\\'middle\\' dy=\\'.3em\\'>TF</text></svg>'">
                         ${isEditing ? `
                             <div class="avatar-edit-overlay"><span>📷</span><span>换头像</span></div>
-                            <input type="file" id="cinput_avatar_${bot.bot_id}" accept="image/*" style="display:none" onclick="event.stopPropagation()" onchange="handleCardAvatarFileChange(event, '${bot.bot_id}')">
+                            <input type="file" id="cinput_avatar_small_${bot.bot_id}" accept="image/*" style="display:none" onclick="event.stopPropagation()" onchange="handleCardAvatarFileChange(event, '${bot.bot_id}', 'small')">
+                            <input type="file" id="cinput_avatar_large_${bot.bot_id}" accept="image/*" style="display:none" onclick="event.stopPropagation()" onchange="handleCardAvatarFileChange(event, '${bot.bot_id}', 'large')">
                         ` : ''}
                     </div>
                     <div class="card-info">
@@ -5865,6 +5945,7 @@
                                     <option value="predacon" ${bot.faction === 'predacon' ? 'selected' : ''}>原始兽</option>
                                     <option value="sharkticon" ${bot.faction === 'sharkticon' ? 'selected' : ''}>饿鲨</option>
                                 </select>
+                                <button type="button" id="cbtn_large_avatar_${bot.bot_id}" class="card-meta-btn ${(gEditingCardAvatars[bot.bot_id] && gEditingCardAvatars[bot.bot_id].portrait_large_url) ? 'staged' : ''}" onclick="triggerCardAvatarUpload('${bot.bot_id}', event, 'large')" title="重新上传大头像 (全息档案卡展示)">${(gEditingCardAvatars[bot.bot_id] && gEditingCardAvatars[bot.bot_id].portrait_large_url) ? '✓ 大头像' : '🖼️ 大头像'}</button>
                             ` : `
                                 <span class="source-tag source-${(bot.source || 'Kabam').toLowerCase()}">${bot.source || 'Kabam'}</span>
                                 <span class="faction-tag" style="background: ${factionObj.color_hex}22; color: ${factionObj.color_hex}; border-color: ${factionObj.color_hex}44;" onclick="openPuaPicker('faction', '${bot.faction}', '${facPua}')" title="点击选择 [${factionObj.name_zh}] 阵营通用图标并保存入库">
@@ -5918,13 +5999,13 @@
 
         const gEditingCardAvatars = {};
 
-        function triggerCardAvatarUpload(botId, event) {
+        function triggerCardAvatarUpload(botId, event, type = 'small') {
             if (event && event.stopPropagation) event.stopPropagation();
-            const inp = document.getElementById(`cinput_avatar_${botId}`);
+            const inp = document.getElementById(`cinput_avatar_${type}_${botId}`);
             if (inp) inp.click();
         }
 
-        function handleCardAvatarFileChange(event, botId) {
+        function handleCardAvatarFileChange(event, botId, type = 'small') {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
 
@@ -5932,26 +6013,34 @@
             reader.onload = function(e) {
                 const img = new Image();
                 img.onload = function() {
-                    const cSmall = document.createElement('canvas');
-                    cSmall.width = 220;
-                    cSmall.height = 220;
-                    cSmall.getContext('2d').drawImage(img, 0, 0, 220, 220);
-                    const smallUrl = cSmall.toDataURL('image/png');
-
-                    const cLarge = document.createElement('canvas');
-                    cLarge.width = 256;
-                    cLarge.height = 256;
-                    cLarge.getContext('2d').drawImage(img, 0, 0, 256, 256);
-                    const largeUrl = cLarge.toDataURL('image/png');
-
-                    gEditingCardAvatars[botId] = {
-                        portrait_url: smallUrl,
-                        portrait_large_url: largeUrl
-                    };
-
-                    const imgEl = document.getElementById(`cavatar_img_${botId}`);
-                    if (imgEl) imgEl.src = smallUrl;
-                    showToast("头像已预览，点击右上角 💾 保存生效");
+                    if (!gEditingCardAvatars[botId]) gEditingCardAvatars[botId] = {};
+                    if (type === 'large') {
+                        const maxDim = 400;
+                        const scale = Math.min(1, maxDim / Math.max(img.width || maxDim, img.height || maxDim));
+                        const w = Math.max(1, Math.round((img.width || 256) * scale));
+                        const h = Math.max(1, Math.round((img.height || 256) * scale));
+                        const cLarge = document.createElement('canvas');
+                        cLarge.width = w;
+                        cLarge.height = h;
+                        cLarge.getContext('2d').drawImage(img, 0, 0, w, h);
+                        gEditingCardAvatars[botId].portrait_large_url = cLarge.toDataURL('image/png');
+                        const btn = document.getElementById(`cbtn_large_avatar_${botId}`);
+                        if (btn) {
+                            btn.classList.add('staged');
+                            btn.innerText = '✓ 大头像';
+                        }
+                        showToast("大头像已就绪，点击右上角 💾 保存生效");
+                    } else {
+                        const cSmall = document.createElement('canvas');
+                        cSmall.width = 220;
+                        cSmall.height = 220;
+                        cSmall.getContext('2d').drawImage(img, 0, 0, 220, 220);
+                        const smallUrl = cSmall.toDataURL('image/png');
+                        gEditingCardAvatars[botId].portrait_url = smallUrl;
+                        const imgEl = document.getElementById(`cavatar_img_${botId}`);
+                        if (imgEl) imgEl.src = smallUrl;
+                        showToast("小头像已预览，点击右上角 💾 保存生效");
+                    }
                 };
                 img.src = e.target.result;
             };
@@ -6024,8 +6113,12 @@
                 }
             }
             if (gEditingCardAvatars[botId]) {
-                payload.portrait_url = gEditingCardAvatars[botId].portrait_url;
-                payload.portrait_large_url = gEditingCardAvatars[botId].portrait_large_url;
+                if (gEditingCardAvatars[botId].portrait_url) {
+                    payload.portrait_url = gEditingCardAvatars[botId].portrait_url;
+                }
+                if (gEditingCardAvatars[botId].portrait_large_url) {
+                    payload.portrait_large_url = gEditingCardAvatars[botId].portrait_large_url;
+                }
             }
 
             if (critEl && critEl.value.trim() !== '') {
@@ -6289,6 +6382,33 @@
             }
         }
 
+        async function changeAbilityCategory(aid, newCategory) {
+            const catNames = {
+                'basic': '基础能力',
+                'passive': '被动',
+                'signature': '招牌能力',
+                'sp1': '特殊技 1',
+                'sp2': '特殊技 2',
+                'sp3': '特殊技 3',
+                'synergy': '协同加成'
+            };
+            try {
+                const ret = await saveAbilityData(aid, { category: newCategory });
+                if (ret && (ret.ok || ret.success)) {
+                    if (gCurBotDetail && gCurBotDetail.abilities) {
+                        const ab = gCurBotDetail.abilities.find(a => String(a.id) === String(aid));
+                        if (ab) ab.category = newCategory;
+                        updateBotCardProgress(gCurBotDetail.bot_id, gCurBotDetail.abilities);
+                        renderCategorizedAbilities(gCurBotDetail.abilities);
+                    }
+                    showToast(`技能已移动至：${catNames[newCategory] || newCategory}`);
+                }
+            } catch (err) {
+                console.error("Failed to update category:", err);
+                alert("切换分类失败");
+            }
+        }
+
         function createAbilityCardElement(ab) {
             const abCard = document.createElement('div');
             abCard.className = 'ability-card';
@@ -6323,6 +6443,15 @@
                     <input type="text" class="ability-title-edit-input" id="title_zh_${ab.id}" value="${escapeHtml(ab.title_zh || '')}" data-orig-val="${escapeHtml(ab.title_zh || '')}" onfocus="this.dataset.origVal = this.value" oninput="updateDraftFromInput(${ab.id})" onblur="handleAbilityInputBlur(this, ${ab.id})" placeholder="${(ab.category && ab.category.startsWith('sp')) ? '效果标题 (如: 震击伤害 / 弱点扫描)...' : '中文标题...'}">
                     <input type="text" class="ability-title-edit-input en" id="title_en_${ab.id}" value="${escapeHtml(ab.title_en || '')}" data-orig-val="${escapeHtml(ab.title_en || '')}" onfocus="this.dataset.origVal = this.value" oninput="updateDraftFromInput(${ab.id})" onblur="handleAbilityInputBlur(this, ${ab.id})" placeholder="${(ab.category && ab.category.startsWith('sp')) ? 'Effect Title (e.g. Shock Damage)...' : 'English Title...'}">
                     <div class="ability-card-actions">
+                        <select class="ability-status-select" style="background: rgba(15, 23, 42, 0.9); color: #CBD5E1; border-color: rgba(148, 163, 184, 0.35);" onchange="changeAbilityCategory(${ab.id}, this.value)" title="调整所属技能分类">
+                            <option value="basic" ${ab.category === 'basic' ? 'selected' : ''}>基础</option>
+                            <option value="passive" ${ab.category === 'passive' ? 'selected' : ''}>被动</option>
+                            <option value="signature" ${ab.category === 'signature' ? 'selected' : ''}>招牌</option>
+                            <option value="sp1" ${ab.category === 'sp1' ? 'selected' : ''}>SP1</option>
+                            <option value="sp2" ${ab.category === 'sp2' ? 'selected' : ''}>SP2</option>
+                            <option value="sp3" ${ab.category === 'sp3' ? 'selected' : ''}>SP3</option>
+                            <option value="synergy" ${ab.category === 'synergy' ? 'selected' : ''}>协同</option>
+                        </select>
                         <button class="btn-card-action save" onclick="saveAbilityItem(${ab.id})">保存</button>
                         <button type="button" class="btn-card-action copy" onclick="openCopyAbilityModal(${ab.id})" title="复制该技能给其他角色或复制到当前角色的特殊技">复制到</button>
                         <button class="btn-card-action del" onclick="deleteAbilityItem(${ab.id})">删除</button>
@@ -7512,9 +7641,7 @@
                 statusEl.className = 'ability-status-select status-unimplemented';
             }
 
-            document.getElementById('newAbPuaIconVal').value = '';
-            document.getElementById('newAbPuaGlyph').innerText = '+';
-            document.getElementById('newAbPuaHex').innerText = 'PUA';
+            clearNewAbPuaIcon();
 
             const statusRow = document.getElementById('newAbStatusRow');
             if (statusRow) {
@@ -7995,15 +8122,18 @@
             if (descEnInp && tpl.desc_en) descEnInp.value = tpl.desc_en;
 
             if (puaVal && puaGlyph && puaHex) {
+                const clearBtn = document.getElementById('btnClearNewAbPua');
                 if (tpl.pua_icon) {
                     puaVal.value = tpl.pua_icon;
                     const hexVal = parseInt(tpl.pua_icon, 16);
                     puaGlyph.innerText = (!isNaN(hexVal)) ? String.fromCharCode(hexVal) : '+';
                     puaHex.innerText = tpl.pua_icon;
+                    if (clearBtn) clearBtn.style.display = 'inline-flex';
                 } else {
                     puaVal.value = '';
                     puaGlyph.innerText = '+';
                     puaHex.innerText = 'PUA';
+                    if (clearBtn) clearBtn.style.display = 'none';
                 }
             }
 
@@ -8383,11 +8513,13 @@
                     const newId = (ret && ret.id) ? ret.id : (Date.now() + Math.floor(Math.random() * 1000));
 
                     if (!gCurBotDetail.abilities) gCurBotDetail.abilities = [];
-                    gCurBotDetail.abilities.push({
-                        id: newId,
-                        ...payload,
-                        sort_order: gCurBotDetail.abilities.length + 1
-                    });
+                    if (!gCurBotDetail.abilities.some(a => String(a.id) === String(newId))) {
+                        gCurBotDetail.abilities.push({
+                            id: newId,
+                            ...payload,
+                            sort_order: gCurBotDetail.abilities.length + 1
+                        });
+                    }
                     successCount++;
                 }
 
@@ -8408,6 +8540,17 @@
                     btnConfirm.innerText = "确认导入";
                 }
             }
+        }
+
+        function clearNewAbPuaIcon() {
+            const valEl = document.getElementById('newAbPuaIconVal');
+            const glyphEl = document.getElementById('newAbPuaGlyph');
+            const hexEl = document.getElementById('newAbPuaHex');
+            const clearBtn = document.getElementById('btnClearNewAbPua');
+            if (valEl) valEl.value = '';
+            if (glyphEl) glyphEl.innerText = '+';
+            if (hexEl) hexEl.innerText = 'PUA';
+            if (clearBtn) clearBtn.style.display = 'none';
         }
 
         // PUA Picker Modal
@@ -8512,6 +8655,8 @@
                     document.getElementById('newAbPuaIconVal').value = hex;
                     document.getElementById('newAbPuaGlyph').innerText = String.fromCharCode(icon.codepoint_dec);
                     document.getElementById('newAbPuaHex').innerText = hex;
+                    const clearBtn = document.getElementById('btnClearNewAbPua');
+                    if (clearBtn) clearBtn.style.display = 'inline-flex';
                     showToast(`新技能图标已选用: ${iconLabel} (${hex})`);
                 } else if (type === 'new_sp') {
                     gNewSpecialPuaIcons[targetId] = hex;
@@ -9033,6 +9178,16 @@
                 txtLong.textContent = (lang === 'zh') ? '长图模式' : 'Poster View';
                 txtTab.textContent = (lang === 'zh') ? '分栏模式' : 'Tabbed View';
             }
+            const btnExport = document.getElementById('btnExportDossierImage');
+            if (btnExport && !btnExport.disabled) {
+                btnExport.textContent = (lang === 'zh') ? '📸 保存长图' : '📸 Save Poster';
+            }
+            const btnPc = document.getElementById('btnExportPresetPc');
+            const btnMobile = document.getElementById('btnExportPresetMobile');
+            if (btnPc && btnMobile) {
+                btnPc.textContent = (lang === 'zh') ? '🖥️ 电脑' : '🖥️ PC';
+                btnMobile.textContent = (lang === 'zh') ? '📱 手机' : '📱 Mobile';
+            }
             renderCardDossier();
         }
 
@@ -9068,6 +9223,106 @@
                     }
                 }
             });
+        }
+
+        let gDossierExportPreset = 'pc';
+
+        function setDossierExportPreset(preset) {
+            gDossierExportPreset = (preset === 'mobile') ? 'mobile' : 'pc';
+            const btnPc = document.getElementById('btnExportPresetPc');
+            const btnMobile = document.getElementById('btnExportPresetMobile');
+            if (btnPc && btnMobile) {
+                btnPc.classList.toggle('active', gDossierExportPreset === 'pc');
+                btnMobile.classList.toggle('active', gDossierExportPreset === 'mobile');
+            }
+        }
+
+        async function exportDossierImage() {
+            const btn = document.getElementById('btnExportDossierImage');
+            const origText = btn ? btn.textContent : '📸 保存长图';
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = (gDossierLang === 'en') ? '⏳ Rendering...' : '⏳ 生成中...';
+            }
+            showToast((gDossierLang === 'en') ? '⏳ Rendering high-res poster...' : '⏳ 正在生成高清角色长图，请稍候...');
+
+            try {
+                const loaded = await loadHtml2CanvasIfNeeded();
+                if (!loaded || !window.html2canvas) {
+                    showToast('未能加载长图渲染引擎，请刷新重试', 3500);
+                    return;
+                }
+
+                if (gCardViewMode !== 'long') {
+                    setCardViewMode('long');
+                    await new Promise(r => setTimeout(r, 150));
+                }
+
+                const bodyEl = document.getElementById('cardDossierBody');
+                const posterEl = bodyEl ? bodyEl.querySelector('.dossier-poster') : null;
+                if (!posterEl) {
+                    showToast('未找到长图内容区域');
+                    return;
+                }
+
+                // Clone poster into a clean off-screen wrapper with exact width so there is zero right-side gap
+                const isMobilePreset = (gDossierExportPreset === 'mobile');
+                const targetWidth = isMobilePreset ? 440 : (posterEl.offsetWidth || 860);
+                const pad = isMobilePreset ? 8 : 12;
+                const exportWrap = document.createElement('div');
+                exportWrap.style.cssText = `position: fixed; left: -99999px; top: 0; width: ${targetWidth + pad * 2}px; padding: ${pad}px; background: #060b14; box-sizing: border-box; z-index: -1;`;
+                const clonedPoster = posterEl.cloneNode(true);
+                if (isMobilePreset) {
+                    clonedPoster.classList.add('mobile-export');
+                }
+                clonedPoster.style.width = `${targetWidth}px`;
+                clonedPoster.style.margin = '0';
+                exportWrap.appendChild(clonedPoster);
+                document.body.appendChild(exportWrap);
+
+                let canvas;
+                try {
+                    await new Promise(r => setTimeout(r, 150));
+                    canvas = await window.html2canvas(exportWrap, {
+                        backgroundColor: '#060b14',
+                        scale: 2,
+                        useCORS: true,
+                        logging: false
+                    });
+                } finally {
+                    exportWrap.remove();
+                }
+
+                const bot = gCurCardData || {};
+                const rawName = (gDossierLang === 'en' ? (bot.name_en || bot.name_zh) : (bot.name_zh || bot.name_en)) || bot.bot_id || 'bot';
+                const safeName = String(rawName).replace(/[\\/:*?"<>|\s]+/g, '_');
+                const dateStr = new Date().toISOString().slice(0, 10);
+                const fileName = `TFTF_${safeName}_${gDossierLang}_${gDossierExportPreset}_${dateStr}.png`;
+
+                canvas.toBlob(blob => {
+                    if (!blob) {
+                        showToast('长图渲染失败，请重试');
+                        return;
+                    }
+                    const blobUrl = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = blobUrl;
+                    link.download = fileName;
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+                    setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+                    showToast('🎉 角色高清长图已生成并开始下载！');
+                }, 'image/png');
+            } catch (err) {
+                console.error('Export dossier image error:', err);
+                showToast('长图生成失败: ' + (err.message || err), 4000);
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = (gDossierLang === 'en') ? '📸 Save Poster' : '📸 保存长图';
+                }
+            }
         }
 
         function fmtDossierDesc(text) {
@@ -9161,8 +9416,8 @@
             const heroHtml = `
                 <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:24px;align-items:center;margin-bottom:24px;">
                     <div style="display:flex;justify-content:center;background:radial-gradient(circle at 50% 50%, rgba(0,240,255,0.2) 0%, rgba(0,114,255,0.06) 50%, transparent 72%);border-radius:20px;padding:16px;border:1px solid rgba(0,240,255,0.18);">
-                        <div style="position:relative;width:100%;max-width:260px;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;">
-                            <img src="${bot.portrait_large_url || bot.portrait_url}" onerror="this.onerror=null; this.src='${bot.portrait_url}';" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 24px ${classObj.color_hex}66);position:relative;z-index:2;">
+                        <div style="position:relative;width:100%;max-width:260px;height:280px;display:flex;align-items:center;justify-content:center;">
+                            <img src="${bot.portrait_large_url || bot.portrait_url}" onerror="this.onerror=null; this.src='${bot.portrait_url}';" style="max-width:100%;max-height:100%;width:auto;height:auto;display:block;filter:drop-shadow(0 0 24px ${classObj.color_hex}66);position:relative;z-index:2;">
                             <div style="position:absolute;bottom:0;left:0;right:0;height:40px;background:linear-gradient(to top, #060b14, transparent);z-index:3;"></div>
                         </div>
                     </div>

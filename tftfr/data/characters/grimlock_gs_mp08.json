@@ -6,8 +6,8 @@
   "class": "braw",
   "star_default": 5,
   "source": "Kabam",
-  "health_mult": 1,
-  "attack_mult": 1,
+  "health_mult": 1.0,
+  "attack_mult": 1.0,
   "crit_chance": null,
   "crit_damage": null,
   "crit_chance_ranged": null,
@@ -15,15 +15,15 @@
   "block_proficiency": 0.5,
   "mana_gain_mult": 1,
   "origin": "Generation 1",
-  "desc_zh": "",
+  "desc_zh": "被公认为最优秀的战略专家之一，也许他的自尊大如整个赛博坦—钢索自封为机械恐龙之王。他虽然固执桀骜，但强大的恐龙形态与烈焰利齿足以撕碎一切敌阵。",
   "desc_en": "",
   "note": "恐龙派领袖 格斗系",
   "pua_faction_icon": "E132",
   "pua_class_icon": "",
-  "updated_at": "2026-11-02 08:58:24",
-  "hp": 39256,
-  "attack": 2490,
-  "rating": 10320,
+  "updated_at": "2026-12-08 10:59:08",
+  "hp": 51106,
+  "attack": 3245,
+  "rating": 8220,
   "sp1_name_zh": "恐龙战队",
   "sp1_name_en": "Dino Force",
   "sp2_name_zh": "震颤",
@@ -31,7 +31,7 @@
   "sp3_name_zh": "国王",
   "sp3_name_en": "The King!",
   "effective_crit_chance": 0.08,
-  "effective_crit_damage": 1.35,
+  "effective_crit_damage": 1.3,
   "effective_crit_ranged": 0.08,
   "effective_crit_melee": 0.08,
   "portrait_url": "portraits/grimlock_gs_mp08.png",
@@ -49,7 +49,7 @@
       "raw_data_json": "",
       "sort_order": 5,
       "synergy_bots": [],
-      "status": "rejected"
+      "status": "implemented"
     },
     {
       "id": 2534,
@@ -63,7 +63,7 @@
       "raw_data_json": "",
       "sort_order": 7,
       "synergy_bots": [],
-      "status": "rejected"
+      "status": "implemented"
     },
     {
       "id": 2538,
@@ -143,7 +143,7 @@
       "desc_zh": "重击全程进入不可阻挡状态，并刷新身上所有近战增益的倒计时。",
       "desc_en": "",
       "pua_icon": "E915",
-      "status": "priority",
+      "status": "implemented",
       "synergy_bots": [],
       "bot_id": "grimlock_gs_mp08",
       "category": "passive",
@@ -249,6 +249,18 @@
       "pua_icon": "E915",
       "status": "unimplemented",
       "sort_order": 16
+    },
+    {
+      "id": 2554,
+      "bot_id": "grimlock_gs_mp08",
+      "category": "passive",
+      "title_zh": "伤害免疫",
+      "title_en": "Damage Immune",
+      "desc_zh": "重击和所有特殊技在动画全过程中免疫任何伤害 //包括DOT，黑暗燃烧，即时震击和G1铁皮的招牌反伤等",
+      "desc_en": "",
+      "pua_icon": "",
+      "status": "priority",
+      "sort_order": 17
     }
   ]
 }

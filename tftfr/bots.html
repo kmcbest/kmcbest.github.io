@@ -3665,6 +3665,22 @@
                     <button class="btn-save-stats" onclick="saveCharacterStats()">保存角色数值设定</button>
                 </div>
 
+                <!-- Editable Character Dossier / Bio Box -->
+                <div class="ability-card" id="charDossierEditBox" style="margin-bottom: 16px; border-color: rgba(56, 189, 248, 0.25); background: rgba(15, 23, 42, 0.65);">
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 10px; flex-wrap: wrap;">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span style="font-size: 13px; font-weight: 700; color: #38BDF8;">📖 机体档案 / 背景故事 (Dossier & Lore)</span>
+                            <div class="desc-tabs-nav" id="dossierEditLangTabs" style="margin-bottom: 0;">
+                                <button type="button" class="desc-tab-btn active" onclick="switchDossierEditLang(this, 'zh')">中文</button>
+                                <button type="button" class="desc-tab-btn" id="btnDossierEditEnTab" onclick="switchDossierEditLang(this, 'en')">英文</button>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-card-action save" onclick="saveCharacterDossier()">保存档案</button>
+                    </div>
+                    <textarea class="ability-desc-textarea" id="inpDescZh" rows="3" placeholder="输入或编辑角色中文机体档案（同步展示在长图 01 // 机体档案）..." onfocus="this.dataset.origVal = this.value" onblur="handleDossierInputBlur(this)"></textarea>
+                    <textarea class="ability-desc-textarea" id="inpDescEn" rows="3" placeholder="Enter or edit English character dossier / lore..." style="display: none;" onfocus="this.dataset.origVal = this.value" onblur="handleDossierInputBlur(this)"></textarea>
+                </div>
+
                 <!-- Ability Sections Container -->
                 <div id="mAbilitySectionsContainer">
                     <!-- Populated dynamically -->
@@ -6297,6 +6313,28 @@
                 const descEl = document.getElementById('mDescZh');
                 if (descEl) descEl.innerText = data.desc_zh || data.note || '';
 
+                const inpDescZh = document.getElementById('inpDescZh');
+                const inpDescEn = document.getElementById('inpDescEn');
+                if (inpDescZh) {
+                    inpDescZh.value = data.desc_zh || '';
+                    inpDescZh.dataset.origVal = inpDescZh.value;
+                    inpDescZh.style.display = 'block';
+                }
+                if (inpDescEn) {
+                    inpDescEn.value = data.desc_en || '';
+                    inpDescEn.dataset.origVal = inpDescEn.value;
+                    inpDescEn.style.display = 'none';
+                }
+                const dossierTabs = document.getElementById('dossierEditLangTabs');
+                if (dossierTabs) {
+                    const btns = dossierTabs.querySelectorAll('.desc-tab-btn');
+                    if (btns[0]) btns[0].classList.add('active');
+                    if (btns[1]) {
+                        btns[1].classList.remove('active');
+                        btns[1].innerHTML = `英文${(data.desc_en && data.desc_en.trim()) ? '<span class="badge-dot" title="已填英文"></span>' : ''}`;
+                    }
+                }
+
                 // Render Categorized Abilities
                 renderCategorizedAbilities(data.abilities || []);
 
@@ -6693,6 +6731,55 @@
 
         let gSavingStats = false;
         let gQueuedStats = false;
+
+        function switchDossierEditLang(btn, lang) {
+            const nav = document.getElementById('dossierEditLangTabs');
+            if (nav) {
+                nav.querySelectorAll('.desc-tab-btn').forEach(b => b.classList.remove('active'));
+            }
+            if (btn) btn.classList.add('active');
+            const taZh = document.getElementById('inpDescZh');
+            const taEn = document.getElementById('inpDescEn');
+            if (taZh) taZh.style.display = (lang === 'zh') ? 'block' : 'none';
+            if (taEn) taEn.style.display = (lang === 'en') ? 'block' : 'none';
+        }
+
+        function handleDossierInputBlur(el) {
+            if (!el) return;
+            const orig = el.dataset.origVal !== undefined ? el.dataset.origVal : '';
+            if (el.value === orig) return;
+            saveCharacterDossier(true);
+        }
+
+        async function saveCharacterDossier(isAutoSave = false) {
+            if (!gCurBotId) return;
+            const taZh = document.getElementById('inpDescZh');
+            const taEn = document.getElementById('inpDescEn');
+            const desc_zh = taZh ? taZh.value.trim() : '';
+            const desc_en = taEn ? taEn.value.trim() : '';
+
+            try {
+                const ret = await saveCharacterData(gCurBotId, { desc_zh, desc_en });
+                if (ret && (ret.ok || ret.success)) {
+                    if (taZh) taZh.dataset.origVal = taZh.value;
+                    if (taEn) taEn.dataset.origVal = taEn.value;
+                    const enTab = document.getElementById('btnDossierEditEnTab');
+                    if (enTab) {
+                        enTab.innerHTML = `英文${desc_en ? '<span class="badge-dot" title="已填英文"></span>' : ''}`;
+                    }
+                    showToast(isAutoSave ? "机体档案已自动保存！" : "机体档案已保存！");
+                } else if (!isAutoSave) {
+                    alert("保存机体档案失败: " + ((ret && ret.error) || "未知错误"));
+                }
+            } catch (err) {
+                console.error("Save dossier failed:", err);
+                if (!isAutoSave) {
+                    alert("保存机体档案失败，请检查网络");
+                } else {
+                    showToast("机体档案自动保存失败", 3000);
+                }
+            }
+        }
 
         // Save Character Stats
         async function saveCharacterStats(isAutoSave = false) {

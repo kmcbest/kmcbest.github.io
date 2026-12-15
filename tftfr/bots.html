@@ -3543,7 +3543,22 @@
             background: rgba(250, 204, 21, 0.16);
             color: #fde047;
             border: 1px solid rgba(250, 204, 21, 0.35);
+            cursor: pointer;
         }
+        .var-curve-detail {
+            width: 100%;
+            margin-top: 3px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: rgba(2, 6, 23, 0.85);
+            border: 1px dashed rgba(250, 204, 21, 0.25);
+            color: #fde68a;
+            font-size: 11px;
+            font-family: Consolas, monospace;
+            line-height: 1.5;
+            display: none;
+        }
+        .var-curve-detail.open { display: block; }
         .btn-var-audited {
             font-size: 11px;
             font-weight: 600;
@@ -6714,22 +6729,55 @@
             const saved = (ab.var_meta && Array.isArray(ab.var_meta.tokens)) ? ab.var_meta.tokens : [];
             if (!saved.length) return fresh;
 
+            const matchedIdx = new Array(fresh.length).fill(-1);
             const usedSaved = new Set();
-            return fresh.map((tok, idx) => {
-                let matchIdx = -1;
-                if (saved[idx] && saved[idx].raw === tok.raw) {
-                    matchIdx = idx;
-                } else {
-                    for (let j = 0; j < saved.length; j++) {
-                        if (!usedSaved.has(j) && saved[j].raw === tok.raw) {
-                            matchIdx = j;
-                            break;
+
+            // Pass 1: exact raw match (same index preferred)
+            fresh.forEach((tok, idx) => {
+                if (saved[idx] && !usedSaved.has(idx) && saved[idx].raw === tok.raw) {
+                    matchedIdx[idx] = idx;
+                    usedSaved.add(idx);
+                }
+            });
+            fresh.forEach((tok, idx) => {
+                if (matchedIdx[idx] >= 0) return;
+                for (let j = 0; j < saved.length; j++) {
+                    if (!usedSaved.has(j) && saved[j].raw === tok.raw) {
+                        matchedIdx[idx] = j;
+                        usedSaved.add(j);
+                        break;
+                    }
+                }
+            });
+
+            // Pass 2: if user edited a value (e.g. 20.7% -> 23%), keep same-slot/same-unit or curve-matched metadata
+            fresh.forEach((tok, idx) => {
+                if (matchedIdx[idx] >= 0) return;
+                const tokVal = parseFloat(String(tok.num).replace(/^\+/, ''));
+                // Try matching unused saved entry whose Fandom curve contains the edited number
+                for (let j = 0; j < saved.length; j++) {
+                    if (usedSaved.has(j)) continue;
+                    const s = saved[j];
+                    if ((s.unit || '') === (tok.unit || '') && s.curve && typeof s.curve === 'object') {
+                        const vals = Object.values(s.curve);
+                        if (vals.some(v => Math.abs(Number(v) - tokVal) <= 0.25)) {
+                            matchedIdx[idx] = j;
+                            usedSaved.add(j);
+                            return;
                         }
                     }
                 }
-                if (matchIdx >= 0) {
-                    usedSaved.add(matchIdx);
-                    const s = saved[matchIdx];
+                // Otherwise fallback to same slot index if token counts match or unit matches
+                if (saved[idx] && !usedSaved.has(idx) && ((saved[idx].unit || '') === (tok.unit || '') || saved.length === fresh.length)) {
+                    matchedIdx[idx] = idx;
+                    usedSaved.add(idx);
+                }
+            });
+
+            return fresh.map((tok, idx) => {
+                const j = matchedIdx[idx];
+                if (j >= 0) {
+                    const s = saved[j];
                     return Object.assign({}, tok, {
                         kind: s.kind || tok.kind,
                         min: (s.min !== undefined && s.min !== null) ? String(s.min) : '',
@@ -6794,11 +6842,14 @@
             return toks.map((tok, idx) => {
                 const showMin = tok.kind !== 'const';
                 let curveBadge = '';
+                let curveDetail = '';
                 if (showMin && tok.curve && typeof tok.curve === 'object') {
                     const ks = Object.keys(tok.curve).sort((a, b) => Number(a) - Number(b));
                     if (ks.length >= 2) {
-                        const tipText = ks.map(k => (tok.kind === 'sig' ? 'Lv' : 'R') + k + ':' + tok.curve[k]).join(' | ');
-                        curveBadge = `<span class="var-en-hint-badge" title="${escapeHtml((tok.curve_col ? tok.curve_col + ': ' : '') + tipText)}">📈 Fandom ${ks.length}档 (${tok.curve[ks[0]]}→${tok.curve[ks[ks.length - 1]]})</span>`;
+                        const tipText = ks.map(k => (tok.kind === 'sig' ? 'Lv' : 'R') + k + ':' + tok.curve[k] + (tok.unit || '')).join(' · ');
+                        const detId = `var_curve_det_${ab.id}_${idx}`;
+                        curveBadge = `<button type="button" class="var-en-hint-badge" onclick="var el=document.getElementById('${detId}'); if(el) el.classList.toggle('open');" title="点击展开/收起各阶明细">${escapeHtml('📈 Fandom ' + ks.length + '档 (' + tok.curve[ks[0]] + '→' + tok.curve[ks[ks.length - 1]] + ')')}</button>`;
+                        curveDetail = `<div class="var-curve-detail" id="${detId}">${escapeHtml((tok.curve_col ? '[' + tok.curve_col + '] ' : '') + tipText)}</div>`;
                     }
                 }
                 return `
@@ -6815,6 +6866,7 @@
                             <span>→Max:${escapeHtml(tok.num)}</span>
                         </span>
                         ${curveBadge}
+                        ${curveDetail}
                     </div>
                 `;
             }).join('');

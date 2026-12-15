@@ -3509,6 +3509,162 @@
             transform: none;
         }
 
+        /* Variable Audit & White/Yellow Preview Integration */
+        .var-audit-box {
+            margin-top: 8px;
+            background: rgba(9, 14, 26, 0.88);
+            border: 1px solid rgba(250, 204, 21, 0.24);
+            border-radius: 8px;
+            padding: 8px 10px;
+        }
+        .var-audit-box.is-audited {
+            border-color: rgba(34, 197, 94, 0.45);
+        }
+        .var-audit-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .var-audit-title {
+            font-size: 11px;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .var-en-hint-badge {
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 4px;
+            background: rgba(250, 204, 21, 0.16);
+            color: #fde047;
+            border: 1px solid rgba(250, 204, 21, 0.35);
+        }
+        .btn-var-audited {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 5px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: rgba(30, 41, 59, 0.9);
+            color: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-var-audited.active {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: #10b981;
+            color: #6ee7b7;
+        }
+        .var-audit-preview {
+            font-size: 13px;
+            line-height: 1.75;
+            color: #cbd5e1;
+            background: rgba(5, 8, 16, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 6px;
+            padding: 8px 10px;
+            white-space: pre-wrap;
+        }
+        .var-tok {
+            display: inline-block;
+            cursor: pointer;
+            padding: 0 5px;
+            margin: 0 1px;
+            border-radius: 4px;
+            user-select: none;
+            transition: transform 0.1s;
+        }
+        .var-tok:active { transform: scale(0.95); }
+        .var-tok.kind-const {
+            color: #f8fafc;
+            font-weight: 600;
+            background: rgba(248, 250, 252, 0.08);
+            border-bottom: 1px solid rgba(248, 250, 252, 0.35);
+        }
+        .var-tok.kind-rank {
+            color: #ffd700;
+            font-weight: 700;
+            background: rgba(250, 204, 21, 0.15);
+            border-bottom: 1px dashed #ffd700;
+        }
+        .var-tok.kind-sig {
+            color: #fbbf24;
+            font-weight: 800;
+            background: rgba(245, 158, 11, 0.2);
+            border-bottom: 1px dashed #f97316;
+        }
+        .var-tok-ctrls {
+            margin-top: 7px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .var-ctrl-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 7px;
+            border-radius: 5px;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(51, 65, 85, 0.65);
+            font-size: 11px;
+        }
+        .var-ctrl-raw {
+            min-width: 54px;
+            font-family: Consolas, monospace;
+            font-weight: 700;
+            font-size: 12px;
+            color: #e2e8f0;
+        }
+        .var-seg {
+            display: inline-flex;
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid rgba(71, 85, 105, 0.8);
+        }
+        .var-seg button {
+            border: none;
+            border-right: 1px solid rgba(71, 85, 105, 0.8);
+            background: rgba(15, 23, 42, 0.9);
+            color: #94a3b8;
+            font-size: 11px;
+            padding: 4px 8px;
+            cursor: pointer;
+        }
+        .var-seg button:last-child { border-right: none; }
+        .var-seg button.sel-const { background: #334155; color: #f8fafc; font-weight: 700; }
+        .var-seg button.sel-rank { background: #854d0e; color: #fef08a; font-weight: 700; }
+        .var-seg button.sel-sig { background: #9a3412; color: #ffedd5; font-weight: 700; }
+        .var-min-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: #94a3b8;
+        }
+        .var-min-input {
+            width: 64px;
+            padding: 2px 5px;
+            border-radius: 4px;
+            border: 1px solid rgba(100, 116, 139, 0.6);
+            background: rgba(2, 6, 23, 0.85);
+            color: #fde047;
+            font-size: 11px;
+            font-family: Consolas, monospace;
+        }
+        .dossier-num-const { color: #f8fafc; font-weight: 600; }
+        .dossier-num-var { color: #ffd700; font-weight: 700; }
+        @media (max-width: 600px) {
+            .var-tok { padding: 2px 6px; margin: 1px 2px; font-size: 14px; }
+            .var-seg button { padding: 6px 10px; font-size: 12px; }
+            .btn-var-audited { padding: 5px 10px; font-size: 12px; }
+        }
+
 </style>
 </head>
 <body>
@@ -3524,6 +3680,9 @@
                 </button>
                 <button type="button" class="btn-sync-all-abilities" onclick="rebuildAndSyncAllAbilitiesFromCloud(this)" title="全量从云端 81 位角色档案聚合最新技能总库，刷新自动匹配与复制库">
                     <span style="font-size: 13px; margin-right: 4px;">🔄</span>全量同步技能库
+                </button>
+                <button type="button" class="btn-sync-all-abilities" style="border-color: rgba(250, 204, 21, 0.45); color: #FDE047;" onclick="exportVariableScalingSpec()" title="导出全量角色变量审计工单 JSON（含 desc_zh 与 var_meta）">
+                    <span style="font-size: 13px; margin-right: 4px;">📊</span>导出变量工单
                 </button>
             </div>
             <div class="controls-bar">
@@ -3542,6 +3701,11 @@
                     <button class="filter-btn source-filter-btn" id="btnSource_Kabam" onclick="filterSource('Kabam', this)">Kabam (61)</button>
                     <button class="filter-btn source-filter-btn" id="btnSource_Netflix" onclick="filterSource('Netflix', this)">Netflix (2)</button>
                     <button class="filter-btn source-filter-btn" id="btnSource_Revival" onclick="filterSource('Revival', this)">Revival (15)</button>
+                </div>
+                <div class="filter-group">
+                    <button class="filter-btn var-filter-btn active" id="btnVar_all" onclick="filterVarAudit('all', this)">全部变量状态</button>
+                    <button class="filter-btn var-filter-btn" id="btnVar_pending" onclick="filterVarAudit('pending', this)" title="仅显示含已实现/部分实现技能且尚未核对完变量的角色">待审变量</button>
+                    <button class="filter-btn var-filter-btn" id="btnVar_done" onclick="filterVarAudit('done', this)" title="已核对完变量的角色">变量已核对</button>
                 </div>
             </div>
         </div>
@@ -3585,6 +3749,13 @@
                 <span class="overview-value">
                     <span id="statImplementedCount" style="color: #38BDF8;">0</span>
                     <span style="font-size: 13px; font-weight: 500; color: #7DD3FC;">项</span>
+                </span>
+            </div>
+            <div class="overview-card" onclick="filterVarAudit('pending', document.getElementById('btnVar_pending'))" style="cursor:pointer; border-color: rgba(250, 204, 21, 0.3);" title="点击筛选出尚未核对完变量的角色">
+                <span class="overview-label" style="color:#FDE047;">变量审校进度</span>
+                <span class="overview-value" style="font-size:18px;">
+                    <span id="statVarAuditedAbilities" style="color: #FFD700;">0</span>
+                    <span style="font-size: 12px; font-weight: 500; color: #94A3B8;">/ <span id="statVarTotalAbilities">0</span> 条</span>
                 </span>
             </div>
         </div>
@@ -5096,6 +5267,23 @@
             if (bBadge) bBadge.innerText = `${botsCount} 个机器人`;
             if (cBadge) cBadge.innerText = `${totalImplemented} 条已实现`;
             if (pBadge) pBadge.innerText = `${totalPartial} 条部分实现`;
+
+            let varAudited = 0;
+            let varTotal = 0;
+            for (const bId in bots) {
+                const b = bots[bId];
+                const abs = (b && Array.isArray(b.abilities)) ? b.abilities : [];
+                abs.forEach(a => {
+                    if (!a || a.category === 'synergy') return;
+                    if (a.status !== 'implemented' && a.status !== 'partial') return;
+                    varTotal++;
+                    if (a.var_meta && a.var_meta.audited) varAudited++;
+                });
+            }
+            const varAudEl = document.getElementById('statVarAuditedAbilities');
+            const varTotEl = document.getElementById('statVarTotalAbilities');
+            if (varAudEl) varAudEl.innerText = varAudited;
+            if (varTotEl) varTotEl.innerText = varTotal;
         }
 
         function openImplementedModal() {
@@ -5661,6 +5849,15 @@
                         if (bot.faction !== gActiveFactionFilter) return false;
                     }
                     if (gActiveSourceFilter !== 'all' && bot.source !== gActiveSourceFilter) return false;
+                    if (gActiveVarAuditFilter !== 'all') {
+                        const botData = (gAllBotsData && gAllBotsData[bot.bot_id]) ? gAllBotsData[bot.bot_id] : null;
+                        const abs = (botData && Array.isArray(botData.abilities)) ? botData.abilities : [];
+                        const targetAbs = abs.filter(a => a && a.category !== 'synergy' && (a.status === 'implemented' || a.status === 'partial'));
+                        if (targetAbs.length === 0) return false;
+                        const allAudited = targetAbs.every(a => a.var_meta && a.var_meta.audited);
+                        if (gActiveVarAuditFilter === 'pending' && allAudited) return false;
+                        if (gActiveVarAuditFilter === 'done' && !allAudited) return false;
+                    }
                     if (q) {
                         const matchNameZh = bot.name_zh && bot.name_zh.toLowerCase().includes(q);
                         const matchNameEn = bot.name_en && bot.name_en.toLowerCase().includes(q);
@@ -5685,7 +5882,7 @@
                     return (a.name_zh || a.bot_id).localeCompare(b.name_zh || b.bot_id, 'zh-Hans-CN');
                 });
 
-                if (botsInClass.length === 0 && (q || gActiveFactionFilter !== 'all' || gActiveSourceFilter !== 'all')) {
+                if (botsInClass.length === 0 && (q || gActiveFactionFilter !== 'all' || gActiveSourceFilter !== 'all' || gActiveVarAuditFilter !== 'all')) {
                     return;
                 }
 
@@ -6447,6 +6644,269 @@
             }
         }
 
+        // ==========================================================
+        // Ability Variable Audit & White/Yellow Highlight Helpers
+        // ==========================================================
+        const gVarAuditSaveTimers = {};
+
+        function classifyAbilityNumberHeuristic(text, start, end, numStr, unit, category, descEn) {
+            let unitNorm = (unit || '').trim().toLowerCase();
+            if (unitNorm === '％') unitNorm = '%';
+            const prefixCtx = text.slice(Math.max(0, start - 10), start);
+            const suffixCtx = text.slice(end, Math.min(text.length, end + 12));
+            const val = parseFloat(numStr.replace(/^\+/, ''));
+
+            if (!unitNorm && /(SP|S|L|M|MP-?|T|v)\s*$/i.test(prefixCtx)) return null;
+            if (['层', '次', '击', '连击', '格', '名', '个', '点'].includes(unitNorm)) return 'const';
+            if (prefixCtx.endsWith('第')) return 'const';
+            if (/(生命值|血量|HP)[<>＜＞=低于高于超过不足]*$/.test(prefixCtx) || (unitNorm === '%' && /^(以上|以下|生命)/.test(suffixCtx))) {
+                return 'const';
+            }
+            if (unitNorm === '%' && Math.abs(val - 100) < 1e-6 && /(概率|几率|必定|必然)/.test(suffixCtx + prefixCtx)) {
+                return 'const';
+            }
+            const enDurVar = /\bfor\s+\{\{var_\d+\}\}/i.test(descEn || '');
+            const enHasVar = /\{\{var_\d+\}\}/.test(descEn || '');
+            if (unitNorm === '秒' || unitNorm === 's') {
+                if (enDurVar && category === 'signature') return 'sig';
+                return 'const';
+            }
+            if (category === 'signature') {
+                return (unitNorm === '%' || enHasVar) ? 'sig' : 'const';
+            }
+            if (unitNorm === '%' || enHasVar) return 'rank';
+            return 'const';
+        }
+
+        function extractAbilityNumericTokens(descZh, category, descEn) {
+            const text = descZh || '';
+            if (!text) return [];
+            const re = /(^|[^A-Za-z0-9_.])([+-]?\d+(?:\.\d+)?)\s*(%|％|秒|s(?![A-Za-z0-9_])|层|次|击|连击|格|名|个|点)?/gi;
+            const tokens = [];
+            let m;
+            while ((m = re.exec(text)) !== null) {
+                const leadLen = m[1] ? m[1].length : 0;
+                const start = m.index + leadLen;
+                const numStr = m[2];
+                const unit = m[3] || '';
+                const rawFull = m[0].slice(leadLen);
+                const end = start + rawFull.length;
+                const kind = classifyAbilityNumberHeuristic(text, start, end, numStr, unit, category, descEn);
+                if (kind === null) continue;
+                tokens.push({
+                    start: start,
+                    end: end,
+                    raw: rawFull,
+                    num: numStr,
+                    unit: unit,
+                    kind: kind,
+                    min: ''
+                });
+            }
+            return tokens;
+        }
+
+        function getEffectiveAbilityTokens(ab) {
+            if (!ab) return [];
+            const fresh = extractAbilityNumericTokens(ab.desc_zh || '', ab.category || 'passive', ab.desc_en || '');
+            const saved = (ab.var_meta && Array.isArray(ab.var_meta.tokens)) ? ab.var_meta.tokens : [];
+            if (!saved.length) return fresh;
+
+            const usedSaved = new Set();
+            return fresh.map((tok, idx) => {
+                let matchIdx = -1;
+                if (saved[idx] && saved[idx].raw === tok.raw) {
+                    matchIdx = idx;
+                } else {
+                    for (let j = 0; j < saved.length; j++) {
+                        if (!usedSaved.has(j) && saved[j].raw === tok.raw) {
+                            matchIdx = j;
+                            break;
+                        }
+                    }
+                }
+                if (matchIdx >= 0) {
+                    usedSaved.add(matchIdx);
+                    const s = saved[matchIdx];
+                    return Object.assign({}, tok, {
+                        kind: s.kind || tok.kind,
+                        min: (s.min !== undefined && s.min !== null) ? String(s.min) : ''
+                    });
+                }
+                return tok;
+            });
+        }
+
+        function materializeVarMeta(ab, markAuditedPatch) {
+            if (!ab) return null;
+            const toks = getEffectiveAbilityTokens(ab);
+            const prevAudited = Boolean(ab.var_meta && ab.var_meta.audited);
+            ab.var_meta = {
+                version: 1,
+                audited: markAuditedPatch !== undefined ? Boolean(markAuditedPatch) : prevAudited,
+                tokens: toks.map(t => ({
+                    raw: t.raw,
+                    max: parseFloat(String(t.num).replace(/^\+/, '')),
+                    unit: t.unit || '',
+                    kind: t.kind,
+                    min: t.min !== '' && !isNaN(parseFloat(t.min)) ? parseFloat(t.min) : null
+                }))
+            };
+            return ab.var_meta;
+        }
+
+        function renderAbilityPreviewInnerHtml(ab) {
+            const text = ab.desc_zh || '';
+            if (!text) return '<span style="color:#64748b;">暂无中文描述，填入后自动抽取数值</span>';
+            const toks = getEffectiveAbilityTokens(ab);
+            if (!toks.length) return escapeHtml(text);
+            let out = '';
+            let pos = 0;
+            toks.forEach((tok, idx) => {
+                if (tok.start > pos) out += escapeHtml(text.slice(pos, tok.start));
+                const minBadge = (tok.kind !== 'const' && tok.min !== '') ? ` (${escapeHtml(tok.min)}→${escapeHtml(tok.num)})` : '';
+                const cls = tok.kind === 'sig' ? 'kind-sig' : (tok.kind === 'rank' ? 'kind-rank' : 'kind-const');
+                const titleTip = tok.kind === 'const' ? '常量(白字) — 点击切为升阶变量' : (tok.kind === 'rank' ? '升阶变量(黄字) — 点击切为觉醒变量' : '觉醒变量(金字) — 点击切为常量');
+                out += `<span class="var-tok ${cls}" onclick="cycleAbilityVarToken('${ab.id}', ${idx})" title="${titleTip}">${escapeHtml(tok.raw)}${minBadge}</span>`;
+                pos = tok.end;
+            });
+            if (pos < text.length) out += escapeHtml(text.slice(pos));
+            return out;
+        }
+
+        function renderAbilityTokenControlsHtml(ab) {
+            const toks = getEffectiveAbilityTokens(ab);
+            if (!toks.length) return '';
+            return toks.map((tok, idx) => {
+                const showMin = tok.kind !== 'const';
+                return `
+                    <div class="var-ctrl-row">
+                        <span class="var-ctrl-raw">${escapeHtml(tok.raw)}</span>
+                        <span class="var-seg">
+                            <button type="button" class="${tok.kind === 'const' ? 'sel-const' : ''}" onclick="setAbilityVarTokenKind('${ab.id}', ${idx}, 'const')">白·常量</button>
+                            <button type="button" class="${tok.kind === 'rank' ? 'sel-rank' : ''}" onclick="setAbilityVarTokenKind('${ab.id}', ${idx}, 'rank')">黄·升阶</button>
+                            <button type="button" class="${tok.kind === 'sig' ? 'sel-sig' : ''}" onclick="setAbilityVarTokenKind('${ab.id}', ${idx}, 'sig')">金·觉醒</button>
+                        </span>
+                        <span class="var-min-box" style="display:${showMin ? 'inline-flex' : 'none'}">
+                            <span>Min:</span>
+                            <input type="text" class="var-min-input" value="${escapeHtml(tok.min)}" placeholder="默认曲线" oninput="setAbilityVarTokenMin('${ab.id}', ${idx}, this.value)">
+                            <span>→Max:${escapeHtml(tok.num)}</span>
+                        </span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function refreshAbilityVarAuditDom(aid) {
+            if (!gCurBotDetail || !gCurBotDetail.abilities) return;
+            const ab = gCurBotDetail.abilities.find(a => String(a.id) === String(aid));
+            if (!ab || ab.category === 'synergy') return;
+            const box = document.getElementById(`var_audit_box_${aid}`);
+            const prev = document.getElementById(`var_preview_${aid}`);
+            const ctrls = document.getElementById(`var_ctrls_${aid}`);
+            const btnAud = document.getElementById(`btn_var_audited_${aid}`);
+            const isAud = Boolean(ab.var_meta && ab.var_meta.audited);
+            if (box) box.classList.toggle('is-audited', isAud);
+            if (btnAud) {
+                btnAud.classList.toggle('active', isAud);
+                btnAud.textContent = isAud ? '✓ 变量已核对' : '标为已核对';
+            }
+            if (prev) prev.innerHTML = renderAbilityPreviewInnerHtml(ab);
+            if (ctrls) ctrls.innerHTML = renderAbilityTokenControlsHtml(ab);
+        }
+
+        function scheduleVarMetaCloudSave(aid) {
+            if (!gCurBotDetail || !gCurBotDetail.abilities) return;
+            const ab = gCurBotDetail.abilities.find(a => String(a.id) === String(aid));
+            if (!ab) return;
+            saveToLocalStorageDraft(gCurBotId, gCurBotDetail);
+            clearTimeout(gVarAuditSaveTimers[aid]);
+            gVarAuditSaveTimers[aid] = setTimeout(async () => {
+                try {
+                    await saveAbilityData(aid, { var_meta: ab.var_meta });
+                    showToast('变量标注已同步云端 ✓', 1500);
+                } catch (e) {
+                    console.warn('var_meta auto-save error:', e);
+                }
+            }, 450);
+        }
+
+        function cycleAbilityVarToken(aid, idx) {
+            if (!gCurBotDetail || !gCurBotDetail.abilities) return;
+            const ab = gCurBotDetail.abilities.find(a => String(a.id) === String(aid));
+            if (!ab) return;
+            const toks = getEffectiveAbilityTokens(ab);
+            if (!toks[idx]) return;
+            const order = ['const', 'rank', 'sig'];
+            const nextKind = order[(order.indexOf(toks[idx].kind) + 1) % order.length];
+            setAbilityVarTokenKind(aid, idx, nextKind);
+        }
+
+        function setAbilityVarTokenKind(aid, idx, kind) {
+            if (!gCurBotDetail || !gCurBotDetail.abilities) return;
+            const ab = gCurBotDetail.abilities.find(a => String(a.id) === String(aid));
+            if (!ab) return;
+            const toks = getEffectiveAbilityTokens(ab);
+            if (!toks[idx]) return;
+            toks[idx].kind = kind;
+            ab.var_meta = {
+                version: 1,
+                audited: Boolean(ab.var_meta && ab.var_meta.audited),
+                tokens: toks.map(t => ({
+                    raw: t.raw,
+                    max: parseFloat(String(t.num).replace(/^\+/, '')),
+                    unit: t.unit || '',
+                    kind: t.kind,
+                    min: t.min !== '' && !isNaN(parseFloat(t.min)) ? parseFloat(t.min) : null
+                }))
+            };
+            refreshAbilityVarAuditDom(aid);
+            scheduleVarMetaCloudSave(aid);
+        }
+
+        function setAbilityVarTokenMin(aid, idx, val) {
+            if (!gCurBotDetail || !gCurBotDetail.abilities) return;
+            const ab = gCurBotDetail.abilities.find(a => String(a.id) === String(aid));
+            if (!ab) return;
+            const toks = getEffectiveAbilityTokens(ab);
+            if (!toks[idx]) return;
+            toks[idx].min = (val || '').trim();
+            ab.var_meta = {
+                version: 1,
+                audited: Boolean(ab.var_meta && ab.var_meta.audited),
+                tokens: toks.map(t => ({
+                    raw: t.raw,
+                    max: parseFloat(String(t.num).replace(/^\+/, '')),
+                    unit: t.unit || '',
+                    kind: t.kind,
+                    min: t.min !== '' && !isNaN(parseFloat(t.min)) ? parseFloat(t.min) : null
+                }))
+            };
+            const prev = document.getElementById(`var_preview_${aid}`);
+            if (prev) prev.innerHTML = renderAbilityPreviewInnerHtml(ab);
+            scheduleVarMetaCloudSave(aid);
+        }
+
+        async function toggleAbilityVarAudited(aid) {
+            if (!gCurBotDetail || !gCurBotDetail.abilities) return;
+            const ab = gCurBotDetail.abilities.find(a => String(a.id) === String(aid));
+            if (!ab) return;
+            const nextAud = !(ab.var_meta && ab.var_meta.audited);
+            materializeVarMeta(ab, nextAud);
+            refreshAbilityVarAuditDom(aid);
+            saveToLocalStorageDraft(gCurBotId, gCurBotDetail);
+            clearTimeout(gVarAuditSaveTimers[aid]);
+            try {
+                await saveAbilityData(aid, { var_meta: ab.var_meta });
+                if (typeof updateImplementedSummary === 'function') updateImplementedSummary();
+                if (gActiveVarAuditFilter !== 'all') renderDashboard();
+                showToast(nextAud ? '✓ 已标记变量核对并同步云端' : '已取消变量核对标记');
+            } catch (err) {
+                console.error('toggleAbilityVarAudited failed:', err);
+                showToast('云端保存失败，请重试', 3000);
+            }
+        }
+
         function createAbilityCardElement(ab) {
             const abCard = document.createElement('div');
             abCard.className = 'ability-card';
@@ -6514,6 +6974,19 @@
                     <textarea class="ability-desc-textarea desc-ta-zh" id="desc_zh_${ab.id}" data-orig-val="${escapeHtml(ab.desc_zh || '')}" onfocus="this.dataset.origVal = this.value" oninput="updateDraftFromInput(${ab.id})" onblur="handleAbilityInputBlur(this, ${ab.id})" placeholder="${(ab.category && ab.category.startsWith('sp')) ? '特殊技效果机制描述 (如: 100%几率施放震击，在4秒内造成...)...' : '中文机制与效果描述...'}">${escapeHtml(ab.desc_zh || '')}</textarea>
                     <textarea class="ability-desc-textarea desc-ta-en" id="desc_en_${ab.id}" data-orig-val="${escapeHtml(ab.desc_en || '')}" onfocus="this.dataset.origVal = this.value" oninput="updateDraftFromInput(${ab.id})" onblur="handleAbilityInputBlur(this, ${ab.id})" placeholder="${(ab.category && ab.category.startsWith('sp')) ? 'Special attack effect description...' : 'English mechanics & effect description...'}" style="display: none;">${escapeHtml(ab.desc_en || '')}</textarea>
                 </div>
+                ${ab.category !== 'synergy' ? `
+                <div class="var-audit-box ${(ab.var_meta && ab.var_meta.audited) ? 'is-audited' : ''}" id="var_audit_box_${ab.id}">
+                    <div class="var-audit-header">
+                        <span class="var-audit-title">
+                            <span>🎨 白/黄字与变量标注（点击数字切颜色）</span>
+                            ${/\{\{var_\d+\}\}/.test(ab.desc_en || '') ? '<span class="var-en-hint-badge" title="英文原版描述包含 {{var_X}} 变量模板提示">EN含{{var}}</span>' : ''}
+                        </span>
+                        <button type="button" class="btn-var-audited ${(ab.var_meta && ab.var_meta.audited) ? 'active' : ''}" id="btn_var_audited_${ab.id}" onclick="toggleAbilityVarAudited('${ab.id}')">${(ab.var_meta && ab.var_meta.audited) ? '✓ 变量已核对' : '标为已核对'}</button>
+                    </div>
+                    <div class="var-audit-preview" id="var_preview_${ab.id}">${renderAbilityPreviewInnerHtml(ab)}</div>
+                    <div class="var-tok-ctrls" id="var_ctrls_${ab.id}">${renderAbilityTokenControlsHtml(ab)}</div>
+                </div>
+                ` : ''}
             `;
 
             if (ab.category === 'synergy') {
@@ -6879,6 +7352,10 @@
             if (enInp) ab.title_en = enInp.value;
             if (descZhInp) ab.desc_zh = descZhInp.value;
             if (descEnInp) ab.desc_en = descEnInp.value;
+            if (ab.category !== 'synergy') {
+                materializeVarMeta(ab);
+                refreshAbilityVarAuditDom(aid);
+            }
             gCurBotDetail.updated_at = new Date().toISOString().replace('T', ' ').substring(0, 19);
             clearTimeout(gDraftSaveTimer);
             gDraftSaveTimer = setTimeout(() => {
@@ -6927,6 +7404,10 @@
             if (gCurBotDetail && gCurBotDetail.abilities) {
                 let ab = gCurBotDetail.abilities.find(a => String(a.id) === String(aid));
                 if (ab) {
+                    if (ab.category !== 'synergy') {
+                        const tmpAb = Object.assign({}, ab, payload);
+                        payload.var_meta = materializeVarMeta(tmpAb);
+                    }
                     Object.assign(ab, payload);
                     gCurBotDetail.updated_at = new Date().toISOString().replace('T', ' ').substring(0, 19);
                     saveToLocalStorageDraft(gCurBotId, gCurBotDetail);
@@ -8954,6 +9435,74 @@
             renderDashboard();
         }
 
+        // Filter Variable Audit Status
+        let gActiveVarAuditFilter = 'all';
+        function filterVarAudit(mode, btn) {
+            gActiveVarAuditFilter = mode;
+            document.querySelectorAll('.var-filter-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderDashboard();
+        }
+
+        // Export all bots' variable scaling spec for forward C# codegen
+        async function exportVariableScalingSpec() {
+            try {
+                if (!gOverviewData || !Array.isArray(gOverviewData.characters)) {
+                    showToast('角色列表尚未加载完成', 2500);
+                    return;
+                }
+                showToast('正在聚合云端最新技能与变量标注...');
+                await refreshImplementedFromCloud();
+                const out = {
+                    schema_version: 1,
+                    source: 'kmcbest.github.io/tftfr/bots.html',
+                    exported_at: new Date().toISOString(),
+                    bots: {}
+                };
+                gOverviewData.characters.forEach(c => {
+                    const full = (gAllBotsData && gAllBotsData[c.bot_id]) ? gAllBotsData[c.bot_id] : null;
+                    const abs = (full && Array.isArray(full.abilities)) ? full.abilities : [];
+                    const nonSyn = abs.filter(a => a && a.category !== 'synergy' && (a.status === 'implemented' || a.status === 'partial'));
+                    if (!nonSyn.length) return;
+                    out.bots[c.bot_id] = {
+                        name_zh: c.name_zh || '',
+                        name_en: c.name_en || '',
+                        abilities: nonSyn.map(a => {
+                            const eff = getEffectiveAbilityTokens(a);
+                            return {
+                                id: a.id,
+                                category: a.category,
+                                status: a.status,
+                                title_zh: a.title_zh || '',
+                                desc_zh: a.desc_zh || '',
+                                desc_en: a.desc_en || '',
+                                audited: Boolean(a.var_meta && a.var_meta.audited),
+                                tokens: eff.map(t => ({
+                                    raw: t.raw,
+                                    max_value: parseFloat(String(t.num).replace(/^\+/, '')),
+                                    unit: t.unit || '',
+                                    kind: t.kind,
+                                    min_value: t.min !== '' && !isNaN(parseFloat(t.min)) ? parseFloat(t.min) : null
+                                }))
+                            };
+                        })
+                    };
+                });
+                const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json;charset=utf-8' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `ability_scaling_spec_${new Date().toISOString().slice(0, 10)}.json`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+                showToast('🎉 变量改造工单 JSON 已导出！');
+            } catch (err) {
+                console.error('exportVariableScalingSpec failed:', err);
+                alert('导出失败: ' + (err.message || err));
+            }
+        }
+
         // Search Bot
         function handleSearch() {
             renderDashboard();
@@ -9412,8 +9961,24 @@
             }
         }
 
-        function fmtDossierDesc(text) {
+        function fmtDossierDesc(text, abObj = null) {
             if (!text) return gDossierLang === 'en' ? 'No description available' : '暂无描述';
+            if (abObj && gDossierLang !== 'en' && abObj.desc_zh === text && abObj.category !== 'synergy') {
+                const toks = getEffectiveAbilityTokens(abObj);
+                if (toks.length > 0) {
+                    let out = '';
+                    let pos = 0;
+                    toks.forEach(tok => {
+                        if (tok.start > pos) out += escapeHtml(text.slice(pos, tok.start));
+                        const cls = tok.kind === 'const' ? 'dossier-num-const' : 'dossier-num-var';
+                        const tip = tok.kind === 'const' ? '' : (tok.min !== '' ? ` title="${escapeHtml(tok.min)} → ${escapeHtml(tok.num)}"` : '');
+                        out += `<span class="${cls}"${tip}>${escapeHtml(tok.raw)}</span>`;
+                        pos = tok.end;
+                    });
+                    if (pos < text.length) out += escapeHtml(text.slice(pos));
+                    return out.replace(/\{\{var[_\s]?\w*\}\}/g, '<span class="dossier-var-pill">$&</span>');
+                }
+            }
             return text.replace(/\{\{var[_\s]?\w*\}\}/g, '<span class="dossier-var-pill">$&</span>');
         }
 
@@ -9575,7 +10140,7 @@
                                 ${titleSub ? `<span class="tecnica" style="font-size:11px;color:#f59e0b;">${titleSub}</span>` : ''}
                             </div>
                         </div>
-                        <div style="font-size:12px;color:#e2e8f0;line-height:1.6;">${fmtDossierDesc(descText)}</div>
+                        <div style="font-size:12px;color:#e2e8f0;line-height:1.6;">${fmtDossierDesc(descText, s)}</div>
                     </div>
                 `;
             }).join('') : `<div style="font-size:12px;color:#64748b;font-style:italic;">${isEn ? 'No signature ability configured' : '暂无招牌能力配置'}</div>`;
@@ -9596,7 +10161,7 @@
                                     <span style="font-size:13px;font-weight:700;color:#FFF;">${bTitleMain}</span>
                                     ${bTitleSub ? `<span class="tecnica" style="font-size:10px;color:#38bdf8;">${bTitleSub}</span>` : ''}
                                 </div>
-                                <div style="font-size:12px;color:#94a3b8;margin-top:4px;line-height:1.5;">${fmtDossierDesc(bDesc)}</div>
+                                <div style="font-size:12px;color:#94a3b8;margin-top:4px;line-height:1.5;">${fmtDossierDesc(bDesc, b)}</div>
                             </div>
                         `;
                     }).join('') : `<div style="font-size:12px;color:#64748b;">${isEn ? 'No basic abilities' : '暂无基础能力'}</div>`}
@@ -9619,7 +10184,7 @@
                                     <span style="font-size:13px;font-weight:700;color:#FFF;">${pTitleMain}</span>
                                     ${pTitleSub ? `<span class="tecnica" style="font-size:10px;color:#4ade80;">${pTitleSub}</span>` : ''}
                                 </div>
-                                <div style="font-size:12px;color:#94a3b8;margin-top:4px;line-height:1.5;">${fmtDossierDesc(pDesc)}</div>
+                                <div style="font-size:12px;color:#94a3b8;margin-top:4px;line-height:1.5;">${fmtDossierDesc(pDesc, p)}</div>
                             </div>
                         `;
                     }).join('') : `<div style="font-size:12px;color:#64748b;">${isEn ? 'No passive abilities' : '暂无被动'}</div>`}
@@ -9688,7 +10253,7 @@
                                         ${aTitleSub ? `<span class="tecnica" style="font-size:10px;color:#64748b;">${aTitleSub}</span>` : ''}
                                     </div>
                                     <div style="font-size:12px;color:#cbd5e1;line-height:1.6;">
-                                        ${fmtDossierDesc(aDesc)}
+                                        ${fmtDossierDesc(aDesc, a)}
                                     </div>
                                 </div>
                             `;

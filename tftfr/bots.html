@@ -6702,6 +6702,8 @@
             while ((m = re.exec(text)) !== null) {
                 const start = m.index;
                 if (start > 0 && /[A-Za-z0-9_.]/.test(text[start - 1])) continue;
+                const lineStart = text.lastIndexOf('\n', start - 1) + 1;
+                if (/(^|[^:])\/\//.test(text.slice(lineStart, start))) continue;
                 const numStr = m[1];
                 const unit = m[2] || '';
                 const rawFull = m[0];

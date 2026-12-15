@@ -6681,15 +6681,15 @@
         function extractAbilityNumericTokens(descZh, category, descEn) {
             const text = descZh || '';
             if (!text) return [];
-            const re = /(^|[^A-Za-z0-9_.])([+-]?\d+(?:\.\d+)?)\s*(%|％|秒|s(?![A-Za-z0-9_])|层|次|击|连击|格|名|个|点)?/gi;
+            const re = /([+-]?\d+(?:\.\d+)?)\s*(%|％|秒|s(?![A-Za-z0-9_])|层|次|击|连击|格|名|个|点)?/gi;
             const tokens = [];
             let m;
             while ((m = re.exec(text)) !== null) {
-                const leadLen = m[1] ? m[1].length : 0;
-                const start = m.index + leadLen;
-                const numStr = m[2];
-                const unit = m[3] || '';
-                const rawFull = m[0].slice(leadLen);
+                const start = m.index;
+                if (start > 0 && /[A-Za-z0-9_.]/.test(text[start - 1])) continue;
+                const numStr = m[1];
+                const unit = m[2] || '';
+                const rawFull = m[0];
                 const end = start + rawFull.length;
                 const kind = classifyAbilityNumberHeuristic(text, start, end, numStr, unit, category, descEn);
                 if (kind === null) continue;
@@ -6700,7 +6700,9 @@
                     num: numStr,
                     unit: unit,
                     kind: kind,
-                    min: ''
+                    min: '',
+                    curve: null,
+                    curve_col: ''
                 });
             }
             return tokens;
@@ -6730,10 +6732,27 @@
                     const s = saved[matchIdx];
                     return Object.assign({}, tok, {
                         kind: s.kind || tok.kind,
-                        min: (s.min !== undefined && s.min !== null) ? String(s.min) : ''
+                        min: (s.min !== undefined && s.min !== null) ? String(s.min) : '',
+                        curve: s.curve || null,
+                        curve_col: s.curve_col || ''
                     });
                 }
                 return tok;
+            });
+        }
+
+        function serializeVarTokens(toks) {
+            return toks.map(t => {
+                const obj = {
+                    raw: t.raw,
+                    max: parseFloat(String(t.num).replace(/^\+/, '')),
+                    unit: t.unit || '',
+                    kind: t.kind,
+                    min: t.min !== '' && !isNaN(parseFloat(t.min)) ? parseFloat(t.min) : null
+                };
+                if (t.curve && typeof t.curve === 'object') obj.curve = t.curve;
+                if (t.curve_col) obj.curve_col = t.curve_col;
+                return obj;
             });
         }
 
@@ -6744,13 +6763,8 @@
             ab.var_meta = {
                 version: 1,
                 audited: markAuditedPatch !== undefined ? Boolean(markAuditedPatch) : prevAudited,
-                tokens: toks.map(t => ({
-                    raw: t.raw,
-                    max: parseFloat(String(t.num).replace(/^\+/, '')),
-                    unit: t.unit || '',
-                    kind: t.kind,
-                    min: t.min !== '' && !isNaN(parseFloat(t.min)) ? parseFloat(t.min) : null
-                }))
+                fandom_synced: Boolean(ab.var_meta && ab.var_meta.fandom_synced),
+                tokens: serializeVarTokens(toks)
             };
             return ab.var_meta;
         }
@@ -6779,6 +6793,14 @@
             if (!toks.length) return '';
             return toks.map((tok, idx) => {
                 const showMin = tok.kind !== 'const';
+                let curveBadge = '';
+                if (showMin && tok.curve && typeof tok.curve === 'object') {
+                    const ks = Object.keys(tok.curve).sort((a, b) => Number(a) - Number(b));
+                    if (ks.length >= 2) {
+                        const tipText = ks.map(k => (tok.kind === 'sig' ? 'Lv' : 'R') + k + ':' + tok.curve[k]).join(' | ');
+                        curveBadge = `<span class="var-en-hint-badge" title="${escapeHtml((tok.curve_col ? tok.curve_col + ': ' : '') + tipText)}">📈 Fandom ${ks.length}档 (${tok.curve[ks[0]]}→${tok.curve[ks[ks.length - 1]]})</span>`;
+                    }
+                }
                 return `
                     <div class="var-ctrl-row">
                         <span class="var-ctrl-raw">${escapeHtml(tok.raw)}</span>
@@ -6792,6 +6814,7 @@
                             <input type="text" class="var-min-input" value="${escapeHtml(tok.min)}" placeholder="默认曲线" oninput="setAbilityVarTokenMin('${ab.id}', ${idx}, this.value)">
                             <span>→Max:${escapeHtml(tok.num)}</span>
                         </span>
+                        ${curveBadge}
                     </div>
                 `;
             }).join('');
@@ -6852,13 +6875,8 @@
             ab.var_meta = {
                 version: 1,
                 audited: Boolean(ab.var_meta && ab.var_meta.audited),
-                tokens: toks.map(t => ({
-                    raw: t.raw,
-                    max: parseFloat(String(t.num).replace(/^\+/, '')),
-                    unit: t.unit || '',
-                    kind: t.kind,
-                    min: t.min !== '' && !isNaN(parseFloat(t.min)) ? parseFloat(t.min) : null
-                }))
+                fandom_synced: Boolean(ab.var_meta && ab.var_meta.fandom_synced),
+                tokens: serializeVarTokens(toks)
             };
             refreshAbilityVarAuditDom(aid);
             scheduleVarMetaCloudSave(aid);
@@ -6874,13 +6892,8 @@
             ab.var_meta = {
                 version: 1,
                 audited: Boolean(ab.var_meta && ab.var_meta.audited),
-                tokens: toks.map(t => ({
-                    raw: t.raw,
-                    max: parseFloat(String(t.num).replace(/^\+/, '')),
-                    unit: t.unit || '',
-                    kind: t.kind,
-                    min: t.min !== '' && !isNaN(parseFloat(t.min)) ? parseFloat(t.min) : null
-                }))
+                fandom_synced: Boolean(ab.var_meta && ab.var_meta.fandom_synced),
+                tokens: serializeVarTokens(toks)
             };
             const prev = document.getElementById(`var_preview_${aid}`);
             if (prev) prev.innerHTML = renderAbilityPreviewInnerHtml(ab);
@@ -9482,7 +9495,9 @@
                                     max_value: parseFloat(String(t.num).replace(/^\+/, '')),
                                     unit: t.unit || '',
                                     kind: t.kind,
-                                    min_value: t.min !== '' && !isNaN(parseFloat(t.min)) ? parseFloat(t.min) : null
+                                    min_value: t.min !== '' && !isNaN(parseFloat(t.min)) ? parseFloat(t.min) : null,
+                                    curve: t.curve || null,
+                                    curve_col: t.curve_col || ''
                                 }))
                             };
                         })

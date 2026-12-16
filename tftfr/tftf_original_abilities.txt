@@ -1,0 +1,2016 @@
+# 《变形金刚：百炼为战 (Transformers: Forged to Fight)》原版角色核心技能设计参考库
+# 数据来源：fandom.html（共 57 名原版角色，已解析变量区间与格式标记）
+# 用途：供 AI 参考原版六大职业定位、机制复杂度、数值尺度与技能模板进行新角色设计。
+
+========================================================================
+[1/57] G1铁皮 (Ironhide) | 阵营: 汽车人 (Autobot) | 职业: 斗士 (Brawler) | 系列: Generation 1
+【基础能力】
+  - Ironhide has 15% passive Critical Resist.
+  - Ironhide starts the fight with 5 +4% Armor Buffs that last 10 seconds.
+  - Whenever Ironhide gains a new Armor Buff, 75% chance to gain a +9~20% Melee Buff for 8 seconds.
+  - When Attacked
+    - 30% chance to gain a 2~12% Armor Buff for 10 seconds.
+  - Last hit of a Medium Combo
+    - Refresh all Armor buffs on Ironhide.
+    - If Ironhide has less than 5 Armor Buffs, gain a 2% Armor Buff for 10 seconds.
+  - Block
+    - While holding Block, remove 1 Armor Buff to remove 1 Debuff every 1.5 seconds.
+  - Heavy Attack
+    - Deals +200% damage to Stunned opponents.
+  - Special Attacks
+    - For each Armor Buff on Ironhide, 10% chance to Stun for 3 seconds. If this Stuns, lose 5 Armor Buffs.
+【招牌/觉醒能力】
+  Trithyllium Body
+  Ironhide's armor is so tough enemies will take damage when they strike it.
+  - At 75%, 50%, and 25% health,
+    - Ironhide gains Melee Reflect for 7.5 seconds, granting a 16~90% chance to deal 75% of Ironhide’s Attack to his opponent when struck with a Melee Attack.
+【特殊攻击】
+  SP1: Ding Up - A strong combo to cause some serious dents.
+    - Gain a 20~35% Melee Buff for 8 seconds.
+    - pattern:, short-ranged,
+  SP2: Talking-Iron - A good volley from a trusty weapon.
+    - 100% chance to go Unstoppable for 7 seconds.
+    - When Unstoppable ends, gain 3 +4% Armor Buffs for 10 seconds.
+    - pattern: short-ranged, short-ranged, long-ranged
+  SP3: Make Tracks - You can’t catch this ol’ bot off guard.
+    - Refresh all Armor Buffs on Ironhide.
+    - For the rest of the fight, all Debuffs applied by the opponent are 10% weaker. [Max Stacks: 4]
+【协同加成】
+  - Enemies – Dirge, Skywarp - +2~3~8% Attack Rating.
+  - Autobot Security Specialists – Prowl - +6~9~12% Attack against Decepticons.
+  - Optimus Maximus - Optimus Prime - Start the fight with 10~20~30~40% Power. Bots only benefit from this bonus if all Bots on the team have this Synergy.
+  - Leadership – (5-Star) - All lower tier teammates gain +10% Attack Rating.
+
+========================================================================
+[2/57] 惊天雷 (Thundercracker) | 阵营: 霸天虎 (Decepticon) | 职业: 斗士 (Brawler) | 系列: Generation 1
+【基础能力】
+  - Melee Buff
+  - Burn
+  - Shock
+【被动/常驻能力】
+  - Passive
+    - Whenever a Debuff is Purified, gain a 3~8% Melee Damage Buff for 7 seconds.
+    - Unstoppable against basic Melee Attacks while Sidestepping.
+    - After knocking the enemy out of their ground vehicle form, gain a 20% Armor and 10% Melee Attack Buff for 7 seconds.
+  - All Attacks
+    - +100% Attack when striking a Bot in their ground vehicle form.
+    - Thundercracker cannot land Critical Hits.
+    - Whenever Thundercracker would increase Critical Damage, he instead increases Attack by 8% of the amount of Critical Damage that would have been added.
+    - Successful melee hits refresh all Melee Buffs on Thundercracker.
+    - Sidestepping after a melee attack also refreshes all Melee Buffs.
+  - Passive
+    - Entering the aerial alternate form Purifies Shock, Burn, Bleed, Backfire, and Daze Debuffs.
+  - Heavy Attacks
+    - For each Debuff Purified in this way, this attack inflicts a Burn Debuff causing 80% Attack as heat damage over 7 seconds.
+  - Ranged Attacks
+    - Gain a 10% Melee Damage Buff for 0.9 seconds.
+  - Blocking
+    - +15% Block Proficiency against melee attacks.
+    - An additional +15% Block Proficiency against the melee attacks of ground vehicles.
+    - While above 14% Health, Block cannot be broken by attacks from Bots in their ground vehicle form.
+    - Well-timed Blocks against ground vehicles grant a 10% Melee Buff for 5 seconds and knock opponents out of their vehicle form.
+【招牌/觉醒能力】
+  Ascension- Thundercracker proves his melee worth by fighting off Debuffs, enhancing melee hits, and increasing his damage against tough opponents.
+  All Attacks:
+  - Every 5 consecutive melee attacks dealt while not Debuffed grants a 5~20% Melee Buff for 7 seconds.
+  - Melee attacks have an 0.2% chance per each Signature Ability Level to Purify any Debuff.
+  - At the start of each fight, increase Attack by 0.2% of the enemies’ bonus Attack for each Signature Ability Level.
+  - + about 0.15% per level
+【特殊攻击】
+  SP1: Inferiority Complexion - Vengence comes to those who fight for it.
+    - Each projectile hit grants a 10% Melee Buff for 2 seconds.
+  SP2: Brutal Treachery - When your enemies think you're cornered... crush them.
+    - +2% additional damage for each active Buff on Thundercracker.
+  SP3: Shocking Oblivion - Conquest is made by frying enemy circuits extra-crispy.
+    - Inflict a Shock Debuff causing 60~100% Attack as shock damage over 6 seconds.
+    - +2% Shock Damage for each active Buff on Thundercracker.
+    - +5% Shock Damage for each active Buff on the opponent.
+【协同加成】
+  - Starscream's Seekers - Starscream, Ramjet, Dirge, Skywarp - +5~8~15% Damage and 20~30~75% Armor Piercing for all Decepticon Ranged Attacks.
+  - Sky Assualt - Cyclonus, Grindor, Ramjet, Starscream, Windblade, Jetfire - +7~10~25% Anti-Evade
+  - Leadership (5-Star) - Acting as a beacon of leadership, all lower tier teammates gain +10% Attack Rating.
+
+========================================================================
+[3/57] 斗擎 (Optimus Prime (MV1)) | 阵营: 汽车人 (Autobot) | 职业: 斗士 (Brawler) | 系列: Cinematic
+【基础能力】
+  - Armor Buff - Reduces damage taken from attacks.
+  - Melee Buff - Temporarily increases the damage of Melee Attacks.
+  - Willpower - Returns damage he deals as Health when Bleeding
+【招牌/觉醒能力】
+  I'll Take You All On! - Optimus Prime's perseverance changes the tide of the battle, providing increased Armor and three Melee Buffs when at low health. This may occur once per fight.
+  - Dropping Below 20% Health: Optimus Prime's perseverance changes the tide of the battle, providing +90% increased Armor and three 21~44.4% Melee Buffs for 7 seconds. This may occur once per fight.
+  +0.6% per level.
+【特殊攻击】
+  SP1: Guardian Slash - Twin swords have opponents seeing double the trouble.
+    - This attack deals up to +150% damage based on Health lost.
+  SP2: I'll Take You All On! - You'll have to go through a savage sword combo wielded by a strong will to take Optimus on.
+    - +30% chance to inflict Bleed.
+  SP3: Strength of the Autobots - Together, stronger. Divided, defeated.
+【协同加成】
+  - Allies - Ironhide, Bumblebee, Drift, Hound - +1~2~3~8% Armor.
+  - Enemies - Megatron, Megatronus - +2~3~8% Attack Rating.
+  - Enemies - Grindor, Bonecrusher - +2~3~8% Attack Rating.
+  - Sensei - Drift - 2~3~8% Armor.
+  - Till All Are One - Bumblebee - 2~3~8% Attack Rating for Autobots. 6~8~12% debuff damage for Autobots in Raids.
+  - Old Friends - Ironhide - 20~40~70% chance to deal an additional Bleed stack when inflicting Bleed.
+  - Medic Support - Hound - 1.3~2.5~7% of base Health Repaired at the start of the fight. +3~4~5% extra Repair in Raids.
+  - Leadership (5-Star) - Acting as a beacon of leadership for the team, all lower tier teammates gain +10% Attack Rating.
+
+========================================================================
+[4/57] 汽车大师 (Motormaster) | 阵营: 霸天虎 (Decepticon) | 职业: 斗士 (Brawler) | 系列: Generation 1
+【基础能力】
+  - Ramming - Temporarily decrease's opponent's Attack Rating
+  - Unstoppable
+【被动/常驻能力】
+  - Dashing: Motormaster charges forward with Unstoppable force, shrugging off the impact of the opponent's attacks.
+  - Ram With Heavy Attacks: Inflicts one of three Debuffs when ramming opponents with Heavy Attacks.
+    - -14~21.6% Attack for 6 seconds.
+    - -19.4~29.7% Armor Break for 6 seconds.
+    - -15.9~24.3% Power for 6 seconds.
+【招牌/觉醒能力】
+  King of the Road
+  The lower his Health, the angrier Motormaster gets, granting him Melee Damage Buffs.
+  Passive: For every 20% of max Health lost, Motormaster's anger grants him a 15~60% Melee Damage Buff.
+【特殊攻击】
+  SP1: Ionizer Blade - A blast of vacuum-metalized energy helps opponents become King of the Junkyard.
+  SP2: A Master Craft - A quality rig pushed to the maximum and tested for life. It's everyday road rage made better.
+    - Motormaster gains an Unstoppable Buff for 3.8~4.5seconds.
+  SP3: End of the Road - He's both the unstoppable force and the immovable object.
+    - Crashing into the opponent inflicts +150% additional damage and inflicts 6 Ram Debuffs, but at a cost of 90% Attack as Physical Damage to Motormaster.
+【协同加成】
+  - Enemies - Optimus Prime, Grimlock, Wheeljack - +1~2~3~8% Attack Rating.
+  - Unstoppable Force – Ramjet
+    - 15~20~30% chance Ramjet gains Unstoppable for 3 seconds after the last hit of a special attack.
+    - 15~20~30% chance Motormaster stuns his opponent for 2.5 seconds after the last hit of a special attack.
+  - Enforcers - Ramjet, Kickback - Debuffs last 20~25~40% longer and cannot be Purified.
+  - Leadership (5-Star) - +10% Attack Rating.
+
+========================================================================
+[5/57] 猩猩队长 (Optimus Primal) | 阵营: 巨无霸 (Maximal) | 职业: 斗士 (Brawler) | 系列: Beast Wars
+【招牌/觉醒能力】
+  Isn't That Just Prime
+  Optimus Primal hopes for the best, but always prepares for the worst. Damaging Debuffs have shorter durations and recover health when they expire.
+  Damaging Debuffs expire 8% faster for each Armor Buff on Optimus Primal. Optimus Primal gains 1~5% of his max Health each time a Bleed on him expires.
+  +about 0.02% per level
+【特殊攻击】
+  SP1: Law of the Jungle - Optimus Primal launches into the air to bring justice to his foes.
+    - If Optimus Primal has received any Bleeds this fight he will inflict Bleed on the opponent that deals 30~38% of Attack over 4 seconds. The strength of the Bleed increases by 20% for each Bleed inflicted on Optimus Primal this fight.
+  SP2: Beast Warrior - The quickest way to peace, is to end the battle quickly.
+    - 50% chance each sword hit to inflict Bleed, Dealing 40~60% of Attack as damage over 5 seconds.
+  SP3: Gorilla Warfare - When it comes to dealing with Predacons, sometimes brutal is best.
+    - Optimus Primal’s rage grants him the maximum amount of Armor Buffs.
+    - 100% chance to inflict Attack Down, reducing the opponent’s Attack Rating by -20% for 32 seconds.
+【协同加成】
+  - Allies Dinobot, Rhinox, Cheetor- +2~3~8% Armor Rating.
+  - Enemies – Waspinator, Scorponok - +2~3~8% Attack Rating.
+  - Beast Ancestor - Tantrum - After each Heavy Attack, this bot gains a Beast Fury buff that grants Attacks a 5~8~15% chance to be Unblockable for 6 seconds.
+  - Beast Purification - Optimus Primal - Heavy Attacks of Beast Wars characters grant 4~12~20% Attack Rating for 5 seconds and Purify Damaging Debuffs as long as there are 2 or more Beast Wars bots on Primal’s team.
+  - Leadership (5-Star) - All Bots - Acting as a beacon of leadership for the team, all lower tier teammates gain +10% Attack Rating.
+
+========================================================================
+[6/57] 碾碎器 (Grindor) | 阵营: 霸天虎 (Decepticon) | 职业: 斗士 (Brawler) | 系列: Cinematic
+【基础能力】
+  - Armor Buff
+  - Critical Rate Debuff
+【被动/常驻能力】
+  - When Attacked:
+    - 8% chance to gain an Armor Buff, reducing damage from attacks by 16~41% for 6 seconds.
+    - 11% chance to inflict a Crit Rate Debuff for 6~8seconds, lowering the opponent's Critical Hit Rate by 16~40%.
+  - Passive:
+    - Decreases the opponent's Block Proficiency against Melee Attacks by 15% per active Crit Rate Debuff.
+    - This bot’s naturally tough Cybertronian exterior provides a permanent 17% passive Armor Buff.
+  - Missile Critical Hit: Inflicts Burn, dealing Heat damage for 80% Attack over 6 seconds.
+【招牌/觉醒能力】
+  Perforate
+  All Attacks: Being a close-combat specialist, Grindor is able to use the opponent's stored Power to his advantage, increasing Melee Damage by up to 75~113%.
+  + about 0.4% per level.
+【特殊攻击】
+  SP1: Physical Therapy - Memories of war trigger a physical outburst at the opponent's expense.
+    - Inflicts a -16~40% Crit Rate Debuff for 6~8seconds.
+    - 35% chance to Lock Special 2 for 6 seconds.
+    - 75% chance to Lock Special 3 for 6 seconds.
+  SP2: Rotor Rage - Spinning blades chop the edges off opponents to improve their aerodynamics.
+    - Up to +40% Damage based on the opponent's stored Power.
+    - 50% chance to Lock Special 3 for 6 seconds.
+  SP3: Skydive - Grindor guides the opponent through a high-altitude adventure with gravity as his co-pilot.
+    - +50% Critical Rate for Missile Hits.
+    - 100% chance to Lock Special 2 for 10 seconds.
+    - 100% chance to Lock Special 3 for 10 seconds.
+    - Inflicts a permanent -16% Crit Rate Down debuff.
+【协同加成】
+  - Allies - Bonecrusher - +1~2~3~8% Armor.
+  - Enemies - Optimus Prime (MV1) - +1~2~3~8% Attack Rating.
+  - Outlaws - Barricade - 100% chance to inflict Power Lock for 3~6~12 seconds when hitting with the first Heavy Attack.
+  - Forged to Serve - Megatron (ROTF) - Megatron has a 50~65~100% chance to win the fight unstoppable. Grindor receives +2~3~8% Armor.
+  - Leadership (5-Star) - All lower tier teammates gain +10% Attack Rating.
+
+========================================================================
+[7/57] 野牛 (Tantrum) | 阵营: 霸天虎 (Decepticon) | 职业: 斗士 (Brawler) | 系列: Generation 1
+【基础能力】
+  - Melee Buff
+  - Unstoppable
+  - Burn
+【被动/常驻能力】
+  - Passive:
+    - The bot’s naturally tough Cybertronian exterior permanently provides 10% passive Armor.
+    - Tantrum gains an additional 25% passive Armor while Dashing forward.
+  - Dashing and Dodging:
+    - Dashing towards the opponent has a 100% Chance to grant a Melee Buff, increasing Melee Damage by 15~24%. [Max 10 stacks]
+    - If Tantrum Dodges backwards he loses all Melee Buffs.
+  - Heavy Attacks:
+    - 2% Chance for each Melee Buff on Tantrum to Stun the opponent for 2 seconds.
+  - Blocking:
+    - Holding Block allows Tantrum to Charge an Unstoppable Buff. After Charging for 1.5 seconds, Tantrum becomes Unstoppable for 3.5~4.5seconds and does not lose Melee Buffs when Dodging backwards.
+    - Charging Unstoppable is 8% faster for each Melee Buff on Tantrum.
+    - Once Unstoppable expires Tantrum must Cool Off and cannot recharge his Unstoppable for 5 seconds.
+【招牌/觉醒能力】
+  Frenzy: Tantrum’s attacks become wild and unpredictable, punching through enemy defenses and ignoring their damaging debuffs.
+  - Every 3 Melee Bonus Buffs: When Tantrum gains 3 Melee Bonus Buffs he gains Frenzy, granting +10~70% Critical Chance and a 20% chance to be Unblockable for 6 seconds. Additionally, when Tantrum becomes Frenzied, he Purifies all Damaging Debuffs and cannot be inflicted with further Damaging Debuffs for the duration of Frenzy.
+【特殊攻击】
+  SP1: Special 1 – Flamethrower - Tantrum is always hot headed.
+    - 10% chance for each Melee Buff on Tantrum to inflict Burn, dealing heat damage equal to 50~70% of Attack Rating over 4 seconds.
+  SP2: Special 2 – Electro-Sword - Prepare to be jolted by the impact.
+    - 10% Chance for each Melee Buff on Tantrum to Stun the opponent for 3 seconds.
+  SP3: Special 3 – Bull Rush - Unyielding, unblockable, and completely unstoppable.
+    - Tantrum gains 3 Attack Buffs and goes Unstoppable for 7.5~9.5seconds.
+【协同加成】
+  - Allies – Galvatron, Cyclonus - +2~3~8% Armor.
+  - – Enemies – Blaster, Arcee - +2~3~8% Attack Rating.
+  - Beast Ancestor – All Beast War Bots - After each Heavy Attack, this bot gains a Beast Fury buff that grants Attacks a 5~8~15% chance to be Unblockable for 6 seconds.
+
+========================================================================
+[8/57] 钢锁 (Grimlock) | 阵营: 汽车人 (Autobot) | 职业: 斗士 (Brawler) | 系列: Generation 1
+【基础能力】
+  When Attacked:
+  - 8~14% chance to increase Melee Damage by 9~14% for 5 seconds.
+  Heavy Attacks:
+  - Renews the duration of his Melee Buffs (+8/20 and become Unstoppable) when Grimlock turns into a dinobot and Shrugs off the impact of enemy attacks when in the dinobot form.
+  - 40~63% chance to inflict Burn, dealing Heat damage for 40~50% Attack over 2 seconds.
+【被动/常驻能力】
+  - Melee Buff
+  - Burn
+【招牌/觉醒能力】
+  Dino Rage
+  Grimlock Purifies Damaging Debuffs and has a chance to activate a Melee Buff for each Debuff Purified.
+  - Passive: Grimlock purifies Damaging Debuffs after 1 seconds and has a 100% chance to activate a 8~30% Melee Buff for 5 seconds.
+  - +0.2% per level
+【特殊攻击】
+  Special 1 – Dino Force - An energo-sword combination attack.
+  - 100% chance to refresh the duration of all Melee Buffs.
+  - 100% chance to inflict Burn, dealing Heat damage for 64~99% Attack over 4 seconds.
+  - 100% chance to gain a 11.8% Melee Buff for 5 seconds.
+  Special 2 – Tremor - An intimidating ground slam sends a tremor through earth and enemy alike.
+  - 100% chance to refresh the duration of all Melee Buffs.
+  - 100% chance to increase Melee Damage by 11~18% for 5 seconds.
+  Special 3 – The King! - Me Grimlock no bozo. Me king!
+  - Each hit has 100% chance to refresh the duration of all Melee Buffs.
+  - 100% chance to increase Melee Damage by 17~27% for 5 seconds.
+  - 100% chance to inflict Burn, dealing Heat damage for 88~135% Attack over 7 seconds.
+【协同加成】
+  - Allies – Optimus Prime, Ultra Magnus, Bumblebee, Jazz, - 2~3~8% Armor.
+  - Allies - Wheeljack - 2~3~8% Armor.
+  - Enemies – Motormaster, Kickback - 2~3~8% Attack Rating.
+  - Leadership (5-Star) - All lower tier teammates gain +10% Attack Rating.
+
+========================================================================
+[9/57] 飞毛腿 (Sunstreaker) | 阵营: 汽车人 (Autobot) | 职业: 斗士 (Brawler) | 系列: Generation 1
+【基础能力】
+  - Melee Attack
+  - Armor
+【被动/常驻能力】
+  - Passive
+    - While at 60% HP and above, Sunstreaker is in Pristine State and gains 10% Melee Evade and 8~20% Armor. Melee Evade is 30% against Melee Critical Hits.
+    - While at 40% HP and below, Sunstreaker is in Blemished State and gains 8~20% Melee Buff and goes Unstoppable for 5 seconds.
+  - End of a Light or Medium Melee Combo
+    - Gain 5% Power over 1 seconds.
+  - Ranged Attacks
+    - 20% chance to Purify a Debuff.
+  - Heavy Attacks
+    - 30% chance to gain a 14% Melee Buff for 5 seconds.
+【招牌/觉醒能力】
+  Premium Model - Sunstreaker tries hard to maintain his look, giving him a chance to permanently keep some Buffs.
+  Passive: Buff Expires:
+  - When a Melee Buff or Armor Buff expires on Sunstreaker, 10~60% chance to gain a permanent 10% Melee Buff or Armor Buff respectively. (Max Stacks: 10)
+  - +2.8% per level
+【特殊攻击】
+  SP1: Not The Face - Don't scratch Sunstreaker's paint, or you'll be sorry.
+    - If in Pristine State, gain Blemished State Buffs for 4 seconds. If in Blemished State, last hit is Unblockable. If Sunstreaker is in neither state, gain both state buffs for 4 seconds.
+  SP2: Just Been Chromed - Sunstreaker shows off his flashy moves and new coat.
+    - If in Pristine State, last hit is Unblockable. If in Blemished State, gain Pristine State buffs for 6 seconds. If in neither state, gain both state buffs for 6 seconds.
+  SP3: Beautiful Attack - Sunstreaker has the looks and the skills to impress.
+    - Gain Pristine State Buffs and Blemished State Buffs for 6 seconds.
+【协同加成】
+  - Jet Judo - Jetfire - +4~6~7~16% Melee Buff against bots with an aerial alternate form.
+  - Twin Engines - Sideswipe - Increase Power Gain by 2~3~4~6%.
+  - Optimus Maximus - Optimus Prime and Ironhide, Prowl, Mirage - Start the fight with 10~20~30~40% Power. Only applies if all Bots on the team have this Synergy.
+  - Magnificent Six - Jazz - When Knocked Down, 5~8~12~15% chance to gain +20% Special Damage for 5 seconds. Increases by 5% after each Knock Down.
+  - Leadership (5-Star) - Acting as a beacon of leadership, all lower tier teammates gain +10% Attack Rating
+
+========================================================================
+[10/57] Dead End | 阵营: 霸天虎 (Decepticon) | 职业: 爆破 (Demolitions) | 系列: Generation 1
+【基础能力】
+  - Passive
+    - Whenever a Buff ends on Dead End, 50% chance to gain 5% Melee Up for 5 seconds. If the Buff was nullified, the chance is 100%.
+  - All Attacks
+    - 60% chance to cause 8% Resistance Down for 5 seconds.
+    - 80% chance to Nullify a Resistance Buff
+  - Ranged Attacks
+    - 100% chance to gain +5% Critical Damage up for 5 seconds.
+  - Blocking
+    - Gain an Armor Buff, reducing damage from attacks by 9.7% for 2.5 seconds.
+【被动/常驻能力】
+  - Resistance Debuff 4
+    - Resistance Debuffs amplify attack damage.
+  - Melee Buff 4
+    - Temporarily increases the damage of Melee Attacks.
+【招牌/觉醒能力】
+  IT'S INEVITABLE
+  - All Attacks: Whenever the final hit of a Special Attack is not a Critical Hit, gain +x.x% Special Critical Chance. This goes away the next time the final hit of a Special Attack is a Critical Hit.
+【特殊攻击】
+  SP1: Exhaustive End - Dead End swings like there's not tomorrow.
+    - Refresh all Resistance Down Debuffs.
+    - 9% Melee Up for 5 seconds.
+      - 
+  SP2: Stunt Work - Handle this grenade with care.
+    - 9% Melee Up for 5 seconds.
+    - Causes Burn, dealing 120% attack over 8 seconds.
+      - 
+  SP3: Down the Line - Play a quick game of catch with Dead End.
+    - Gain 9% Melee Up for the rest of the fight [Max Stacks: 3]
+    - Causes Burn, dealing 120% attack over 8 seconds
+      - 
+【协同加成】
+  - Allies - Bots - +2~3~8% Armor.
+  - Enemies - Bots - +2~3~8% Attack Rating.
+  - Leadership (5-Star) - Acting as a beacon of leadership, all lower tier teammates gain +10%
+
+========================================================================
+[11/57] Soundblaster | 阵营: 霸天虎 (Decepticon) | 职业: 爆破 (Demolitions) | 系列: Generation 1
+【基础能力】
+  - Special Damage
+  - Critical Damage
+【被动/常驻能力】
+  - Passive:
+    - Soundblaster Gains a Special Damage Buff every 5 seconds, increasing Special Damage by 17.4~27%. (Max: 6 stacks).
+    - Once Soundblaster finishes generating Special Damage Buffs, he begins generating a Critical Damage Buff every 3 seconds, each adding 13.8~18.9% Critical Damage. (Max: 6 Stacks)
+    - These Buffs are removed after Soundblaster successfully lands the last hit of a Special Attack.
+  - All Attacks
+    - +50% Critical Rate if the opponent is under the effect of a Debuff.
+  - Ranged Attacks
+    - 30% chance to instantly inflict a 20% Resistance Debuff for 5 seconds.
+  - Heavy Attack
+    - Buzzsaw fires 3 shots that track the opponent.
+【特殊攻击】
+  SP1: That Megahertz! - A quick one-two combo to send your opponent flying.
+  SP2: Howlback - Howlback is ready to lay down the law.
+    - 60% chance to inflict Shock, dealing Shock Damage for 100% Attack over 8 seconds.
+  SP3: Fatal Feedback - Soundblaster scrambles the opponent’s sensors while Buzzsaw and Howlback run interference.
+    - 70% chance to inflict Shock, dealing Shock Damage for 120% Attack over 8 seconds.
+    - Reduce the duration of enemy Buffs by 50% for 45 seconds.
+
+========================================================================
+[12/57] 喷气机 (Ramjet) | 阵营: 霸天虎 (Decepticon) | 职业: 爆破 (Demolitions) | 系列: Generation 1
+【基础能力】
+  - Stun
+  - Burn
+  - Unstoppable
+【被动/常驻能力】
+  - Passive: This bot's naturally tough Cybertronian exterior provides a permanent 10% passive Armor Buff.
+  - Ram with Heavy Attacks:
+    - Shrugs off the impact of enemy attacks.
+    - 100% chance to Stun Burning opponents for 3 seconds.
+【招牌/觉醒能力】
+  Momentum
+  Ramjet builds momentum after ramming opponents.
+  - Ramjet has a 50% chance to gain a permanent Special Bonus Buff that increases Special Attack Damage by 2~10% each. The chance to gain the Buff increases by 5% for each Special Bonus Buff already on him. [Max 10 Buffs] Stuns on himself expire 10% faster for each active Special Bonus Buff.
+  - +0.02% per level
+【特殊攻击】
+  SP1: Missile Volley - Ramjet unleashes a barrage of rockets from his chest.
+    - 40~60% Chance per hit to inflict up to four Burns that deal 20~35% attack as heat damage over 6 seconds.
+  SP2: Rocket Blaster - A blast of heat followed by a sudden impact is guaranteed to leave an opponent dizzy.
+    - 100% Chance per hit to inflict Burn, dealing 50~70% attack as heat damage over 6 seconds.
+    - 72~80% Chance to cause Stun for 3.5 seconds.
+  SP3: Dive Bomb - You can run but you cannot hide from Ramjet’s reckless abandon.
+    - 100% chance to Stun the opponent for 4 seconds. (And Ramjet himself for 1 seconds)
+    - 100% chance to inflict a 25% Resistance Debuff for 30 seconds.
+【协同加成】
+  - Allies – Soundwave, Bludgeon, Starscream - +2~3~8% Armor
+  - Enemies – Windblade, Jetfire - +2~3~8% Attack Rating
+  - Unstoppable Force – Motormaster
+    - 15~20~30% chance Ramjet gains Unstoppable for 3 seconds after the last hit of a special attack.
+    - 15~20~30% chance Motormaster stuns his opponent for 2.5 seconds after the last hit of a special attack.
+  - Starscream's Seekers - Starscream - 5~8~15% Damage and 20~30~75% Armor Piercing for all Decepticon Ranged Attacks.
+  - Enforcers - Motormaster, Kickback - Debuffs last 20~25~40% longer and cannot be Purified.
+  - Leadership (5-Star) - +10% Special Damage.
+
+========================================================================
+[13/57] 惊破天 (Galvatron) | 阵营: 霸天虎 (Decepticon) | 职业: 爆破 (Demolitions) | 系列: Generation 1
+【基础能力】
+  - Dark Energy
+  - Dark Burn
+【被动/常驻能力】
+  Blocking at Ranged Distance
+  - Galvatron gains a Dark Energy Charge every 0.065 seconds but quickly loses them while not Blocking.
+  - If Galvatron reaches 30 Dark Energy Charges he will not lose the charges for 6 seconds, after which he will lose them all.
+  - Each Dark Energy Charge increases the damage of Ranged Attacks by 2~5%.
+  - +20% Block Proficiency
+  Heavy Attacks
+  - 1.7% chance for each Dark Energy Charge to inflict Dark Burn, instantly dealing 100~150% of Attack as Energy Damage.
+  Critical Melee Attacks
+  - +2% Critical Damage for each Dark Energy Charge.
+  - +50% Critical Chance to the last hit of a Light or Medium Melee Combo.
+【招牌/觉醒能力】
+  Will of Unicron
+  While the enemy is at low Health, Galvatron has a chance to channel dark energy from Unicron himself.
+  - When Fully Charged
+    - Galvatron has 0.5% chance for each percentage of the opponent’s missing Health to become Unstoppable and gain 10~30% Power over 6 seconds.
+  - +0.3% per level
+【特殊攻击】
+  SP1: Particle Acceleration - Galvatron uses his Particle Accelerator to leap forward and bash his opponent.
+    - 2% chance for each Dark Energy Charge to Stun the opponent for 3 seconds. (At 30 charges, the chance to Stun is 60%.)
+  SP2: Dark Energy Blast - Using vast stores of power, Galvatron fires a blast of super-charged particles.
+    - 2% chance for each Dark Energy Charge to consume all charges and inflict Dark Burn, instantly dealing 100~140% of Attack as Energy Damage.
+  SP3: Galvagun Overcharge - Will Galvatron’s enemy withstand the attack? Here’s a hint: Go ask Starscream.
+    - Galvatron channels 30 Dark Energy Charges.
+    - 3.3% chance for each Dark Energy Charge to consume all charges and inflict Dark Burn, instantly dealing 100~150% of Attack as Energy Damage.
+【协同加成】
+  - Enemies – Starscream, Ultra Magnus - +2~3~8% Attack Rating.
+  - Living Weapon – Shockwave - +4~6~16% Damage to Heavy and Special Attack 3.
+  - Allies - Tantrum, Megatronus - 2~3-8% Armor.
+  - Hand of Chaos - Cyclonus - All Decepticon Special Attacks gain +2~6~15% Special Attack Damage and +2~6~15% Critical Damage.
+  - Leadership (5-Star) - +10% Special Damage to all lower tier teammates.
+
+========================================================================
+[14/57] 搅拌者 (Mixmaster) | 阵营: 霸天虎 (Decepticon) | 职业: 爆破 (Demolitions) | 系列: Cinematic
+【基础能力】
+  - Special Damage
+  - Critical Damage
+  - Acid
+  - Burn
+【被动/常驻能力】
+  - Passive:
+    - Gains a Special Damage Buff every 5 seconds, increasing Special Damage by 17.4~27%. (Max: 6 stacks).
+    - Once Mixmaster finishes generating Special Damage Buffs, he begins generating a Critical Damage Buff every 5 seconds, each adding 13.8~18.9% Critical Damage. (Max: 6 Stacks)
+    - These Buffs are removed after Mixmaster successfully lands the last hit of a Special Attack.
+  - Ranged Attacks
+    - 20% chance to inflict Acid, dealing 35~60% Attack as chemical damage over 8~10seconds and corroding 1 Resistance Buff every 1 seconds(s).
+  - All Attacks
+    - +50% Critical Rate if the opponent is under the effect of a Debuff.
+【招牌/觉醒能力】
+  Concussive Block
+  - Blocking reduces up to 10~40% additional damage from Physical Attacks based on current Health.
+  - Well-timed Blocks parries the opponent’s Basic Melee Attacks, knocking them back and dealing 40% Attack.
+  - This provides either a Special or Critical Damage buff.
+【特殊攻击】
+  SP1: Recipe for Disaster - Cook up a beatdown with one part rage and two parts unpredictability.
+  SP2: Concoction - Mixmaster kicks it up a notch and…bam!
+    - 60% chance to inflict Burn, dealing Heat Damage for 100% Attack over 8 seconds.
+  SP3: Commence Devastation - Mixmaster takes a break from chassis-chasing to take his opponents seriously.
+    - 70% chance to inflict Burn, dealing Heat Damage for 120% Attack over 8 seconds.
+    - 100% chance to inflict Acid, dealing 80~134% Attack as Chemical damage over 12~20seconds and corroding one Resistance Buff every 1 seconds(s).
+【协同加成】
+  - Allies - Bonecrusher - +2~3~8% Armor.
+  - Enemies - Drift - +2~3~8% Attack Rating.
+  - Weapon Specialists - Ironhide, Rhinox, Hound - +3~4~9% duration for damaging debuffs. +2~3~6% Attack Rating in Alliance Missions.
+  - Weaponsmiths - Waspinator, Grindor - 4~6~15% chance for Heavy Attacks to be a Critical Hit.
+  - Shieldmasters - Dinobot, Jetfire- Well-timed against Melee Attacks have 10% Block Proficiency and drains Power equal to 1~2~8% of the opponent's max Power.
+  - Leadership (5-Star) - +10% Special Damage.
+
+========================================================================
+[15/57] 爆威 (Megatron (ROTF)) | 阵营: 霸天虎 (Decepticon) | 职业: 爆破 (Demolitions) | 系列: Cinematic
+【基础能力】
+  - Unstoppable
+  - Ranged Buff
+【被动/常驻能力】
+  - Passive:
+    - This bot’s naturally tough Cybertronian exterior provides a permanent 10% passive Armor Buff.
+  - When Health drops below 80/60/40%:
+    - Megatron becomes Unstoppable for 2.7~4seconds.
+    - If Megatron misses a Heavy Attack while Unstoppable he has a 100% chance to increase Attack by 40% for 10 seconds.
+  - All Attacks
+    - Megatron inflicts an Impair Charge. Impair Charges power-up Megatron’s Tank Cannon, used during Heavy Attacks and Special Attack 3.
+  - On Heavy Attacks
+    - Megatron gains +5% Critical Chance for each Impair Charge on the opponent. If Megatron scores a Critical Hit, he consumes those charges and inflicts 2% Critical Damage per stack consumed.
+【招牌/觉醒能力】
+  All Hail Megaton!
+  Megatron always comes back. Regenerates Health when almost dead.
+  - Passive: Megatron always comes back. When Health drops below 10%, Megatron Repairs 10~30% of his base Health over 3 seconds.
+  - +about 0.15% per level.
+【特殊攻击】
+  SP1: Overpower - Opponents are relegated to insignificant underlings.
+    - Inflicts 10 Impair Charges.
+  SP2: Peace and Tyranny - Unification through subjugation.
+    - Increases Ranged Attack Damage by 26~40% for 6 seconds.
+  SP3: Dark Absolution - Bow to his might and live. Oppose him and meet your end.
+    - Inflicts 20 Impair Charges.
+    - Megatron gains +5% Critical Chance for each Impair Charge on the opponent. If Megatron scores a Critical Hit, he consumes those charges and inflicts 2% Critical Damage per stack consumed.
+【协同加成】
+  - Enemies – Optimus Prime (MV1), Bumblebee (DOTM) - 2~3~8% Attack Rating.
+  - Forged to Lead – Grindor, Bonecrusher, Barricade - Megatron’s minions each provide him with a unique ability. In return Megatron provides 2~3~8% Armor to each bot.
+  - Forged to Serve – Grindor - Megatron has a 50~65~100% chance to begin the fight Unstoppable.
+  - Forged to Serve – Bonecrusher - Megatron gains a 20~40~80% chance to Stun an enemy when they reach 20 Impair Charges.
+  - Forged to Serve – Barricade - Megatron has a 25~50~100% chance to inflict 2 Impair Charges per hit.
+  - Leadership (5-Star) - Acting as a beacon of Leadership, all lower tiers teammate gain +10% Special Damage.
+  - The Fallen - Megatronus - All Decepticons on your team gain +2~3~5% Armor while fighting Decepticons and +5~12~20% Power Rate while fighting Autobots.
+
+========================================================================
+[16/57] 电影铁皮 (Ironhide (ROTF)) | 阵营: 汽车人 (Autobot) | 职业: 爆破 (Demolitions) | 系列: Cinematic
+【基础能力】
+  - Critical Damage
+  - Burn
+【被动/常驻能力】
+  - When Attacked: 12% chance to increase Critical Damage by 82~126% for 8 seconds.
+  - Heavy Attacks: Double Missile Attack has +30% chance to inflict Burn.
+  - Missile Attacks:
+    - +100% Critical Rate
+    - 70% chance to inflict Burn, dealing heat damage for 47.2~72% over 4 seconds.
+    - When inflicting Burn on already burning opponents, extra stacks will be inflicted, each dealing 30% attack.
+【招牌/觉醒能力】
+  Obliteration
+  Special Attacks: Ironhide has a 50% chance to obliterate the opponent with +204~600% Critical Damage on his Special Attacks. This may occur once per fight.
+  +2% per level.
+【特殊攻击】
+  SP1: Feelin' Lucky - He loves to show off his cannons.
+    - 80% chance to Stun for 2.5 seconds.
+  SP2: Standoff Break - Point your weapon at him and he'll tear you apart.
+    - 54~72% chance to increase Critical Damage by 44~67.5% for 4 seconds.
+  SP3: Full Metal Arsenal - Fire everything.
+    - Ironhide gets up close and blasts at point-blank range, with a 30% chance to inflict Burn, and this effect lasts 100% longer.
+【协同加成】
+  - Allies - Ratchet, Bumblebee - +1~8% Armor.
+  - Allies - Optimus Prime (MV1), Arcee, Windblade - 2~3~8% Armor.
+  - Old Friends - Optimus Prime (MV1) - 20~30~70% chance to deal an additional Bleed stack when inflicting Bleed.
+  - Weapon Specialists - Mixmaster, Rhinox, Hound - +3~4~9% duration for Damaging Debuffs. +2~4~6% Attack Rating in Alliance Missions.
+  - Brother in Arms - Optimus Prime - 2~3~8% Armor for Autobots. +4~6~8% Melee Damage for Autobots in Solo Missions.
+  - Medic Support - Ratchet - 1.3~2.5~7% of Base Health Repaired at the start of the fight. +3~4~5% extra Repair in Raids.
+  - Leadership (5-Star) - +10% Special Damage for all lower tier teammates.
+
+========================================================================
+[17/57] 震天尊 (Megatronus) | 阵营: 霸天虎 (Decepticon) | 职业: 爆破 (Demolitions) | 系列: Generation 1
+【基础能力】
+  - Relic of Fury - Significantly increases Attack Rating and reduces enemy Block Proficiency.
+  - Relic of Preservation - Increases Damage Resistance and limits the amount of damage that can be done to this Bot in a single blow.
+  - Power Steal - Instantly Steals Power from the opponent and transfers it to this bot.
+  - Life Steal - Instantly Steals Health from the opponent and transfers it to this bot.
+【被动/常驻能力】
+  - Passive:
+    - Now in possession of powerful Relics, Megatronus does not generate Power as normal, he instead generates 1.2% of Max Power every second.
+    - Megatronus begins the fight with the Relic of Fury active, each time he gains a Bar of Power he alternates between the Relic of Fury and the Relic of Preservation.
+  - Relic of Fury
+    - The Relic of Fury grants 30~60% Attack Rating and reduces the opponent's Block Proficiency by 20%
+  - Relic of Preservation
+    - The Relic of Preservation grants 40~60% Damage Resistance and limits the amount of damage Megatronus can receive in a single blow to 10% of his Max Health.
+  - Relic of Immortality
+    - Once per fight, When Megatronus hits 10% of his health he activates the Matrix of Immortality in addition to his other Relics for 8 seconds. While the Relic is active Megatronus is Indestructible and immune to all damage.
+  - Last Hit of a Light or Medium Combo
+    - +40% Critical Chance.
+  - Heavy Attacks
+    - 100% chance to apply Dark Burn, dealing 40% of Attack as instant Energy damage.
+【招牌/觉醒能力】
+  Relic of Obedience - The Relic of Obedience weakens enemy abilities and may completely prevent them from activating.
+  When Filling a Power Bar:
+  - When Megatronus gains a Bar of Power, he has a 12.9~65% chance to activate the Relic of Obedience, preventing opponents from activating Buffs or Debuffs for 8 seconds. Additionally, when the Relic is not active, Buffs and Debuffs the opponent activates are 20% weaker.
+
+========================================================================
+[18/57] 黄蜂勇士 (Waspinator) | 阵营: 原始兽 (Predacon) | 职业: 爆破 (Demolitions) | 系列: Beast Wars
+【基础能力】
+  - Resistance Debuff
+  - Special Damage
+【被动/常驻能力】
+  Passive:
+  - When Waspinator drops below half of his Base Health, he diverts power to his ranged weapons, doubling Projectile Speed by 50% for the remainder of the fight.
+  - When Waspinator drops below a quarter of his Base Health, he gains a 15~29% Special Damage Buff for the remainder of the fight.
+  Ranged Attacks
+  - Basic ranged attacks sting the opponent, inflicting a 20~28% Resistance Debuff for 2 seconds after a short delay.
+  Heavy Attacks
+  - 100% chance to instantly inflict a 20~28% Resistance Debuff for 5 seconds.
+  - 100% chance to Nullify a Resistance.
+【招牌/觉醒能力】
+  Waspinator Lives! - Waspinator’s ability to endure otherwise fatal blows and quickly reassemble himself makes him a tough bot to take out.
+  On Knockout Blow: If Waspinator would take lethal damage, he instead becomes Invulnerable, Purifies all Debuffs and Repairs 1~20% health.
+  +0.3% per level
+【特殊攻击】
+  SP1: Eye Lasers - Waspinator overloads his optic sensors!
+    - 45% chance to gain a Precision Buff, increasing Critical Rate and lowering the opponent’s chance of Evading attacks by 30% for 4 seconds.
+  SP2: Unsteady Sting Shot - Waspinator use kick then Waspinator use gun.
+    - 100% chance to instantly inflict a 20~28% Resistance Debuff for 5 seconds.
+    - 100% chance to Nullify a Resistance Buff.
+  SP3: Surprise Nuke - Now Waspinator has the giant bomb! Now Waspinator is greatest of Predacons!
+    - This attack has a 100% chance Waspinator Burns the opponent dealing Heat Damage equal to 100% of his attack over 5 seconds.
+【协同加成】
+  - Enemies - Rhinox, Dinobot, Optimus Primal, Cheetor - 2~3~8% Attack Rating.
+  - Allies - Scorponok - 2~3~8% Armor.
+  - Sky Assault - Windblade, Starscream - 7~10~25% Anti-Evade
+  - Weaponsmiths - Mixmaster - 4~6~15% Chance for Heavy Attacks to be a Critical Hit.
+  - Beast Purification - Optimus Primal - Heavy Attacks: Beast Wars Characters gain 4~12~20% Attack for 5 seconds and Purify Damaging Debuffs as long as there are two or more other Beast Wars bots on the team with Optimus.
+  - Beast Ancestor - Tantrum - After each Heavy Attack, this bot gains a Beast Fury buff that grants Attacks a 5~8~15% chance to be Unblockable for 6 seconds.
+  - Leadership (5-Star) - All lower tier teammates gain +10% Special Damage.
+
+========================================================================
+[19/57] 反冲 (Kickback) | 阵营: 霸天虎 (Decepticon) | 职业: 侦查 (Scout) | 系列: Generation 1
+【基础能力】
+  - Power Leak
+  - Evade
+  - Consume
+  - Bleed
+【被动/常驻能力】
+  - Critical Hits:
+    - 100% chance to inflict Power Leak, draining 4.8~9.6% of an opponent’s power over 10 seconds. (Max: 5 stacks)
+    - Kicking attacks have +30% Critical Rating.
+  - Power Leaking Opponents:
+    - Kickback’s Melee hits against Power Leaking opponents have +50% Power Rate.
+  - Opponent Avoids a Dash Attack:
+    - 30~38% chance to Evade Melee Attacks for 2 seconds.
+  - Heavy Attacks
+    - When Kickback transforms he has a 100% chance to Consume all Shock, Power Drain, Power Lock, and Power Rate Debuffs on himself and generate 1~5% of his Max Power over 2 seconds for each debuff removed.
+    - When Kickback lands a Heavy Attack he has a 100% chance to Consume all Power Rate and Power Gain Buffs from the opponent and generate 1~5% of Max Power over 2 seconds for each buff removed.
+  - Enemy Heavy Attacks:
+    - (v8.4) 55% chance to Evade Melee Heavy Attacks.
+【招牌/觉醒能力】
+  T-Cog Sabotage
+  Kickback’s attacks can be modified to infect his opponent with T-Clog. This cyber virus attacks the bot’s sensitive electronics that control their ability to Transform.
+  - Heavy Attacks: 35~80% chance to infect an opponent with T-Clog, lowering the opponent’s Power Rate by -30% for 10 seconds. If the infected bot uses a Heavy Attack, T-Clog is removed and their Transformation fails, Stunning them for 2 seconds.
+  - +about 0.4% per level
+【特殊攻击】
+  SP1: Shock in the Wounds - Kickback uses a shocking blast to turn insult to injury.
+    - 100% chance to Inflict Shock for each Power Leak on the opponent, dealing 40% of Attack over 5 seconds.
+  SP2: Lacerate - Those wings aren’t just for looks.
+    - 100% Chance to gain a Critical Rate Buff, increasing Critical Rating by 30% for 8 seconds.
+    - 100% chance each Critical Hit of Kickback's Wing Blades to inflict Power Leak, draining 4.8~9.6% of an opponent’s power over 10 seconds.
+    - 100% chance to inflict Bleed on Critical Hits, dealing 20~32% Attack over 7 seconds.
+  SP3: Need to Feed - Hope? Kickback ate that first.
+    - 100% chance each Critical Hit to inflict Power Leak, draining 4.8~9.6% of an opponent’s power over 10 seconds.
+    - For each Power Leak on the opponent Kickback Repairs 3% of his Max Health over 5 seconds.
+【协同加成】
+  - Allies - Soundwave, Bludgeon, Cyclonus - 2~3~8% Armor.
+  - Enemies - Prowl, Grimlock, Jetfire - 2~3~8% Attack Rating.
+  - Enforcers - Motormaster, Ramjet - Debuffs last 20~25~40% longer and cannot be Purified.
+  - Leadership (5-Star) - +10% Critical Rating.
+
+========================================================================
+[20/57] 小黄蜂 (Bumblebee) | 阵营: 汽车人 (Autobot) | 职业: 侦查 (Scout) | 系列: Generation 1
+【基础能力】
+  - Melee Evade
+  - Critical Rate Buff
+  - Shield Break
+【被动/常驻能力】
+  - Dashing Back:
+    - Grants a 24~32% Melee Evasion Buff that is removed the next time this bot Evades.
+  - Sidestepping:
+    - Grants up to 3 Critical Rate Buffs that each increase Critical Rating by 20~28%. These buffs are removed each time this bot lands a hit.
+  - Critical Hits:
+    - 100% Chance to Break the opponent’s Shielding, completely Nullifying all Shields and inflicting Shock, dealing 50~90% Energy Damage over 5 seconds.
+【招牌/觉醒能力】
+  Bee Brave
+  Bumblebee isn’t the strongest or toughest bot, but while staying close to his enemy, he channels his unparalleled courage.
+  Enemy in Close Proximity: Bumblebee generates 2~4% of Remaining Max Power every second and gains a 10% Melee Bonus while the enemy is within close range.
+【特殊攻击】
+  SP1: Gold Boot - Bumblebee delivers a spinning windmill kick.
+    - 100% chance to increase Critical Damage by 60% for the duration of this Special Attack.
+  SP2: Power Jam - Bumblebee overcharges his pistol to fry his enemy’s systems before knocking them off their feet.
+    - 100% chance to Power Lock the opponent for 10 seconds.
+  SP3: Ticket to Ride - Bumblebee’s wheeled combat comes together with his love of ranged attacks.
+    - Grants 20 Critical Rate Buffs that each increase Critical Rating by 20~28%. These buffs are removed each time this bot lands a hit.
+
+========================================================================
+[21/57] 横炮 (Sideswipe) | 阵营: 汽车人 (Autobot) | 职业: 侦查 (Scout) | 系列: Generation 1
+【基础能力】
+  - Evade
+  - Critical Damage
+  - Crit Rate Buff
+【被动/常驻能力】
+  - When Attacked: After being struck by 7 Basic Attacks, Sideswipe gains a 30~38% Melee Evasion Buff for 4 seconds.
+  - Sidestepping:
+    - Gains 13% Power when Sidestepping Ranged Attacks.
+    - When Sidestepping an incoming Dash Attack, Sideswipes increases his Critical Damage by 70~108% for 6 seconds.
+  - Critical Hits: 100% chance to gain a 2~3.8% Crit Rate Buff. 5 Buffs are lost if Sideswipe is knocked down by opponent Heavy or Special attacks.
+  - Heavy Attacks:
+    - Sideswipe purifies all Shock debuffs.
+    - Sideswipe refreshes all Critical Damage buffs.
+【招牌/觉醒能力】
+  Maximum Thrust
+  Sideswipe rushes in with overclocked engines, gaining up to 50% of his max Power over the first 12 seconds of the fight.
+  +approximately 0.7% per level
+【特殊攻击】
+  SP1: Swagger - A couple of punches do the trick, but look cooler with a flash kick.
+    - 13.3~25.5% Critical Rate.
+    - 40% chance to Stun for 2.5 seconds.
+  SP2: Kickin' It Old School - Flip the script with a stylish shoulder cannon blast.
+    - Sideswipe gains a Melee Evasion Buff for 8 seconds.
+    - 100% chance to inflict Burn, dealing Heat Damage for 80% Attack over 6 seconds.
+    - If Sideswipe has 10 Critical Rate buffs, he gains +50% Critical Damage for 10 seconds.
+  SP3: Breakdance Fighting - Knock sense into your opponents with style.
+    - Each hit from acrobatic fighting style strikes key systems in his opponents for a 60% chance to Nullify a Buff.
+    - 100% chance to inflict Burn, dealing Heat Damage for 100% Attack over 4 seconds.
+【协同加成】
+  - Allies - Jetfire - +2~3~8% Armor.
+  - Romance - Windblade - Windblade gets 17.5~35~80% of Power Bar at the start of a fight.
+  - Speed Chasers - Mirage, Bumblebee (DOTM), Cheetor - 6.5~15~40% Attack on the next hit when dodging opponents' attacks.
+  - Code 12: Reckless Driving - Prowl - 6~9~24% Attack Buff for 3 seconds when using a Heavy Attack. Stacking those buffs refreshes the duration of the entire stack.
+  - Leadership (5-Star) - +10% Critical Rating to all lower tier teammates.
+
+========================================================================
+[22/57] 滑流 (Slipstream) | 阵营: 霸天虎 (Decepticon) | 职业: 侦查 (Scout) | 系列: Generation 1
+【基础能力】
+  - Crit Rate Buff
+  - Backstab
+  - Power Drain
+【被动/常驻能力】
+  - Passive
+    - 10% chance to evade Heavy Attacks for each Debuff on the opponent. (Max Evade 90%)
+  - Heavy Attacks
+    - Slipstream is Invulnerable to Ranged Attacks while in her jet mode.
+    - 100% chance to gain +15% Critical Damage for 7 seconds.
+  - Basic Ranged Attacks
+    - 100% chance to Nullify a Shield Buff.
+    - 30% chance to gain +20% Attack for 5 seconds.
+  - 2nd Medium Combo Hit/Last hit of a Medium Combo
+    - Purify all Shock Debuffs. If any Shock Debuffs were removed, apply a Shock debuff dealing 60% of Attack over 8 seconds.
+    - Gain +10% Critical Rate up for 6 seconds.
+  - Backstab
+    - When Slipstream lands a Critical Hit, 25~60% chance for the attack to Backstab. Increase the chance to Backstab by 12% per Power Bar the opponent has.
+    - Slipstream cannot perform Backstab while she has any Damaging Debuffs.
+    - Backstab cycles between 3 different effects:
+      - 20% Crit Resistance Debuff for 8 seconds. (Max Stacks: 1)
+      - 30% Power Rate down for 8 seconds. (Max Stacks: 1)
+      - Backfire Debuff for 8 seconds. (Max Stacks: 1)
+【招牌/觉醒能力】
+  Exploit Weakness - Slipstream knows how to take advantage of an opening, allowing her to prolong her opponent’s disadvantage.
+  - Basic Ranged Attacks and Light Attacks: 1~50% chance to refresh a Debuff on the opponent. If the opponent has less than 4 Debuffs, increase chance by 20%.
+  - +0.6% per level
+【特殊攻击】
+  SP1: Make the First Move - Attack before the opponent can attack you.
+    - 20% chance for the final hit to Repair Block for 6 seconds. +10% chance for each Debuff on the opponent.
+    - On Critical Hit, Repair Block lasts 10 seconds instead.
+      - 
+  SP2: Don’t Hold Back - Catch the enemy off guard and they won’t stand a chance.
+    - +50% chance for the first hit to cause Power Lock for 5 seconds.
+    - On Critical Hit, Power Lock lasts 9 seconds instead.
+      - 
+  SP3: Sonic Strike - Slipstream’s guile is enhanced by an array of weapons.
+    - Apply 3 Backfire debuffs for 15 seconds. These cannot be removed by Purify.
+    - 60% chance to Power Leak, consuming 25% of the opponents total power for 12 seconds.
+【协同加成】
+  - Rivals - Windblade - +5~4~6~8% Critical Chance.
+  - Sabotage Specialists - Barricade, Scorponok, Jazz - +5~8~12~15% Backfire Damage.
+  - Own the Skies - Starscream, Ramjet, Grindor - +7~9~12~16% Attack against bots with an aerial alternate form.
+  - Leadership (5-Star) - Acting as a beacon of leadership, all lower tier teammates gain +10% Critical Rating.
+
+========================================================================
+[23/57] 爵士 (Jazz) | 阵营: 汽车人 (Autobot) | 职业: 侦查 (Scout) | 系列: Generation 1
+【基础能力】
+  - Confusion
+  - Evade
+  - Critical Rate
+【被动/常驻能力】
+  - Heavy Attacks:
+    - 100% Chance to Confuse the opponent, lowering their Attack Rating by 12~20% and increasing the chance they will use a Special Attack for 6 seconds or until their next Special Attack ends.
+    - If the opponent is not already Confused, Heavy Attacks grant 100% less Power to the opponent.
+  - Avoiding Special Attacks
+    - If Jazz avoids being struck by the first hit of a Special Attack he gains an Evasion Buff, granting a 36~44% chance to Evade all attacks for 6 seconds.
+  - Combo Meter:
+    - Every 5 hits on the Combo Meter, Autobot Jazz gains a Critical Rate Buff, increasing Critical Chance by 5~7% until he is next hit.
+  - Critical Hits
+    - Critical Hits have +20% Critical Damage against Stunned opponents.
+【招牌/觉醒能力】
+  Exhaustion
+  Sometimes it's worth letting a Confused opponent tire themselves out.
+  Confused Opponent: While Confused, opponents have a 100% chance to lose 1.5~6% of their Current Power for each missed attack. If the opponent slips down to a lower Bar of Power they are Stunned for 1 seconds.
+【特殊攻击】
+  SP1: Windmill - Jazz sets his plans in motion.
+    - Each hit against a Confused opponent has a 20% chance to Stun the opponent for 3 seconds.
+  SP2: Dazzling Display - Confusion abounds.
+    - 100% Chance to Confuse the opponent, lowering their Attack Rating by 12~20% and increasing the chance they will use a Special Attack for 6 seconds or until their next Special Attack ends.
+    - This attack Locks the opponent’s Special Attack 3 for as long as they are Confused.
+  SP3: Grapple and Groove - Overwhelming force, with style.
+    - Inflicts a permanent Backfire Debuff, inflicting 100% of Attack as instant Shock damage when the opponent next activates a Special Attack. This Backfire is not removed when the opponent uses a Special Attack.
+【协同加成】
+  - Allies – Ratchet, Grimlock - +2~3~8% Armor.
+  - Enemies – Megatron, Starscream, Bludgeon - +2~3~8% Attack Rating.
+  - Role Models - Bumblebee - Bumblebee's Heavy Attacks gain a +2~3~5% Attack Buff for each alive team member.
+  - Role Models - Bumblebee - Bumbelee gains a new ability and grants +2~3~8% Armor to his role models.
+  - Lieutenants – Optimus Prime - Optimus gains 2~3~8% Attack and Armor and his Lieutenants gain unique abilities.
+  - Lieutenants – Optimus Prime - Each time Jazz avoids all hits in an opponent’s Special Attack he gains an Attack Buff, increasing his Attack Rating by 2~4~8% for the remainder of the fight.
+  - Sabotage Specialists - Slipstream - +5~8~12~15% Backfire Damage.
+  - Magnificent Six - Prowl, Wheeljack, Sunstreaker - When Knocked Down, 5~8~12~15% chance to gain +20% Special Damage for 5 seconds. Increases by 5% after each Knock Down.
+  - Leadership (5-Star) - +10% Critical Rating.
+
+========================================================================
+[24/57] 警车 (Prowl) | 阵营: 汽车人 (Autobot) | 职业: 侦查 (Scout) | 系列: Generation 1
+【基础能力】
+  - Suppression
+  - Power Burn
+  - Ranged Buff
+【被动/常驻能力】
+  - On Dash Back:
+    - Prowl tries to Suppress the opponent. While tension is building up, Prowl prepares for the inevitable fight by charging a Melee Buff every 0.5 seconds for a maximum of 10 stacks.
+    - When Prowl is struck or hits towards the opponent, each Melee Buff increases damage by 7.6~11.7% for 6 seconds.
+    - 35.4~54% chance to automatically Evade the next incoming attack. This interrupts the charging of Melee Buffs.
+  - Ranged Attacks:
+    - 10% chance to Stun opponents for 1.5 seconds on the first Ranged hit of a combo. (Unlisted)
+    - +70% chance if Prowl is charging his Melee Buffs. (Unlisted)
+【招牌/觉醒能力】
+  Good Cop
+  After charging his Melee Buffs, Prowl gets a surge of Power based on how many Melee Buffs he activated.
+  Passive: After charging his Melee Buffs, Prowl gets 1.5~4% Power for each Melee Buff activated.
+  +0.05% per level.
+【特殊攻击】
+  SP1: Short Circuit - His short fuse and their short circuit.
+    - 100% chance to Power Burn, consuming up to 23.8~36.4% of the target’s max Power.
+    - If the opponent reaches zero Power as a result of this Power Burn, the strength of their Power Gain Buffs is reduced by 15% for the rest of the fight.
+  SP2: Gunslinger - Locked, loaded, and he’s quick on the draw. Watch Out!
+    - Increases Ranged Damage by 29.5~45% and Ranged Speed for 6 seconds.
+  SP3: Ride Shotgun - Riding shotgun with Prowl is a once-in-a-lifetime experience.
+    - 100% chance to Power Lock, severing the target’s flow of Power for 16 seconds.
+【协同加成】
+  - Allies - Ultra Magnus - 2~3~8% Armor.
+  - Brothers in Arms - Ultra Magnus - 2~3~8% Armor for Autobots. 4~6~8% Melee Damage for Autobots in Solo Missions.
+  - Allies - Arcee - 2~3~8% Armor.
+  - Code 12: Reckless Driving - Sideswipe, Hot Rod, Mirage - 6~9~24% Attack Buff for 3 seconds when using a Heavy Attack. Stacking those buffs refreshes the duration of the entire stack.
+  - Enemies - Barricade, Kickback - 2~3~8% Attack Rating.
+  - Role Models - Bumblebee - 2~3~8% Armor.
+  - Role Models - Bumblebee - Bumblebee's Heavy Attacks gain a 2~3~5% Attack Buff for each alive team member.
+  - Lieutenants - Optimus Prime - Optimus gains 2~3~8% Attack and Armor and his lieutenants gain unique abilities.
+  - Lieutenants - Optimus Prime - If Prowl Drains the opponent’s Power to 0% of their Max Power, he has a 8~10~40% chance to Stun the opponent for 2.5 seconds.
+
+========================================================================
+[25/57] 路障 (Barricade) | 阵营: 霸天虎 (Decepticon) | 职业: 侦查 (Scout) | 系列: Cinematic
+【基础能力】
+  - Critical Damage 3~7
+  - Backfire
+  - Power Steal
+【被动/常驻能力】
+  - Melee Attacks - Up to 79~144% Critical Damage based on the opponent's stored Power.
+  - When Knocked Down:
+    - 52~85% chance to evade basic and special attacks for 3 seconds.
+    - 26~40% Critical Rate Buff for 6~7.5seconds.
+  - Ranged Attacks: 20% to inflict Backfire for 6 seconds.
+【招牌/觉醒能力】
+  Bad Cop
+  Passive: Backfire becomes stackable and its duration is increased (by 26~70%).
+【特殊攻击】
+  SP1: Punishment - You have the right to remain silent.
+    - 100% to inflict Backfire for 9 seconds.
+  SP2: Subjugation - Taze opponents into submission.
+    - 100% to Power Steal, taking 23~36% of the opponent's Power as your own.
+  SP3: Dispatch - Subdue your opponent with nunchakus... permanently.
+    - +25% Critical Rate Buff for 25 seconds.
+【协同加成】
+  - Enemies - Bumblebee, Prowl, Hot Rod, Hound - +1~2~3~8% Attack Rating.
+  - Outlaws - Grindor - 100% chance to inflict Power Lock for 3~6~12 seconds when hitting with the first Heavy Attack.
+  - Forged to Serve - Megatron (ROTF) - Megatron has a 25~50~100% chance to inflict 2 Impair Charges per hit.
+  - Forged to Lead - Megatron - Megatron's minion's each provide him with a unique ability. In return Megatron provides 2~3~8% Armor.
+
+========================================================================
+[26/57] 雷震 (Skywarp) | 阵营: 霸天虎 (Decepticon) | 职业: 侦查 (Scout) | 系列: Generation 1
+【基础能力】
+  - Crit Rate Buff
+  - Power Burn
+  Teleport Charges
+  - Gain a Teleport Charge every 8 seconds (Max Stacks: 3)
+  - When Skywarp is hit by a Critical Hit, 25% chance to remove a Teleport Charge. Warrior bots have a 50% chance instead.
+  - If Skywarp Dodges a hit from a Special Attack, Skywarp gains a Teleport Charge. Limit 1 Teleport Charge per Special Attack.
+  Ranged Attacks
+  - Ranged Attacks have a 20% chance to cause 10% Special Attack Down for 5 seconds.
+  - Heavy Ranged Attacks have a 50% chance to cause 10% Special Attack Down for 9 seconds.
+  Teleport Attacks
+  - Teleport Attacks have +10~27% Critical Chance.
+  - Teleport Attacks are Unblockable.
+  - Teleport Attacks have a 50% Chance to cause Power Lock for 8 seconds.
+  - Teleports have a 100% chance to Purify Shock Debuffs.
+【招牌/觉醒能力】
+  Cut and Run - Skywarp can use his teleportation defensively too, dodging away from danger.
+  When Attacked: If Skywarp has a Teleport Charge, 20~75% chance to dodge the last hit of a Special Attack 1 or Special Attack 2. This expends a Teleport Charge.
+  +0.8% per level
+【特殊攻击】
+  SP1: Deceitful Hit - Skywarp always has a trick up his sleeve.
+    - If Skywarp has a Teleport Charge, this is a Teleport Attack.
+    - Ranged Attacks cause 5~8% Power Burn for 9 seconds.
+  SP2: Death from Above - An unexpected assault from the skies.
+    - If Skywarp has a Teleport Charge, this is a Teleport Attack.
+    - 
+    - 100% chance to inflict Repair Block on the opponent for 12 seconds.
+  SP3: Seeker Strike - Skywarp’s maneuvering leaves even the most experienced bot at a loss.
+    - 100% chance to Power Steal for 25~50% target’s Max Power.
+    - If the opponent reaches 0 Power as a result of this Power Steal, gain a 15% Power Rate Buff for the remainder of the fight (Max stacks: 1)
+【协同加成】
+  - Starscream’s Seekers - Starscream, Thundercracker, Ramjet, Dirge - +5~8~15% Damage and 20~30~75% Armor Piercing for all Decepticon Ranged Attacks.
+  - Tricky Tech - Mirage - +3~10~12% Special Attack Damage.
+  - Brain Gain - Shockwave - 10~15~25% increase to Attack Rating against Demolition Bots. Shockwave only benefits from this bonus if all Bots on the team have this Synergy
+  - Brain Drain - Shockwave - 5~10~25% Ranged evade for 20 seconds at the start of combat.
+  - Leadership (5-Star) - Acting as a beacon of leadership, all lower tier teammates gain +10% Power Rate.
+
+========================================================================
+[27/57] 黄豹 (Cheetor) | 阵营: 巨无霸 (Maximal) | 职业: 侦查 (Scout) | 系列: Beast Wars
+【基础能力】
+  - Power Gain
+  - Evade
+  - Bleed
+【被动/常驻能力】
+  - Passive:
+    - This bot’s Transmetal exterior provides 10% passive Energy Resistance and reduces the effectiveness of enemy abilities that Drain Power by 100%.
+  - End of a Light or Medium Melee Combo:
+    - Each time Cheetor completes a Light or Medium Melee Combo he gains 0.5~2% of his Max Power over 1 seconds.
+  - Critical Melee Hits:
+    - Critical Melee Hits have a 30~40% Chance to inflict Bleed, dealing 40~60% of attack over 4 seconds.
+    - Bleeding opponents generate 30% less power when struck.
+  - Dashing and Heavy Attacks:
+    - Cheetor has a 100% chance to Evade Ranged Attacks and a 20~30% chance that the projectiles will Miss completely.
+【招牌/觉醒能力】
+  Feral Strike
+  Cheetor’s jovial nature can be quickly overcome by beastly aggression. Once he has hit his limit, his feral spark grants him incredible speed allowing him to decimate opponents before they are able to react.
+  - When Filling a Bar of Power:
+    - Cheetor gains a Feral Strike Buff, granting 10~40% Critical Rate and his attacks ignore Armor, Shielding, Evasion, and do not trigger enemy abilities for 4 seconds. Additionally, while Feral Strike is active, Cheetor gains a 25% chance to Evade Melee Attacks.
+    - about +0.3% per level
+【特殊攻击】
+  SP1: Transmetal Trauma - Cheetor gives his opponent the tail end.
+    - 100% Chance to inflict Bleed, dealing 70~90% of attack over 8 seconds.
+    - 100% chance to inflict Repair Block. The opponent stays Repair Blocked from this attack for as long as they are Bleeding.
+  SP2: Quasar Blaster - Blasters set to full power.
+    - 100% chance to gain Power Rate Up, increasing this bot’s flow of Power by 50% for 10 seconds.
+    - This Attack deals up to 50% more damage based on the opponent’s percentage of Missing Power.
+  SP3: Maximal Overdrive - Faster than a Transwarp bullet.
+    - 100% to Power Lock the opponent for 10 seconds and drain up to 3% of the opponent’s Max Power.
+    - This Attack deals up to 100% more damage based on the opponent’s percentage of Missing Power.
+【协同加成】
+  - Allies – Rhinox, Dinobot, Optimus Primal - +2~3~8% Armor.
+  - Enemies – Waspinator, Scorponok - +2~3~8% Attack Rating.
+  - Beast Purification – Optimus Primal - Heavy Attacks: Beast Wars characters gain 4~12~20% Attack Rating for 5 seconds and Purify Damaging Debuffs as long as there are 2 or more Beast Wars bots on Primal's team.
+  - Speed Chasers – Sideswipe, Mirage, Bumblebee (DOTM) - +5~15~40% Attack on the next hit when Dodging the opponent's attacks.
+  - Beast Ancestor - Tantrum - After each Heavy Attack, this bot gains a Beast Fury buff that grants Attacks a 5~8~15% chance to be Unblockable for 6 seconds.
+  - Leadership (5-Star) - All lower tier teammates gain +10% Critical Rating.
+
+========================================================================
+[28/57] 大黄蜂 (Bumblebee (DOTM)) | 阵营: 汽车人 (Autobot) | 职业: 战术 (Tactician) | 系列: Cinematic
+【基础能力】
+  - Agility
+  - Attack Buff
+【被动/常驻能力】
+  - Melee Calibration Mode: 13.3~25.5% chance to Evade the opponent's Basic Melee Attacks.
+  - Ranged Calibration Mode: 11.3~21.6% chance to Evade the opponent's Basic Ranged Attacks.
+  - Passive: Bumblebee is furious when his teammates are hurt, granting him +30% Attack per fallen teammate for 8 seconds at the start of the fight.
+  - When Knocking Down Opponents: Gains a permanent Attack Buff, increasing Attack by 8.8~13.5%. The bigger the size of the opponent, the larger the Attack bonus. (Max: 15 stacks)
+【招牌/觉醒能力】
+  Alacrity
+  Bumblebee switches between his Ranged and Melee Calibration modes faster. Additionally, Bumblebee's agility grants him a temporary 19~75% Attack Buff for 5 seconds after Dodging an incoming Melee Attack.
+【特殊攻击】
+  SP1: Buzz Kick - He may float like a butterfly, but he stings like a Bumblebee.
+    - (+v8.0) Each hit has a 40~60% chance to inflict an Armor Break, removing enemy Armor and applying 16~20% Armor reduction for 3.5 seconds.
+  SP2: Bug Shot - You can still see the youthful joy in his eyes between the kicks and energy blasts.
+    - Inflicts Shock damage for 80% Attack over 10 seconds. Opponents with an Armor Buff takes additional 150% damage.
+  SP3: Shell Shock - After giving opponents the trip of a lifetime, he gets up close and personal for an uppercut blast.
+    - Inflicts Shock Damage for 80% Attack over 10 seconds. Opponents with an Armor Buff takes additional 100% damage.
+【协同加成】
+  - Allies - Ironhide, Optimus Prime (MV1), Hot Rod - +2~3~8% Armor.
+  - Till All Are One - Ratchet, Optimus Prime (MV1) - +2~3~8% Attack Rating for Autobots. +6~8~12% Debuff damage for Autobots in Raids.
+  - Enemies - Barricade, Megatron (ROTF) - +2~3~8% Attack Rating.
+  - Medic Support - Ratchet - 1.3~2.5~7% of base Health Repaired at the start of the fight. +3~4~5% extra Repair in Raids.
+  - Espionage Specialists - Mirage - 14~24~70% less likely to activate the opponent's abilities when hitting with Special 2 or 3.
+  - Speed Chasers - Sideswipe, Mirage - +6.5~15~40% Attack on the next hit when dodging the Opponent's attacks.
+  - Brothers in Arms - Hot Rod - +2~3~8% Armor for Autobots as well as +4~6~8% Melee Damage in Solo Missions.
+
+========================================================================
+[29/57] 恐龙勇士 (Dinobot) | 阵营: 巨无霸 (Maximal) | 职业: 战术 (Tactician) | 系列: Beast Wars
+【基础能力】
+  - Armor Piercing
+  - Armor Break
+  - Crit Chance
+【被动/常驻能力】
+  - Sword Attacks
+    - 45~65% Armor Piercing.
+    - 100% Armor Piercing with Critical Hits.
+  - Blocking Melee Attacks
+    - 60% chance to deal damage to the opponent equal to 10% of their Attack Rating, if the opponent Dashes into the Block the chance increases to 100% and Dinobot inflicts double the damage.
+    - 100% chance to inflict 20~40% Armor Break for 9 seconds when opponent’s Dash into Dinobot’s Block.
+    - Well-timed Blocks gain +50% Block Proficiency.
+  - Critical Heavy Attacks
+    - 100% Chance to inflict Bleed for 80% of attack as damage over 5 seconds.
+【招牌/觉醒能力】
+  Survival of the Fittest
+  Dinobot despises weakness and will pierce the blocks of enemies with broken armor.
+  - Blocking Opponents: If a Blocking opponent is Armor Broken, Dinobot deals 20% more damage through their Block and has a 15~50% chance to deliver an Unblockable Attack.
+【特殊攻击】
+  - Special 1 - Triassic Turbulence - Dinobot and his opponent are sent skyward.
+    - 50~70% to inflict a 10~30% Armor Break for 5~7seconds.
+  - Special 2 - Jurassic Justice - Dinobot gives his opponent no quarter.
+    - 20~40% Armor Piercing, that chance increases to 100% with Critical Hits.
+    - 80% Chance to gain Critical Rating Up, enhancing Critical Chance by 20~30% for 9 seconds.
+  - Special 3 - Cretaceous Carnage - Dinobot finishes his opponent off in a fit of primal rage.
+    - 50% chance per bite to Repair 3% of Health over 4 seconds.
+    - 100% Chance to gain Critical Rating Up, enhancing Critical Chance by 20~30% for 14 seconds.
+【协同加成】
+  - Allies - Rhinox, Cheetor. Optimus Primal +2~8% Armor
+  - Enemies - Waspinator, Scorponok +2~8% Attack Rating
+  - Swordmasters - Windblade, Drift, Bludgeon +2~10% Critical Damage for each Sword Attack that isn't a Critical Hit until the next Critical Hit. +4~12% more Critical Hits in Solo Missions.
+  - Shieldmasters - Mixmaster, Jetfire Well timed Blocks against Melee Attacks gain +5~20% Block Proficiency.
+
+========================================================================
+[30/57] 战威 (Megatron) | 阵营: 霸天虎 (Decepticon) | 职业: 战术 (Tactician) | 系列: Generation 1
+【基础能力】
+  - Fusion Cannon - Heavy Attacks are more powerful and Fuse debuffs while at Full Power.
+  - Armor Break - Removes Armor Buffs. Amplifies damage taken from attacks.
+  - Attack Debuff - Temporarily decreases opponent's Attack Rating.
+【被动/常驻能力】
+  - Fusion Cannon:
+    - The Fusion Cannon takes 6 seconds to charge 3 Full Power Heavy Attacks that travel significantly faster and deal 20~30% more damage.
+    - Full Power Heavy Attacks permanently Fuse a debuff inflicted by Megatron’s Special Attacks to the opponent. Only one debuff of each type can be Fused.
+  - Last Hit of a Medium Combo:
+    - 100% chance to Refresh the duration of unfused Armor Breaks, Attack Debuffs, and Shocks on the opponent.
+  - Knocked Down: Megatron has a 0.7% chance for each percentage of lost Health to become Unstoppable for 3 seconds.
+【招牌/觉醒能力】
+  No Mercy
+  Megatron shows no mercy to his opponents, turning their greatest strengths against them.
+  - Melee Attacks: As long as the opponent has a Fused Debuff, Megatron’s Melee Attacks have a 20~60% chance to Steal a buff from the opponent for 5 seconds.
+  + about 0.4% per level
+【特殊攻击】
+  SP1: Energon Crush - The Energon Flail is perfectly designed to shatter the defenses of even the toughest Bots.
+    - 100% chance to Armour Break, removing opponent's Armor and applying 26~38% Armor reduction for 10 seconds.
+  SP2: Atomic Slug - Megatron initiates the brutality setting on his Fusion Cannon.
+    - 100% chance to decrease Attack by 32~44% for 10 seconds.
+  SP3: All Too Easy - There is no limits to the carnage Megatron is willing to inflict on his foes.
+    - 100% chance to inflict Shock, dealing Shock Damage for 300% Attack over 20 seconds.
+    - Grants Fusion Overload, allowing unlimited Full Power shots of the Fusion Cannon for the rest of the fight.
+【协同加成】
+  - Enemies - Optimus Prime, Bumblebee, Jazz, Jetfire - +2~3~8% Attack Rating.
+  - Till All is Ours - Soundwave - All Decepticons gain +5~10~15% Attack Rating against Autobots.
+  - Lieutenants - Starscream, Shockwave - Megatron gains new abilities and his Lieutenants gain +2~3~8% Armor and +2~3~8% Attack Rating.
+  - Lieutenants – Starscream - Megatron’s Special Attacks have a 30~40~70% chance to Stun the opponent for 3.5 seconds. This effect will only trigger once per fight for each Special Attack and this Stun debuff cannot be Fused.
+  - Lieutenants – Shockwave - The last hit of Megatron’s Medium Combo has a 20~25~40% chance to inflict a Power Rate Debuff, reducing the opponent’s Power Rate by 30% for 10 seconds. This debuff may be Fused to the opponent.
+  - The Fallen - Megatronus - All Decepticons on your team gain +2~3~5% Armor while fighting Decepticons and +5~12~20% Power Rate while fighting Autobots.
+
+========================================================================
+[31/57] 战擎 (Optimus Prime) | 阵营: 汽车人 (Autobot) | 职业: 战术 (Tactician) | 系列: Generation 1
+【基础能力】
+  - Armor Buff
+  - Roll Out
+  - Armor Break
+【被动/常驻能力】
+  - Blocking:
+    - When entering the Block stance, Optimus equips an Armor Buff, reducing damage from attacks by 9.7~14.8% for 2.5 seconds.
+    - Prime's determination to protect teammates provides +8.8~13.5% Armor per team member against Melee Attacks.
+  - Passive: Armor Break effects last 1.5% longer for every hit in the Combo Meter.
+  - Heavy Attacks: Rolling Out grants +12.7~24.4% Attack per team member for 7 seconds.
+【招牌/觉醒能力】
+  Breach
+  Optimus Prime's Critical Hits inflict Bleed when the opponent's Armor is broken.
+  When opponent's Armor is broken, Optimus Prime's Critical Hits inflict Bleed for 50~140% Attack over 4 seconds.
+【特殊攻击】
+  SP1: Energon Chop - Optimus delivers a whirling slash with his Energon Axe to subdue his opponent.
+    - 61~85% chance to Armor Break, removing enemy armor and applying 14.5~20% armor reduction for 3.5 seconds.
+    - +20% Attack for 6 seconds. Additionally, Optimus Prime's Attack is increased by +20% Attack per fallen ally in his squad.
+  SP2: Axed - Say goodbye to the weakest link with a few chops of sharpened Energon.
+    - 61.4~85% chance to Armor Break, removing enemy armor and applying 28.3~35% armor reduction for 6 seconds.
+  SP3: No Matter the Cost - One shall stand, one shall fall.
+    - Inflicts a permanent Armor Break, removing enemy armor and applying 35% Armor reduction.
+【协同加成】
+  - Allies - Grimlock, Wheeljack - +1~2~3~8% Armor.
+  - Enemies - Bludgeon, Motormaster, Megatron, Megatronus - +1~2~3~8% Attack Rating.
+  - Enemies - Soundwave, Motormaster, Megatron, Megatronus - +1~2~3~8% Attack Rating.
+  - Brothers in Arms - Ironhide (ROTF), Ratchet - +2~3~8% Armor for Autobots as well as +4~6~9% Melee Damage in Solo Missions.
+  - Chief Medical Officer - Ratchet - Up to 100% chance based lost Health to Repair 1.5~3~10% of base Health instead of gaining an Attack Buff when Rolling Out.
+  - Role Models - Bumblebee - Bumblebee's Heavy Attacks gain a +2~3~5% Attack Buff for each alive team member.
+  - Role Models - Bumblebee - Bumblebee gains a new ability and grants 2~3~8% Armor to his role models.
+  - Doppelganger - Nemesis Prime - Nemesis Prime gains +3~4~5~6% Armor.
+  - Original Model - Nemesis Prime - Armor Break is 3~4~5~6% more effective.
+  - Lieutenants - Prowl, Jazz - Optimus gains 2~3~8% Attack and Armor and his lieutenants gain unique abilities.
+  - Lieutenants - Prowl - If Prowl Drains the opponent’s Power to 0% of their Max Power, he has a 8~10~40% chance to Stun the opponent for 2.5 seconds.
+  - Lieutenants - Jazz - Each time Jazz avoids all hits in an opponent’s Special Attack he gains an Attack Buff, increasing his Attack Rating by 2~4~8% for the remainder of the fight.
+  - Autobot Leaders - Rodimus Prime - All Autobots gain +8~15% Armor Piercing against Decepticons.
+  - Optimus Maximus - Mirage, Prowl, Ironhide, Sunstreaker - Start the fight with 10~20~30~40% Power. Bots only benefit from this bonus if all Bots on the team have this Synergy.
+  - Leadership (5-Star) - Acting as a beacon of leadership for the team, all lower tier teammates gain +10% Armor Rating.
+
+========================================================================
+[32/57] 暗黑擎天柱 (Nemesis Prime) | 阵营: 霸天虎 (Decepticon) | 职业: 战术 (Tactician) | 系列: Generation 1
+【基础能力】
+  - Dark Energy - Increases chance to copy Buffs, effectiveness of Special Attacks and damage of Heavy Attack.
+  - Subspace Impulse Cloner - Whenever the opponent gains a Melee Attack Buff or Armor Buff, Nemesis Prime has a chance to copy the same buff.
+【被动/常驻能力】
+  - Passive
+    - Nemesis Prime gains a Dark Energy Charge every 12~10seconds, up to a maximum of 10 charges.
+    - At less than 50% health, Nemesis Prime gains a Dark Energy Charge every 7 seconds.
+    - At less than 15% health, Nemesis Prime gains a Dark Energy Charge every 5 seconds.
+    - +10% Critical Chance against Autobots.
+    - +10% Armor Piercing against Decepticons.
+  - Opponent Gains a Buff
+    - Whenever the opponents gains a Melee Attack Buff, Nemesis Prime has a 10~25% chance to copy the same buff for the same amount of time. +5% chance for each charge of Dark Energy.
+    - Whenever the opponents gains an Armor Buff, Nemesis Prime has a 10~25% chance to copy the same buff for the same amount of time. +5% chance for each charge of Dark Energy.
+  - Heavy Attacks
+    - Nullify one Melee Attack Buff or Armor Buff from the opponent.
+    - This attack has +5% Attack for each charge of Dark Energy.
+【招牌/觉醒能力】
+  Artificial Matrix - Nemesis Prime saps the energy from his opponents, stealing their health.
+  Special Attacks: Special Attacks restore Nemesis Prime's health for 15~25% of damage dealt.
+【特殊攻击】
+  SP1: Dark Energon Chop - This dark clone comes complete with a cloned Energon Axe.
+    - 30% chance to copy each Debuff on Nemesis Prime to the opponent. +3% chance for each charge of Dark Energy.
+    - Gain 2 charges of Dark Energy.
+  SP2: Axes of Evil - Reverse the polarity of your opponent’s face.
+    - 50% chance to nullify each Melee Attack Buff on the opponent and apply a 5% Attack Debuff for 4 seconds. +5% chance for each charge of Dark Energy.
+    - 50% chance to nullify each Armor Buff Buff on the opponent and apply a 5% Armor Break for 4 seconds. +5% chance for each charge of Dark Energy.
+    - Reduces Dark Energy Charges by 3 for each Buff nullified.
+  SP3: No Matter the Obstacle - Nemesis Prime is on a mission, and nothing will stand in his way.
+    - After the last hit of the attack, basic attacks are Unblockable for 7 seconds plus 0.5 seconds per charge of Dark Energy.
+    - Reduces Dark Energy Charges to 0.
+【协同加成】
+  - Doppelganger – Optimus Prime - Nemesis Prime gains 3~4~5~6% Armor.
+  - Original Model – Optimus Prime - Armor Break is 3~4~5~6% more effective.
+  - Dark Energy Fuel – Galvatron - Increase Dark Energy gain by 4~5%.
+  - Dark Ally – Cyclonus - Increase Dark Burn damage by +4~4~5~5%.
+  - Intriguing Subject – Shockwave - Increase Power Gain by +3~4~5~6%.
+  - Leadership (5-Star) - Acting as a beacon of leadership, all lower tier teammates gain +10% Armor Rating.
+
+========================================================================
+[33/57] 狂飙 (Cyclonus) | 阵营: 霸天虎 (Decepticon) | 职业: 战术 (Tactician) | 系列: Generation 1
+【基础能力】
+  - Dark Energy - Grants increased Attack Rating and powers the Dark Field.
+  - Dark Field - A close range of pulse of dark energy that inflicts Dark Burn and has a chance to Nullify Buffs.
+  - Discipline - This bot's extensive training allows it to excel in many situations.
+【被动/常驻能力】
+  - When Filling a Power Bar
+    - Each bar of power grant’s Cyclonus a Dark Energy Charge, increasing Attack Rating by 22~30% for 6 seconds.
+  - Dark Field
+    - When Cyclonus gains Dark Energy or completes a full Melee Combo with Dark Energy active, his Dark Field pulses.
+    - The Dark Field inflicts Dark Burn, dealing 20% of Attack as instant Energy Damage and has a 60~76% chance to Nullify an enemy buff. If the opponent is Unstoppable this chance increases to 100%.
+    - If an opponent with an Unstoppable buff Dashes toward Cyclonus, he instantly gains Dark Energy, Nullifies the Unstoppable buff, and inflicts Stun for 1.5 seconds.
+  - Discipline
+    - After being struck 5 times by Melee Attacks, Cyclonus gains a 18~28% Physical Resistance Buff for 7~9seconds.
+    - After landing 6 Ranged Attacks, Cyclonus gains a Ranged Bonus, increasing damage from Ranged Attacks by 15~25% and Projectile Speed for 5~7seconds.
+    - After landing 10 Melee Attacks, Cyclonus gains a Melee Bonus, increasing damage from Melee Attacks by 15~25% for 5~7seconds.
+【招牌/觉醒能力】
+  Dark Servitude
+  Pledging loyalty to Unicron has imbued Cyclonus with unimaginable power.
+  - Dark Burns inflicted by the Dark Field deal 20~120% more damage.
+【特殊攻击】
+  SP1: Cosmic Edge - A blade rivaled only by the Star Saber itself.
+    - 100% Armor Piercing.
+  SP2: Galaxy Gun - A blast of cosmic proportions.
+    - 100% chance the last hit of this attack is Unblockable.
+  SP3: Interstellar Ride - Cyclonus takes a precisely calculated trip through the center of his opponent.
+    - Cyclonus Gains Dark Energy and begins to automatically pulse the Dark Field for 10 seconds.
+【协同加成】
+  - Allies – Kickback, Tantrum, Megatronus - +2~3~8% Armor
+  - Enemies – Ultra Magnus, Arcee, Blaster - +2~3~8% Attack
+  - Hand of Chaos – Galvatron - All Decepticon Special Attacks gain +2~6~15% Special Attack Damage and Critical Damage.
+  - Dark Ally – Nemesis Prime - Increase Dark Burn damage by +4~4~5~5%.
+  - Leadership (5-Star) - Acting as a beacon of leadership for the team, all lower tier teammates +10% Armor Rating.
+
+========================================================================
+[34/57] 红蜘蛛 (Starscream) | 阵营: 霸天虎 (Decepticon) | 职业: 战术 (Tactician) | 系列: Generation 1
+【基础能力】
+  - Null Ray
+  - Ranged Buff
+  - Armor Break
+【被动/常驻能力】
+  Null Ray
+  - Ranged attacks have 20~30% increase to Critical Chance.
+  - Basic Ranged Attacks have a 100% Chance to Nullify an Armor, Melee, or Attack Buff. This does not affect Buffs from Modules or Boosts.
+  - When an opponent’s buff is Nullified that bot takes 70~90% of attack as instant Shock Damage.
+  Passive
+  - 5% chance Starscream Evades Heavy Melee Attacks, because sometimes, cowards do survive.
+  Heavy Attack
+  - 20% Chance to inflict Burn causing 40% of Attack as heat damage over 4 seconds.
+【招牌/觉醒能力】
+  Nullify All Hope
+  Starscream’s cunning is without limits, eventually he will find a way to nullify any advantage an opponent has.
+  - Starscream’s Null Ray has a 13~70% chance to Nullify any type of Buff. This does not affect Buffs from Modules or Boosts.
+  approximately +1.5% per level
+【特殊攻击】
+  SP1: Air Superiority Complex - A sycophant’s vengeance at last.
+    - 80% Chance to increase Ranged Damage by 45~65% and Projectile Speed for 8 seconds.
+  SP2: Cunning Treachery - He’s got you now!
+    - 72~85% Chance to cause a 50~70% Armor Break for 7 seconds.
+  SP3: Null-Ray to Oblivion - Conquest is made of the ashes of one’s enemies.
+    - Nullifies up to 5 Buffs of any kind from the opponent.
+【协同加成】
+  - Starscream's Seekers - Thundercracker, Skywarp, Ramjet, Dirge - +5~8~15% Damage and 20~30~75% Armor Piercing for all Decepticon Ranged Attacks.
+  - Sky Assault - Windblade, Waspinator- +7~10~25% Anti-Evade
+  - Enemies - Galvatron, Jazz - +2~3~8% Attack Rating.
+  - Lieutenants - Megatron - Megatron gains new abilities and his Lieutenants gain +2~3~8% Armor and +2~3~8% Attack Rating.
+  - Lieutenants - Megatron - Megatron’s Special Attacks have a 30~40~70% chance to Stun the opponent for 3.5 seconds. This effect will only trigger once per fight for each Special Attack and this Stun debuff cannot be Fused.
+  - Old Friends - Jetfire - Increases the duration of Jetfire's Stun for well-timed Blocks by 0.2~0.3~0.5 seconds.
+  - Old Friends – Jetfire - While Dashing Back, Ranged Attacks miss Starscream, which grants him a 10~15~30% Crit Damage buff for 6 seconds.
+  - Leadership (5-Star) - Acting as a guard against treachery, all lower tier teammates gain +80% Nullify Resistance.
+  - Own the Skies - Slipstream - +7~9~12~16% Attack against bots with an Aerial alternate form.
+
+========================================================================
+[35/57] 补天士 (Rodimus Prime) | 阵营: 汽车人 (Autobot) | 职业: 战术 (Tactician) | 系列: Generation 1
+【基础能力】
+  - Armor Break
+  - Nullify
+  - Repair
+【被动/常驻能力】
+  - Passive
+    - After being hit by 5 Melee Attacks, Rodimus gains 50% Armor for 4 seconds.
+    - When Rodimus Prime has less than 40% health, he is Immune to Stun.
+  - Dashing
+    - 70% chance to Purify a Debuff from Rodimus Prime.
+  - Last Hit of a Melee Combo
+    - 25~50% chance to Remove a Melee Buff.
+    - 25~50% chance to Remove an Armor Up Buff.
+  - Heavy Attack
+    - Apply 1 3~15% Armor Break for 7 seconds per Buff on the opponent.
+  - Knocked Down
+    - Rodimus Prime has a 0.6% chance for each percentage of lost Health to Repair 13~20% of damage taken over 3 seconds.
+【招牌/觉醒能力】
+  Arise Rodimus Prime
+  When the odds are against him, Rodimus Prime is fueled by the power of the Primes to fight even harder.
+  - Passive:
+    - Rodimus Prime gains +5~10% Attack Rating for every 10% of missing health. This value is doubled against the Final Boss of a Story or Event Mission.
+    - +0.2% per level
+【特殊攻击】
+  SP1: Dare to Believe - Rodimus Prime holds the future in his hands!
+    - On activation, remove Unstoppable from the opponent.
+    - 50% chance to Nullify 1 Buff on the opponent.
+    - If the opponent has any Buffs when this attack ends, Rodimus Prime gains 50% Physical Resistance for 8 seconds. (Max Stacks: 4)
+      - 
+  SP2: Take a Stand - When Rodimus Prime takes a stand, you can win!
+    - 100% chance to Nullify 1 Melee Buff and 1 Armor Buff.
+    - If Rodimus has less than 20% health, Heal 5% health over 3 seconds.
+  SP3: Fire in Your Heart - Rodimus Prime's fighting spirit can lighten the darkest hour.
+    - 100% Armor Piercing
+    - If Rodimus has less than 10% health, heal 10% Health over 3 seconds.
+【协同加成】
+  - Enemies - Galvatron - +2~3~8% Attack Rating.
+  - Autobot Leaders - Optimus Prime, Ultra Magnus - All Autobots gain +8~10~12% Armor Penetration against Decepticons.
+  - Strange Times - Hot Rod - Increase chance for Deceleration to trigger by 6~8~15%.
+  - Leadership (5-Star) - Acting as a beacon of leadership, all lower tier teammates gain +10% Armor Rating.
+
+========================================================================
+[36/57] 通天晓 (Ultra Magnus) | 阵营: 汽车人 (Autobot) | 职业: 战术 (Tactician) | 系列: Generation 1
+【基础能力】
+  - Resistance Shift
+  - Armor Break
+【被动/常驻能力】
+  - When Attacked:
+    - When struck by Physical Attacks, his Resistance against Physical Attacks goes up by 2.1~3.5% (Max: 10 Stacks). One stack of Energy Resistance is lost.
+    - When struck by Energy Attacks, his Resistance against Energy Attacks goes up by 1.1~2.5% (Max: 10 Stacks). One stack of Physical Resistance is lost.
+  - Last hit of a light or medium combo:
+    - Each time Ultra Magnus completes a Light Melee Combo, his Resistance against Physical Attacks goes up by 2.1~3.5% (Max: 10 Stacks). One stack of Energy Resistance is lost.
+    - Each time Ultra Magnus completes a Medium Melee Combo, his Resistance against Energy Attacks goes up by 1.1~2.5% (Max: 10 Stacks). One stack of Physical Resistance is lost.
+  - Ranged Attacks: 100% chance to Nullify an Attack or Melee Buff.
+  - Heavy Attacks: 65% chance to inflict Burn, dealing Heat damage for 80% Attack over 12 seconds.
+  - Special Attacks: Ultra Magnus crushes opponents with his hammer, converting Armor Buffs into Armor Breaks, each applying 14.5~22.5% Armor reduction for 10 seconds.
+【招牌/觉醒能力】
+  All for One
+  Ultra Magnus gains Attack for each alive teammate and each of the opponents' fallen teammates, plus Physical Resistance for each fallen teammate and each of the opponents' alive teammates.
+  Passive: If more teammates are alive than dead or Ultra Magnus is alone, he gains +20% Physical Resistance. If more teammates are dead than alive or tied, Ultra Magnus gains 20~96% Attack Rating. If all teammates are dead he gains both effects.
+  - +about 0.1% per level
+  - Attack buff only affects Commanders' Magnus's and not AI ones in the wild.
+【特殊攻击】
+  SP1: Gavel Crush - When the hammer strikes, judgment has been made.
+    - 50% Armor Penetration.
+    - 100% chance to apply 14.5~22.5% Armor reduction for 10 seconds.
+  SP2: One for All - Follow the rules or suffer the consequences.
+    - 75% Armor Penetration.
+    - +5% Melee Bonus for each active Physical Resistance Buff and +5% Ranged Bonus Buff for each active Energy Resistance Buff.
+    - 65% chance to inflict Burn, dealing Heat Damage for 80% Attack over 12 seconds.
+  SP3: Magnus Opus - Sacrifice without hesitation is a dedicated soldier's greatest legacy.
+    - 65% chance to inflict Burn, dealing Heat Damage for 80% Attack over 12 seconds.
+【协同加成】
+  - Till All Are One with Arcee - +2~3~8% Attack Rating for Autobots. +6~8~12% Debuff damage for Autobots in Raids.
+  - Allies with Grimlock, Blaster - +2~3~8% Armor.
+  - Allies with Prowl - +2~3~8% Armor.
+  - Enemies with Galvatron, Cyclonus - +2~3~8% Attack Rating.
+  - Brothers in Arms with Prowl - +2~3~8% Armor for Autobots. +4~6~8% Melee Damage for Autobots in Solo Missions.
+  - Leadership (5-Star) - Acting as a beacon of leadership, all lower tier teammates gain +10% Armor Rating.
+
+========================================================================
+[37/57] 音板 (Soundblaster_Tactician) | 阵营: 霸天虎 (Decepticon) | 职业: 战术 (Tactician) | 系列: Generation 1
+【基础能力】
+  - Attack Buff
+  - Attack Debuff
+  - Armor Break
+【被动/常驻能力】
+  - Passive/Combo Meter
+    - Soundblaster records his Combo success, preventing his Combo Meter from being reset.
+    - If Soundblaster is hit by a Special Attack Critical Hit or Ranged Critical Hit, his Combo Meter is immediately reset.
+  - Ranged Attacks
+    - Soundblaster’s Ranged Attacks have a 30% chance to Nullify an Armor or Melee Buff on the opponent. Increase chance by 10% for each 5 points of Combo Meter.
+  - Heavy Attack
+    - Buzzsaw fires 3 shots that track the opponent.
+    - Hitting an Unstoppable enemy causes Stun for 2.5 seconds.
+  - Special Attacks
+    - After ending a Special Attack, if Combo meter is even, Soundblaster gains 12~25% Attack Up for 10 seconds.
+    - After ending a Special Attack, if Combo meter is odd, the opponent gets a -15~30% Attack Debuff for 10 seconds.
+【招牌/觉醒能力】
+  Signal Scramble - Soundblaster can jam the opponent's sensors, preventing them from using their abilities.
+  Ranged Attacks: Apply a Trigger Rate Debuff that reduces the enemy’s chance to trigger Buffs by 2~50% for 8 seconds. [Max Stacks: 1]
+  +1.2% per level
+【特殊攻击】
+  SP1: That Megahertz! - A quick one-two combo to send your opponent flying.
+    - 80% chance to 10~20% Armor Break for 8 seconds.
+    - Deal +10% damage for every 20 hits on the Combo Meter
+      - 
+  SP2: Howlback - Howlback is ready to lay down the law.
+    - Cause Shock, dealing 120% Attack over 3 seconds.
+    - Increase duration of shock by 1 seconds for every 10 hits on the Combo meter.
+      - 
+  SP3: Fatal Feedback - Soundblaster scrambles the opponent’s sensors while Buzzsaw and Howlback run interference.
+    - Reduce the duration of enemy Buffs by 50% for 45 seconds.
+    - Each hit has a 5% chance to cause 10~20% Armor Break for 20 seconds. Increase chance by 1% for each hit on the Combo Meter.
+【协同加成】
+  - Energon Smuggler - Bumblebee - Ranged Attacks have a 25% chance to Power Steal 5~7~9~11% of the opponent’s Current Power bar.
+  - Taped Together - Soundwave, Blaster - Increase Heavy Attack Damage by 4~7~10~14%.
+  - Amplified Dissonance - Dirge - Reduce opponent’s Ranged Damage by 6~8~10~12%. (3-Star erroneously says 1%)
+  - Meet Your Maker - Shockwave - Increase Special Damage by 10~12~15~18%.
+  - Leadership (5-Star only) - Acting as a beacon of leadership for the team, all lower tier teammates gain +10% Armor Rating.
+
+========================================================================
+[38/57] 千斤顶 (Wheeljack) | 阵营: 汽车人 (Autobot) | 职业: 科技 (Tech) | 系列: Generation 1
+【基础能力】
+  - Upgrade - This bot is able to construct Upgrades to his Defensive, Offensive, and Power Systems.
+  - Shock - Deals Energy Damage over time.
+  - Power Leak - Substracts a percentage of the opponents' Power over time.
+  - Repair - Repairs lost Health over time.
+【被动/常驻能力】
+  - Construction
+    - Each time Wheeljack Transforms he begins to Construct a random Upgrade for 4 seconds. [Max 3 Upgrades]
+    - If Wheeljack Is struck by a Critical Melee Hit while Constructing, the Construction Fails and the Upgrade is lost.
+    - If Wheeljack is hit with a critical heavy attack or a critical special attack, the Upgrade is destroyed and the upgrade is lost.
+  - Upgrades
+    - Defensive Upgrade: 10~20% Damage Resistance and increases to the chance Special Attacks will inflict Stun by 20%.
+    - Offensive Upgrade: 15~30% Attack Rating and increases the chance Special Attacks will inflict Shock by 20%.
+    - Power Upgrade: 10~20% Power Rate and increases the chance Special Attacks will inflict Power Leak by 20%.
+    - If Wheeljack is struck by a Melee Critical Hit from a Special or Heavy Attack the newest Upgrade constructed will be removed.
+  - Success: If Wheeljack Constructs 3 of the same Upgrade type he randomly Repairs between 10~20% of Max Health.
+【招牌/觉醒能力】
+  Force Shield
+  Wheeljack’s emergency Force Shield allows him to survive both potentially deadly attacks and catastrophic mishaps in the lab.
+  - 75%, 50%, 25% Health: If an enemy attack would reduce Wheeljack’s health below 75%, 50% or 25%, Force Shield will activate, reducing all damage from enemy attacks by 100% for 2~8seconds.
+  - +0.05 seconds per level
+【特殊攻击】
+  1. Prototype - Wheeljack puts his latest invention to the test. What could go wrong?
+  - 60% Chance to inflict Shock, dealing Shock for 60~140% Attack over 6 seconds.
+  - 30% Chance to Power Leak, consuming 25~35% of a Power Bar for 3 seconds.
+  - 10% Chance to Stun for 3 seconds.
+  2. Iterate - Some improvements may be prudent.
+  - Randomly Replaces all Upgrades.
+  - 60% Chance to inflict Shock, 30% chance to inflict Power Leak, and 10% chance to inflict Stun.
+  3. Perfect - All outcomes meet the desired metrics for success.
+  - All Upgrades become the same type as the first Upgrade.
+  - 60% Chance to inflict Shock, 30% chance to inflict Power Leak, and 10% chance to inflict Stun.
+【协同加成】
+  - Allies – Optimus Prime, Grimlock, Jetfire - 2~3~8% Armor.
+  - Enemies - Bludgeon, Motormaster - +2~3~8% Attack Rating.
+  - Upgrades – Bumblebee, Jazz - Wheeljack provides all Autobot team members a random Passive Upgrade each fight. Upgrades grant either +2~3~8% Attack Rating, +5~6~10% Damage Resistance, or +5~6~15% Power Rate for the duration of the fight.
+  - Brain Gain – Shockwave - Shockwave has a 10~15~30% chance to inflict Stun for 2 seconds when inflicting 3 or more Shocks simultaneously.
+  - Brain Drain – Shockwave - 10~15~25% Increase to Attack against Demolition Bots. Shockwave only gets this benefit if all bots on his team have this synergy.
+  - Leadership (5-Star) - Acting as a beacon of leadership for the team, all lower tier Bots gain +10% Power Rate.
+
+========================================================================
+[39/57] 声波 (Soundwave) | 阵营: 霸天虎 (Decepticon) | 职业: 科技 (Tech) | 系列: Generation 1
+【基础能力】
+  - Power Gain
+  - Power Leak
+  - Shock
+【被动/常驻能力】
+  - Passive: Soundwave does not generate Power from hitting opponents, use his Heavy and Special Attacks to generate Power instead.
+  - Heavy Attacks:
+    - Generates 14~17% of a Power Bar per second until a Special Attack is activated or upon gaining 2 bars of Power.
+    - 100% chance to inflict Shock, dealing Shock Damage for 49% Attack over 6 seconds.
+【招牌/觉醒能力】
+  Sonic Shield
+  Soundwave projects a Sonic Shield that grants him Energy Resistance and a chance to Reflect incoming Ranged Attacks.
+  When filling a Power Bar: Soundwave projects a Sonic Shield that grants him 35% Energy Resistance and has a 20~90% chance to Reflect incoming Ranged Attacks, dealing 140% of their original damage.
+  +about 0.9% per level
+【特殊攻击】
+  SP1: Sonic Cannon - Listen to this and your ears will be burning.
+    - 60% chance to Stun for 1.5 seconds.
+    - 85% chance to Power Leak, consuming 60~90% of a Power Bar over 4 seconds.
+  SP2: Ravage - Ravage. Prepare for battle. Eject!
+    - Deals Shock Damage for 70% Attack over 6 seconds
+    - Generates 15.4~20% of a Power Bar per second until a Special Attack is activated or upon gaining 3 bars of Power.
+  SP3: Eject - Turn it up to 11 with the ultimate mixtape, featuring appearances by Lazerbeak and Ravage.
+    - Deals Shock Damage for 80% Attack over 5 seconds.
+    - 70% chance to Power Lock, severing the target’s flow of Power for 8 seconds.
+    - 65% chance to Stun for 2.5 seconds.
+【协同加成】
+  - Allies - Ramjet, Bludgeon, Kickback - +2~3~8% Armor.
+  - Enemies - Optimus Prime - 2~3~8% Attack Rating.
+  - Enemies - Blaster - 2~3~8% Attack Rating.
+  - Shield Amp - Mirage, Rhinox - 2~4~10% damage reduction when Shielded.
+  - Brain Gain - Shockwave - Soundwave increases his Attack against Demolition Bots by 10~15~25% at the start of the fight. Shockwave only benefits from this bonus if all Bots on the team have this Synergy.
+  - Brain Drain - Shockwave - Shockwave's Shocks last 8~10~25% longer.
+  - Till All is Ours - Megatron - All Decepticons gain 5~10~15% Attack against Autobots.
+  - Taped Together - Soundblaster - Increase Heavy Attack Damage by 4~10~14%.
+  - Leadership (5-Star) - +10% Power Rate for all lower tier teammates.
+
+========================================================================
+[40/57] 天火 (Jetfire) | 阵营: 汽车人 (Autobot) | 职业: 科技 (Tech) | 系列: Generation 1
+【基础能力】
+  - Parry Shield
+  - Shock
+  - Ranged Buff
+  - Shielding
+【被动/常驻能力】
+  Parry Shield
+  - Well Timed Blocks against Light and Heavy Ranged Attacks activate the Parry Shield, Reflecting those attacks at 80~100% of their original damage.
+  - Well Timed Blocks against Basic Melee Hits also activate the Parry Shield, granting +50% Block Proficiency.
+  - Each time the Parry Shield activates Jetfire gains 1 Energy Charge(s). Energy Charges each increase Jetfire’s Power Rate by 5%. [Max 10]
+  Heavy Attacks
+  - 100% Chance Jetfire consumes 1 Energy Charge to inflict Shock on the opponent, dealing 70~90% of Attack over 4 seconds.
+  Blocking (v8.0)
+  - Activating the Parry Shield against Basic Melee Attacks grants a 100% chance to Stun the opponent for 1 seconds.
+  Special Attacks
+  - If Jetfire has no Energy Charges when activating a Special Attack, he gains 1 Energy Charge.
+【招牌/觉醒能力】
+  Damage Control
+  Jetfire’s state-of-the-art awesome Repair System diverts reserve energy to mend damaged components and suppress any active fires.
+  Blocking
+  - While Jetfire is under 75% Health, his Repair System is Online. While the Repair System is Online, Holding Block for 1 seconds consumes an Energy Charge to Purify a Burn Debuff and Repair 2~6% of Health over 0.5 seconds.
+【特殊攻击】
+  SP1: Full Power to Weapons - "Disruptors are often misunderstood decives, allow me to demonstrate their ideal use."
+    - Jetfire converts all Energy Charges into Ranged Bonus, each increasing Ranged Damage by 10~20% and Projectile Speed by 10% for 20 seconds.
+    - If Jetfire converts 5 or more Energy Charges, this attack has a 100% chance to inflict Power Lock, stopping the opponent’s flow of Power for 8 seconds.
+  SP2: Reinforce Shields - “Deep space travel requires a powerful defensive system at the best of times.”
+    - Jetfire converts all Energy Charges into Shield Buffs, each Reducing incoming damage by 7~8% for 20 seconds.
+    - If Jetfire converts 5 or more Energy Charges, this attack has a 100% chance to inflict Repair Block, preventing the opponent from Repairing for 15 seconds.
+  SP3: Fire at Will - “By diverting stray ions created by the engines to the Disruptor Cannons, I have devised a way to deliver a powerful electromagnetic shock to the enemy's systems.”
+    - Jetfire consumes all Energy Charges to inflict Shock for each Energy Charge consumed this way, each dealing 35~45% of Attack as energy damage over 4 seconds.
+    - At the end of the attack, Jetfire Gains 3 Energy Charges.
+【协同加成】
+  - Allies - Sideswipe, Wheeljack - +2~3~8% Armor Rating.
+  - Enemies - Kickback, Megatron, Ramjet - +2~3~8% Attack Rating.
+  - Brain Drain - Shockwave - Shockwave Repairs 2~3~6% Health over 2 seconds each time he gains 6 or more Energy Charges.
+  - Brain Gain – Shockwave - 10~15~25% increase to Attack Rating against Demolition Bots. Shockwave only benefits from this bonus if all Bots on the team have this Synergy.
+  - Old Friends – Starscream - Increases the duration of Jetfire's Stun for well-timed Blocks by 0.2~0.3~0.5 seconds.
+  - Old Friends – Starscream - While Dashing Back, Ranged Attacks miss Starscream, which grants him a 10~15~30% Crit Damage buff for 6 seconds.
+  - Shieldmasters - Dinobot, Mixmaster - Well-timed Blocks against Melee Attacks have 10% Block Proficiency and drains Power equal to 2~4~8% of the opponent's max Power.
+  - Sky Assault - Thundercracker - +7~10~25% Anti-Evade.
+  - Jet Judo - Sunstreaker - +4~6~7~16% Melee Buff against bots with an aerial alternate form.
+  - Leadership (5-Star) - Acting as a beacon of leadership for the team, all lower tier teammates gain +10% Power Rate.
+
+========================================================================
+[41/57] 幻影 (Mirage) | 阵营: 汽车人 (Autobot) | 职业: 科技 (Tech) | 系列: Generation 1
+【基础能力】
+  - Shielding
+  - Power Burn 1
+  - Attack Debuff 1
+【被动/常驻能力】
+  - Heavy Attacks: Mirage shrugs off Ranged Attacks and Burn Debuffs when speeding up as an F1 car.
+  - Ranged Attacks: 100% Armor Penetration
+  - Passive: Mirage starts the fight in Power Mode, granting +30% Power Rate. While in this mode, Mirage activates a Shield when the opponent activates a Special Attack. The shield decreases enemy Critical Damage and Ranged Damage by 59~90% until Mirage is knocked down. The shield requires 15 seconds before it may re-activate.
+  - Mirage has a chance to return to this mode from other modes when struck by enemy attacks.
+【招牌/觉醒能力】
+  K.E.R.S - The Kinetic Energy Recovery System generates the following buffs when activating Special Attacks:
+  - Special 1 - Faster projectiles for 2.3~19seconds.
+  - Special 2 - Unblockable basic Melee Attacks for 2.3~19seconds.
+  - Special 3 - +90% Attack for 2.3~19seconds.
+  +0.18 seconds per level.
+  (The buffs refresh for each special attack hit, essentially letting him take full advantage of the buffs during the Specials and only counts down after it ends.)
+【特殊攻击】
+  SP1: Jump Start - A quick warm-up to knock the boom glitches out the enemy's brain garage.
+    - Mirage enters Disruption Mode, granting Ranged Attacks a 60% chance to drain 6~9% Power while in the mode.
+  SP2: Sleight of Hand and Fist - A stealth approach using technology and trickery helps maintain that freshly-waxed shine.
+    - Mirage enters Incapacitation Mode, in which Melee Attacks have a 100% chance to inflict a -2.45~4.75% Attack Debuff for 13.5~20seconds. (Max: 15)
+    - Stun for 1.5 seconds every 7 Attack Debuffs inflicted.
+  SP3: Pretense - Mirage surprises the opponent with a lesson in inertia and a forceful introduction to the 200MPH club.
+    - Mirage enters Agility Mode, granting 15% Attack for the remainder of the fight when Dodging or Sidestepping opponent attacks.
+【协同加成】
+  - Speed Chasers - Sideswipe, Bumblebee (DOTM), Cheetor - +6.5~15~40% Attack on the next hit when dodging opponents' attacks.
+  - Sharpshooters - Arcee, Hound - +5~10~20% Critical Rate on ranged attacks.
+  - Espionage Specialists - Bumblebee (DOTM), Bumblebee - 14~24~70% less likely to activate the opponent's abilities when hitting with Special 2 or 3.
+  - Racing Rivals - Hot Rod - +8~12~30% Critical Damage.
+  - Shield Amp - Soundwave, Blaster - +2~4~10% damage deduction when Shielded.
+  - Brain Drain - Shockwave - Shockwave Drains 8~10~25% more Power from Shocked opponents.
+  - Uneasy Allies - Cliffjumper - +1~2~3~8% Armor.
+  - Optimus Maximus - Optimus Prime - Start the fight with 10~30~40% Power. Only applies if all Bots on the team have this Synergy.
+  - Leadership (5-Star) - All lower tier teammates gain +10% Power Rate.
+
+========================================================================
+[42/57] 录音机 (Blaster) | 阵营: 汽车人 (Autobot) | 职业: 科技 (Tech) | 系列: Generation 1
+【基础能力】
+  - Amplify
+  - Interference
+  - Shielding
+【被动/常驻能力】
+  - Amplify
+    - Each time Blaster uses a Special Attack he gains an Amp Charge up to a maximum of 10 charges.
+    - Sonic Attacks used in Blaster’s Basic Ranged and Special Attacks deal 5~6% more damage for each Amp Charge on Blaster.
+  - Basic Ranged Attacks
+    - 70~80% chance to inflict Interference, lowering Ranged Damage by 10~20% and decreasing Projectile Speed for 10 seconds.
+  - Heavy Attack
+    - 100% chance to inflict Shock, dealing 30% of Attack over 5 seconds.
+    - Shocks are 20% stronger for each Amp Charge on Blaster.
+  - Blocking
+    - Activates a Shield, reducing incoming Damage by 6~15% while holding Block for 0.5 seconds and for 0.2 seconds once released.
+    - Blaster’s Shield lasts 50% longer for each Amp Charge on him.
+【招牌/觉醒能力】
+  Absorption Shield
+  Blaster’s Shielding system can be upgraded to absorb incoming energy attacks and repair damage. A similar upgrade was requested by his fellow Autobots for their audio receptors as an answer to his taste in music.
+  - While Shielded: Blaster’s Shield allows him to shrug off the impact of Basic Energy Ranged Attacks and reduces a further 20% of incoming Energy Damage. Additionally Energy Attacks that hit Blaster while his Shielding is up have a 40% chance to instantly Repair Blaster for 7~17% of the opponent’s Attack Rating. If the attack is a Special Attack he repairs double that amount instead.
+  - + about 0.3% per level
+【特殊攻击】
+  SP1: Amped - Turn up the volume, start the beats.
+    - Blaster gains up to 3 additional Amp Charges.
+    - 60% chance to grant a Power Gain Buff, generating 30% of Max Power over 10 seconds.
+  SP2: Steeljaw - Blaster's speakers won't be the only thing roaring.
+    - 100% chance to inflict Interference, lowering Ranged Damage by 15~30% and decreasing projectile speed for 20 seconds.
+    - 7% Chance for each Amp Charge on Blaster to Stun the opponent for 3 seconds.
+  SP3: Boom Boxers - The hits just keep on coming.
+    - 100% chance to inflict an Attack Debuff reducing the Opponent’s Attack Rating by 10% for 20 seconds. Blaster then inflicts an additional Attack Debuff for each Amp Charge on him.
+【协同加成】
+  - Allies – Ultra Magnus, Arcee - +2~3~8% Armor.
+  - Enemies – Soundwave, Tantrum, Cyclonus - +2~3~8% Attack Rating.
+  - Shield Amp – Soundwave, Mirage, Rhinox - 1.5~4~10% Damage Reduction while Shielded.
+  - Brain Drain – Shockwave - Shockwave generates 1~2~3 Energy Charges at the start of the fight and every 25 seconds.
+  - Brain Gain – Shockwave - 10~15~25% Increase to Attack against Demolition Bots. Shockwave only gets this benefit if all bots on his team have this synergy.
+  - Leadership (5-Star) - +10% Power Rate for all lower tier teammates.
+
+========================================================================
+[43/57] 救护车 (Ratchet) | 阵营: 汽车人 (Autobot) | 职业: 科技 (Tech) | 系列: Generation 1
+【基础能力】
+  - When converting to alt-form: When below 50% health, Ratchet activates Self-Diagnosis, repairing 6.3~9.45% Health and generating 18.3~% Power over 10 seconds.
+  - Ranged Attacks:
+    - +20% Critical Rate
+    - Critical Hits Inflict Shock damage for 44~67.5% Attack over 4 seconds. (Rank 2)
+  - Critical Hits:
+    - 15% chance to Stun per stack of Shock for 1.5 seconds.
+【被动/常驻能力】
+  - Self-Diagnosis
+  - Shock
+【招牌/觉醒能力】
+  Emergency Repair
+  Ratchet activates Emergency Repairs when taking a lot of damage from a single hit.
+  When Attacked: Ratchet has a 10~60% chance to activate Emergency Repairs when the opponent deals more than 120% of their Attack in a single hit, repairing the damage taken over 4 seconds.
+  +0.5% per level
+【特殊攻击】
+  SP1: Impact Wrench - Maximum torque for minimum exertion.
+    - 40% chance to Stun for 2.5 seconds. This chance increases by 20% per stack of Shock.
+  SP2: Emergency Response - Help yourself before helping others.
+    - Generates up to 20~28.8% Power based on lost Health.
+    - Repairs 14~17% of damage taken.
+  SP3: Diagnostic Scan - Ratchet scans his target to check for vitals... and weak points.
+    - 100% chance to inflict Shock, dealing 75~90% Attack over 4 seconds.
+    - Grants 50% Critical Hit Rate on Melee attacks for 16 seconds.
+【协同加成】
+  - Allies - Jazz, Grimlock - +1~2~3~8% Armor.
+  - Allies - Ironhide (ROTF) - +1~2~3~8% Armor.
+  - Chief Medical Officer - Optimus Prime - Up to 100% chance based lost Health to Repair 1.5~10% of base Health instead of gaining an Attack Buff when Rolling Out.
+  - Medic Support - Ironhide, Bumblebee (DOTM) - 1.3~2.5~7% of base health repaired at the start of the fight. +3~4~5% extra repair in Raids.
+  - Brain Drain - Shockwave - Shockwave gains a 20~90% chance to Stun the opponent for 2.5 seconds on Shockwave’s Special 2.
+  - Brothers in Arms - Optimus Prime - 2~3~8% Armor for Autobots as well as +4~6~8% Melee Damage in Solo Missions.
+  - Till All Are One - Bumblebee - +2~3~8% Attack Rating for Autobots. +6~8~10% Debuff Damage for Autobots in Raids.
+  - Leadership (5-Star) - +10% Power Rate.
+
+========================================================================
+[44/57] 犀牛 (Rhinox) | 阵营: 巨无霸 (Maximal) | 职业: 科技 (Tech) | 系列: Beast Wars
+【基础能力】
+  - Shielding
+  - Bleed
+【被动/常驻能力】
+  - Shielding Passive
+    - Starts the fight with 6 Shield Buffs which are removed each time Rhinox is hit by a Basic or Heavy Melee Attack.
+    - While Rhinox's Shield is active, powerful enemy attacks cannot deal more than 80% of the opponent's Attack Rating in a single hit.
+    - Shield Buffs recharge in 12~8seconds. (cooldown on HUD as of December 2019)
+    - +35% Burn and Shock Resistance while Shielded.
+  - Basic Melee Attacks: +20% damage against Bleeding targets.
+  - Chaingun Ranged Attacks: 30% chance to inflict Bleed, dealing 35~55% Attack over 5 seconds.
+  - Rhino Ram Heavy Attack:
+    - 100% chance to drain 12% of the target's max Power and inflict Power Lock for 4 seconds.
+    - When this ability is triggered, its chance to trigger again is reduced by 70%. This returns to normal after 16 seconds.
+【招牌/觉醒能力】
+  Overclock
+  Shield Buffs are more effective, but also more volatile.
+  Passive: Rhinox ekes out extra performance from Shield Buffs, further reducing damage to 60% of the opponent's Attack Rating. When reducing the damage suffered by an attack, the extra strain causes them to explode, inflicting 52~160.9% Attack as Shock Damage.
+  +approximately 1.1% per level
+【特殊攻击】
+  SP1: Tactical Gore - A sensible, well-thought-out impaling is an effective way to settle an argument.
+    - 100% chance to gore the target's weapons systems, Nullifying up to 1 Melee, Ranged, or Special Damage Buffs.
+    - 100% chance to inflict Bleed for each Buff removed in this way, dealing 100~115% Attack over 13 seconds.
+  SP2: Chainguns of Doom - Sometimes you need to become war in order to survive.
+    - 30% chance to inflict Bleed, dealing 35~55% Attack over 8 seconds.
+  SP3: A Beast Unleashed - A keen intellect won't solve problems with the small-minded.
+    - +55% Damage if Health is above 90%
+    - +25% Damage if Health is above 75%
+    - +10% Damage if Health is above 50%
+    - 30% chance to inflict Bleed, dealing 45% Attack over 12 seconds.
+【协同加成】
+  - - Enemies - Waspinator, Scorponok - +2~3~8% Attack Rating.
+  - Weapon Specialists - Mixmaster, Ironhide, Hound - Damaging Debuffs lasts +2~4~9% longer. Additionally, Attack Rating is increased by +3~4~6% in Alliance Missions.
+  - Brain Drain - Shockwave - Shockwave's Shocks deal 8~10~25% more damage.
+  - - Allies - Cheetor, Dinobot, Optimus Primal - +2~3~8% Armor.
+  - Beast Purification - Optimus Primal - Heavy Attacks of Beast Wars characters grant 4~12~20% Attack Rating for 5 seconds and Purify Damaging Debuffs as long as there are 2 or more Beast Wars bots on Primal’s team.
+  - Beast Ancestor - Tantrum - After each Heavy Attack, this bot gains a Beast Fury buff that grants Attacks a 5~8~15% chance to be Unblockable for 6 seconds.
+  - Leadership (5-Star) - +10% Power Rate.
+
+========================================================================
+[45/57] 震荡波 (Shockwave) | 阵营: 霸天虎 (Decepticon) | 职业: 科技 (Tech) | 系列: Generation 1
+【基础能力】
+  - Shock
+  - Power Leak
+  - Repair Block
+【被动/常驻能力】
+  - Blocking Ranged Energy Attacks:
+    - Generates up to 3 Energy Charges, each lasting 6 seconds.
+    - While Shockwave has less than 3 Energy Charges he gains 100% Block Proficiency against Basic Energy Attacks.
+  - On Heavy Attack: - Inflicts Shock damage for 60~85% of Attack per Energy Charge over 4 seconds.
+  - Basic Ranged Attacks have a 100% chance to consume a Shock Charge to inflict Shock on the enemy.
+  - Shockwave Power Leaks the enemy for 1.5~2.6% of a Power Bar every second for each Shock Debuff on them.
+【招牌/觉醒能力】
+  Undo
+  Shockwave activates his Undo ability when filling a bar of Power. When Undo expires, he instantly Repairs any damage he took in the last few seconds.
+  - When Filling a Power Bar: Shockwave has 15~35% chance to activate his Undo ability for each full Power Bar. When Undo expires, he instantly Repairs any damage he took in the last 4 seconds.
+  - + about 0.3% per level
+【特殊攻击】
+  SP1: Shockblast - Logic dictates that a cluster of microchips within a Bot's brain module will fry when exposed to sufficient shock.
+    - Generates 3 Energy Charges, each lasting 6 seconds.
+    - Inflicts Shock damage for 60~85% of Attack per Energy Charge over 4 seconds.
+  SP2: Laser Sweep- If you get hit, it would feel like every molecule in your body is exploding at the speed of light.
+    - 100% Armor Piercing.
+    - 100% chance to inflict Repair Block, preventing the target from recovering Health for 6.5 seconds.
+  SP3: Little Friend - Say hello to a big gun, a small gun, and one aimed right for your brain module.
+    - Generates 5 Energy Charges, each lasting 7 seconds.
+    - 100% chance to inflict Repair Block, preventing the target from recovering Health for 7~11seconds.
+    - Inflicts Shock damage for 60~85% of Attack per Energy Charge over 4 seconds.
+【协同加成】
+  - Brain Gain – All Tech Bots - 10~15~25% increase to Attack Rating against Demolition Bots. Shockwave only benefits from this bonus if all Bots on the team have this Synergy.
+  - Brain Drain – Soundwave - Shockwave's Shocks last 8~10~25% longer.
+  - Brain Drain – Ratchet - Shockwave's Energy Charges last 8~10~25% longer.
+  - Brain Drain – Rhinox - Shockwave's Shocks deal 8~10~25% more damage.
+  - Brain Drain – Mirage - Shockwave drains 8~10~25% more Power from Shocked opponents.
+  - Brain Drain – Blaster - Shockwave generates 1~2~3 Energy Charges at the start of the fight and every 25 seconds.
+  - Brain Drain – Wheeljack - Shockwave has a 10~15~30% chance to inflict Stun for 2 seconds when inflicting 3 or more Shocks simultaneously.
+  - Brain Drain – Jetfire - Shockwave Repairs 2~3~6% Health over 2 seconds each time he gains 6 or more Energy Charges.
+  - Brain Drain – Skywarp - 5~10~25% Ranged Evade for 20 seconds at the start of combat.
+  - Living Weapon - Galvatron - +4~6~16% damage to Heavy Attacks and Special Attack 3.
+  - Lieutenants - Megatron - Megatron gains new abilities and his lieutenants gain 2~3~8% Armor and Attack Rating.
+  - Lieutenants - Megatron - The last hit of Megatron’s Medium Combo has a 20~25~40% chance to inflict a Power Rate Debuff, reducing the opponent’s Power Rate by 30% for 10 seconds. This debuff may be Fused to the opponent.
+  - Intriguing Subject – Nemesis Prime - Increase Power Gain by +3~4%.
+
+========================================================================
+[46/57] Chromia | 阵营: 汽车人 (Autobot) | 职业: 勇士 (Warrior) | 系列: Generation 1
+【基础能力】
+  - Slow: Prevents the opponent from Evading attacks and reduces the opponent's Power Flow on attacks.
+  - Crit Rate Buff: Temporarily increases Critical Hit Rate when hitting opponents that are suffering the effects of a Slow Debuff.
+【被动/常驻能力】
+  - Ranged Attacks
+    - 60% chance to inflict Slow for 3.2 seconds.
+  - Slow (still reads "Deceleration" in game)
+    - Prevents the opponent from Evading attacks and reduces the opponent's Power Flow by x.x% per stack.
+  - Melee Attacks
+    - 100% chance to gain a Critical Rate Buff for 2.8 seconds when the opponent is under the effect of a Slow Debuff, increasing Critical Hit Rate by x.x%
+  - Critical Heavy Attacks
+    - 40% chance to Stun for 1.2 seconds.
+【招牌/觉醒能力】
+  Eyes on Target
+  - Special Attacks: Chromia focuses on taking down her target, increasing her Power Flow on attacks by 60~120% for 7 seconds. Additionally, while Eyes on Target is active, Chromia has a 30% chance to Evade Ranged Attacks. +0.9% per level
+【特殊攻击】
+  SP1: Bot on a Mission - reused animation from Ultra Magnus's sp1.
+    - 100% chance to inflict Bleed, dealing 69.3% Attack over 4 seconds.
+  SP2: Good Chop. Bad Chop - reused animation from Motormaster's sp1.
+    - 100% chance to inflict Bleed, dealing 100% Attack over 4 seconds.
+    - Inflicts Slow for 9 seconds.
+  SP3: Axe of Violence - new animation.
+    - Chromia uses her security knowledge, inflicting Slow for 23.6 seconds.
+
+========================================================================
+[47/57] 亡灵天尊 (Necrotronus) | 阵营: 霸天虎 (Decepticon) | 职业: 勇士 (Warrior) | 系列: Generation 1 (Game Original)
+【基础能力】
+  - Power Rate Down - Decreases the opponent's ability to gain Power.
+  - Overwhelming Power - Reduces Block Proficiency and reduced defense against Melee Attacks.
+  - Bleed - Bleeding Energon causes direct damage over time.
+【招牌/觉醒能力】
+  Outrage - Titan Charges have a high maximum and also increase Critical Damage.
+  - Maximum Titan Charges is 40
+  - Critical Damage increases by 1.9~80.3% while Overwhelming Power is active.
+  +0.8% per level
+【特殊攻击】
+  SP1: Fall and Rise Again - We will be eternal.
+    - 60% Chance to increase Power Rate by +30% for 6 seconds.
+    - Necrotronus loses 10 Titan Charges.
+  SP2: Two Minds - None can stand in our way.
+    - 65% Chance to gain +20% Crit Rate for 12 seconds.
+    - Necrotronus loses 15 Titan Charges.
+  SP3: Master of Timelines - Time is ours to control.
+    - 85% chance to cause Bleed Debuff, dealing damage for 40% Attack over 7 seconds.
+    - Necrotronus loses 20 Titan Charges.
+【协同加成】
+  - - Aspiration - Megatronus - Start the fight with 4~6~8~10Titan Charges.
+  - - Power Consumed - Megatronus - +2~3~4~5% Critical Chance when Megatronus has more Power than the opponent.
+  - - Disciples - Nemesis Prime, Bludgeon - +2~3~4~5% Power Gain when your Bot has less Power than the opponent.
+  - - Cityspeaker - Windblade - +2~3~6~8% Power Gain from Sword Attacks.
+  - - Titan Hunters - Thundercracker, Waspinator - +2~3~5~6% Armor Pierce.
+  - Leadership (5-Star) - Acting as a beacon of leadership, all lower tier teammates gain +10% critical rate.
+
+========================================================================
+[48/57] 巨蝎勇士 (Scorponok) | 阵营: 原始兽 (Predacon) | 职业: 勇士 (Warrior) | 系列: Beast Wars
+【基础能力】
+  - Venom Backfire
+  - Dazed
+  - Bleed
+【被动/常驻能力】
+  - When filling a bar of Power
+    - Gains a Venom charge, granting +20% Attack per charge.
+  - Heavy Attack
+    - Scorponok’s poisonous cyber-strikes converts each Venom Charge into a 12 seconds Backfire Debuff on the opponent.
+  - Critical Melee Attacks
+    - 30~40% chance to Bleed, dealing 40~60% of Attack over 4 seconds.
+  - Venom Backfire
+    - When opponents activate a Special Attack, Backfire is consumed and inflicts 91.8~140% Attack as Shock damage per charge.
+    - If the opponent does not use a Special Attack and 2 Backfire charges expire simultaneously, the opponent is also Stunned for 3 seconds.
+    - If 3 or more Backfire charges expires simultaneously, the opponent takes Shock Damage equal to 500% of Attack Rating over 4 seconds.
+【招牌/觉醒能力】
+  REGENERATIVE TOXIN
+  Fueled by Scorponok’s Venom Charges, Scorponok’s hidden robotic enhancements enable him to Repair.
+  When Struck: Fueled by Scorponok’s Venom Charges, Scorponok’s hidden robotic enhancements enable him to passively Repair 31.5%~ 65% of the damage taken from non-Special Attacks.
+  - stats are observed from estimate-in-game.
+【特殊攻击】
+  SP1: Daze and Destroy - The Cyber Bee's toxin viciously attacks the enemy's neural pathways.
+    - Scorponok’s robotic bee Dazes the opponent, causing their Basic Ranged Attacks to Miss 60% of the time and Ranged Special Attacks to Miss 100% of the time for 7~9seconds.
+  SP2: Tunneling Terror - Scorponok is adapt at forcing the element of surprise.
+    - Converts each Venom Charge into a 12 seconds Backfire Debuff on the opponent.
+  SP3: Predacon Persecution - There is no stopping the primal calamity that is Scorponok.
+    - Scorponok’s robotic bee Dazes the opponent, causing their Basic Ranged Attacks to Miss 60% of the time and Ranged Special Attacks to Miss 100% of the time for 16~24seconds.
+【协同加成】
+  - Allies - Waspinator - +2~3~8% Armor.
+  - Enemies - All Maximals - +2~3~8% Attack Rating.
+  - Weaponsmiths - Hound, Ramjet - +4~6~15% chance for Heavy Attacks to be a Critical Hit.
+  - Leadership (5-Star) - Acting as a beacon of leadership, all lower tier teammates gain +10% Critical Damage.
+  - Beast Purification - Optimus Primal - Heavy Attacks of Beast Wars characters grant 4~12~20% Attack Rating for 5 seconds and Purify Damaging Debuffs as long as there are 2 or more Beast Wars bots on Primal’s team.
+  - Beast Ancestor - Tantrum - After each Heavy Attack, this bot gains a Beast Fury buff that grants Attacks a 5~8~15% chance to be Unblockable for 6 seconds.
+  - Sabotage Specialists - Slipstream - +5~8~12~15% Backfire Damage.
+
+========================================================================
+[49/57] 挽歌 (Dirge) | 阵营: 霸天虎 (Decepticon) | 职业: 勇士 (Warrior) | 系列: Generation 1
+【基础能力】
+  - Fear - Running from Dirge causes Fear
+  - Bleed - Bleeding energon causes direct damage over time.
+  - Anti-Evade - Enemy is penalized for dodging.
+【被动/常驻能力】
+  - Passive
+    - The opponent starts the fight with Fear.
+    - If the opponent Blocks, Backdashes or Sidesteps 3 times before hitting Dirge, they are affected by Fear.
+  - Fear Inducing Engine
+    - Each time Dirge is hit by a Light Melee Attack, 20% chance to Nullify Fear. Medium Attacks have 40% chance to Nullify Fear.
+    - Dirge gains +20~40% Critical Chance.
+    - Every 10 seconds while a character has Fear, the opponent is affected by a Bleed that deals 120~145% damage over 2 seconds(s). (Max Stacks: 1)
+    - Whenever an opponent Backdashes or Sidesteps, they get -20~40% Attack for 5 seconds.
+  - On Bleeding Opponent
+    - +30% Critical Damage
+    - +10% Power Gain
+【招牌/觉醒能力】
+  Grim Mockery
+  Dirge taunts his opponent, increasing Dirges' confidence and making it harder for the opponent to overcome their fear.
+  - Passive: If the opponent misses a Melee Attack while under the effects of Fear, Dirge gains +10~60% Attack for 5 seconds. Reduces the chance to remove Fear by 10% until the next time Fear is removed. (Max Stacks: 1)
+【特殊攻击】
+  SP1: Morose Missile - Run from your doom!
+    - +10~35% Damage if the opponent has Fear
+  SP2: Ruinous Rocket - Death creeps closer with every mistake.
+    - Causes Burn, dealing 10~35% damage for 4 seconds
+    - If the opponent is affected by Fear, the Burn deal 20~70% over 8 seconds instead
+  SP3: No Escape - No way out, death comes for us all.
+    - Apply Fear.
+    - For 30 seconds, Fear cannot be removed. Bleed effect from Fear deals double damage.
+【协同加成】
+  - Paralyzing Fear – Ramjet - When an opponent Backdashes or Sidesteps while under the effects of Fear, 2~4~6~8% chance to Stun for 0.5 seconds(s).
+  - Formation Flying – Ramjet - Increase chance to trigger Ramjet’s Momentum by 4~6~8~10%.
+  - Starscream’s Seekers – Starscream - +5~15% Damage and 20~75% Armor Piercing for all Decepticon Ranged Attacks.
+  - Leadership (5-Star) - Acting as a beacon of leadership for the team, all teammates gain +10% Critical Damage.
+
+========================================================================
+[50/57] 探长 (Hound) | 阵营: 汽车人 (Autobot) | 职业: 勇士 (Warrior) | 系列: Cinematic
+【基础能力】
+  - Inferno Ammo
+  - Precision Ammo
+【被动/常驻能力】
+  - Ammo Types:
+    - Holding Block at Ranged Distance for 0.6 seconds will Swap Autobot Hound’s Ammo Types.
+    - Inferno Ammo grants Critical Ranged Hits a 100% chance to inflict Burn, dealing 40~60% of Attack as Heat damage over 8~10seconds.
+      - The third hit of a Ranged Combo has a 100% chance to refresh the timer of a Burn Debuff.
+    - Precision Ammo grants Ranged Attacks a 30~50% increased Critical Rate and cannot be Evaded and is not affected by abilities that would cause Ranged Attacks to Miss.
+      - The second hit of a basic ranged combo has a 60% chance to Nullify a Shield Buff on the opponent.
+      - The third hit of a basic ranged combo has an 80% chance to Nullity a Shield Buff on the opponent.
+    - Sidestepping with Precision Ammo Purifies all Daze effects.
+  - Ranged Attacks: Critical Hits on Burning opponents have 50~% Critical Damage.
+  - Heavy Attacks:
+    - 100% Chance to gain an Armor Buff, reducing damage from attacks by 10% for 6 seconds.
+    - 50% Chance to inflict a Critical Resistance Debuff, increasing the chance for Critical Hits against opponents by 20~27.2%? for 6~8seconds.
+【招牌/觉醒能力】
+  Warrior Ballerina
+  In the heat of a firefight this robust robot uses his surprising agility to maneuver and exploit the enemy's weak points.
+  - Sidestepping Ranged Attacks:
+    - When Autobot Hound rolls to avoid a Ranged Attack he gains a 50~200% Ranged Bonus for 5 seconds.
+    - +1.7% per level
+【特殊攻击】
+  SP1: Rolling Thunder - Big boy coming through!
+    - While Precision Ammo is equipped the last hit has a 100% Chance to inflict 100% Critical Rate Down for 20 seconds.
+    - While Inferno Ammo is equipped this the last hit has a 100% chance to inflict Burn, dealing 60~80% of Attack over 8 seconds.
+  SP2: Safeties Off - Nothing makes holes quite like a naval rotary cannon.
+    - 50% chance per hit to Bleed, dealing 40% of Attack over 5 seconds.
+    - The final hit instead has a 50% chance to Burn. dealing 40% Attack over 5 seconds.
+  SP3: Full Autobot - You’re not out of time until you’re out of ammo!
+    - 100% Chance to gain an Armor Buff, reducing damage from attacks by 10% for 30 seconds.
+    - Autobot Hound has a 100% chance to inflict a Critical Resistance Debuff, increasing the chance for Critical Hits against opponents by 40% for 20 seconds and proceeds to fire every gun in his inventory.
+【协同加成】
+  - Enemies – Barricade - +2~3~8% Attack Rating.
+  - Sharpshooters – Mirage, Arcee - +5~10~20% Crit Rate on Ranged Attacks.
+  - Weapon Specialists – Mixmaster, Ironhide, Rhinox - +3~4~9% duration for all Damaging Debuffs. +2~4~8% Attack Rating in Alliance Missions.
+  - Medic Support – Optimus Prime (MV1), Drift - 1.3~2.5~7% of base Health Repaired at the start of the fight. +3~4~5% extra Repair in Raids.
+  - Allies – Optimus Prime MV1, Drift - +2~3~8% Armor.
+  - Leadership (5-Star) - +10% Critical Damage.
+
+========================================================================
+[51/57] 漂移 (Drift) | 阵营: 汽车人 (Autobot) | 职业: 勇士 (Warrior) | 系列: Cinematic
+【基础能力】
+  - Precision
+  - Critical Damage
+  - Bleed
+【被动/常驻能力】
+  Combo Meter
+  - At 5 hits Drift gains his Focus and gains a Precision Buff that increases Crit Chance by 20~30% and decreases the opponent’s chance to Evade (by 75~85%) until hit next by the opponent.
+  - At 10 hits Drift’s Focus improves and grants him a 20~40% Crit Damage Buff in addition to his Precision Buff until hit next by the opponent.
+  Critical Sword Attacks
+  - 61% chance to cause a Bleed for 15~25% of Attack over 2 seconds.
+  On Bleeding Opponents
+  - 10% chance to Evade attacks from Bleeding opponents.
+  - Drift becomes 5% more evasive for each active Focus Buff.
+  Heavy Attacks
+  - Drift has a 100% chance to regain his focus Precision Buff.
+【招牌/觉醒能力】
+  Deep focus
+  The ancient martial art of Diffusion has one final level to attain.
+  - At 15 hits Drift achieves full focus and gains a Deep Focus Buff that increases the duration of his bleeds by 50~150% until hit next by the opponent.
+  - + about 1.02% per level.
+【特殊攻击】
+  SP1: Courage - The heat of battle…
+    - 80% chance to cause up to 2 bleeds to the opponent inflicting 20~40% of attack over 3 seconds.
+  SP2: Discipline - …a flurry of ancient swords…
+    - 100% chance to inflict an epic Bleed on opponents for 100% of Attack over 10 seconds.
+  SP3: Respect - …enemies conquered.
+    - 80% chance to cause up to 2 bleeds to the opponent inflicting 20~40% of attack over 3 seconds. Additionally 80~100% chance to inflict an epic Bleed on opponents for 50~100% of Attack over 10(s).
+【协同加成】
+  - Sensei/Allies – Optimus Prime (MV1), Hound - +2~10% Armor.
+  - Enemies - Mixmaster - +2~3~8% Attack Rating.
+  - Swordmasters - Windblade, Bludgeon, Dinobot - +2~4~10% Critical Damage for each Sword Attack that isn't a Critical Hit until the next Critical Hit. +4~8~12% more Critical Hits in Solo Missions.
+  - Medic Support - Hound - 1.3~2.5~7% of base Health Repaired at the start of the fight. +3~4~5% extra Repair in Raids.
+  - Leadership (5-Star) - Lower tier teammate +10% Critical Damage.
+
+========================================================================
+[52/57] 热破 (Hot Rod) | 阵营: 汽车人 (Autobot) | 职业: 勇士 (Warrior) | 系列: Cinematic
+【基础能力】
+  - Deceleration
+  - Crit Rate Buff
+【被动/常驻能力】
+  - Ranged Attacks
+    - Hot Rod’s Time Gun has a 60% chance to inflict Deceleration for 3.2 seconds. Decelerations from Specials are stackable.
+  - Deceleration
+    - Prevents the opponent from Evading attacks and reduces the opponent’s Power Flow by 22~37.5% per stack.
+  - Melee Attacks
+    - Gains a Critical Rate Buff for 2.8 seconds when the opponent is under the effect of a Deceleration Debuff, increasing Critical Hit Rate by 7.9~18%.
+  - Critical Heavy Attacks
+    - 40% chance to Stun for 1.2 seconds.
+【招牌/觉醒能力】
+  Acceleration - Successfully connecting with a Special Attack overclocks Hot Rod’s engines, temporarily increasing his Power Flow on attacks and Evading Ranged Attacks.
+  - Special Attacks: Overclocks Hot Rod’s engines, increasing his Power Flow on attacks by 60~120% for 7 seconds. Additionally, while Acceleration is active, Hot Rod has a 30% chance to Evade Ranged Attacks.
+  - +0.9% per level
+【特殊攻击】
+  SP1: Punishing Pirouette - A flurry of aerial kicks to knockdown the opponent.
+  SP2: Time Tampering - Series of acrobatic kicks that ends with a taste of the Time Bubble Gun.
+    - A powerful blast from his Time Gun inflicts Deceleration for 9 seconds.
+  SP3: Time Bubble Blast - A temporal coup de grâce.
+    - Hot Rod uses the most powerful setting on his Time Gun, inflicting Deceleration for 23.6 seconds.
+【协同加成】
+  - Code 12: Reckless Driving (Prowl) - +6~9~24% Attack Buff for 3 seconds when using a Heavy Attack. Stacking those buffs refresh the duration of the entire stack.
+  - Enemies (Barricade) - +2~3~8% Attack Rating.
+  - Racing Rivals (Mirage) - 8~12~30% Critical Damage.
+  - Brother in Arms (Bumblebee) - Autobots get +2~3~8% Armor and +4~6~8% Melee Damage in Solo Missions.
+  - Allies - Bumblebee - 2~3~8% Armor.
+  - Leadership (5-Star) - All lower tier teammates gain +10% Critical Damage.
+
+========================================================================
+[53/57] 碎骨魔 (Bludgeon) | 阵营: 霸天虎 (Decepticon) | 职业: 勇士 (Warrior) | 系列: Generation 1
+【基础能力】
+  - Bleed
+  - Armor Buff
+  - Stun
+【被动/常驻能力】
+  - Blade Attacks: 25% chance to Bleed on Critical Hits, dealing 78~120% Attack over 5 seconds.
+  - When Attacked: 45~60% chance to gain an Armor Buff when struck by Critical Hits, reducing damage from attacks by 26~51% for 6~7seconds.
+  - Heavy Attacks:
+    - Renews the duration of Armor Up Buffs when Bludgeon turns into a Tank.
+    - 19% chance to Stun for 1.5 seconds.
+  - Special Attacks: +60% chance to inflict Bleed on Critical Blade Attacks.
+【招牌/觉醒能力】
+  Metallikato
+  Skilled in the ancient Cybertronian martial art of Metallikato, Bludgeon requires full concentration in order gain a Critical Damage Buff.
+  Passive: When Bludgeon misses with a Melee Attack, his desire to destroy the opponent grows stronger, providing 58~250% Critical Damage for his next Critical Hit.
+  +3.3% per level
+【特殊攻击】
+  SP1: Way of the Blade - From a crouching position, Bludgeon leaps into a roundhouse to reveal a hidden blade.
+  SP2: Aberrance - Those afraid of breaking Metallikato code don't like to win.
+    - 26~64% chance to Stun for 2.5 seconds.
+  SP3: Target Practice - The deadliest round of skeet shooting this side of Cybertron. Pull!
+    - 59~90% chance to Stun for 3.5 seconds.
+【协同加成】
+  - Allies - Soundwave, Ramjet, Kickback - +2~3~8% Armor.
+  - Enemies - Optimus Prime - +2~3~8% Attack Rating.
+  - Enemies - Jazz, Wheeljack - +2~3~8% Attack Rating.
+  - Swordmasters - Windblade, Drift, Dinobot - 3~4~10% Critical Damage for each Sword Attack that isn't a critical hit until the next Critical Hit. (This does not count hits against opponents with active Crit Resist Buffs or while the Swordmaster bot has active Crit Rate Debuffs.) +6~8~12% more Critical Hits in Solo Missions.
+  - Leadership (5-Star) - All lower tier teammates gain +10% Critical Damage.
+
+========================================================================
+[54/57] 阿尔茜 (Arcee) | 阵营: 汽车人 (Autobot) | 职业: 勇士 (Warrior) | 系列: Generation 1
+【基础能力】
+  - Evade - Evades incoming Ranged Attacks.
+  - Head Shot - Bleeding Energon from a Head Shot causes direct damage over time. Additional Damage if the opponent is Sidestepping or Dodging.
+【被动/常驻能力】
+  - When Attacked: 13.5~20.7% chance to Evade the opponent's Basic and Special Ranged Attacks.
+  - Critical Hits:
+    - Gains 12% of a Power Bar.
+    - 25.9~49.7% chance to land a Headshot on Ranged Attacks, instantly inflicting 60% Attack and dealing 60% Attack as Bleed Damage over 3 seconds.
+    - +30~50% Critical Rate against Dashing opponents. (revealed in v5.1)
+【招牌/觉醒能力】
+  Guardian's Ferocity
+  Always wanting to protect her fellow teammates, Arcee strikes powerful attacks against threatening opponents.
+  Special Attacks: 45~80% Chance to gain a Precision Buff, increasing Critical Rate by 25% and preventing the opponent from Evading attacks for 10 seconds.
+【特殊攻击】
+  SP1: Trick Shot - Arcee shows off with a bit of flair; never missing while upside-down in mid-air.
+    - Increases Ranged Damage by 35% and Ranged Speed for 6.5 seconds.
+  SP2: Femme's Fatality - Slice thrice with unrivaled grace.
+    - 100% chance to inflict Bleed on Critical Hits, dealing 69.3~108% Attack over 4 seconds.
+  SP3: Snipe - There's no use running when she's got you in her sights.
+    - 100% chance to land a Headshot, instantly inflicting 88~135% Attack and dealing 88~135% as Bleed Damage over 5.9~9seconds.
+【协同加成】
+  - Allies - Ironhide, Prowl, Sideswipe, Bumblebee - +1~2~3~8% Armor.
+  - Allies - Bumblebee, Blaster - +2~3~8% Armor.
+  - Sharpshooters - Mirage, Hound - +5~10~20% Critical Rate on ranged attacks.
+  - Till All Are One - Ultra Magnus - +2~3~8% Attack Rating for Autobots. +6~8~12% Debuff damage for Autobots in Raids.
+  - Enemies - Tantrum, Cyclonus - +2~3~8% Attack Rating.
+  - Leadership (5-Star) - Acting as a beacon of leadership for the team, all lower tier teammates gain +10% Critical Damage.
+
+========================================================================
+[55/57] 风刃 (Windblade) | 阵营: 汽车人 (Autobot) | 职业: 勇士 (Warrior) | 系列: Generation 1
+【基础能力】
+  - Passive
+    - 25% more Critical Hits on sword attacks.
+    - Windblade is invulnerable to Ranged Attacks while in her jet mode.
+  - Critical Sword Attack: 53~66% chance to Bleed, dealing 30~68% damage over 4 seconds.
+  - On Bleeding Opponent:
+    - Ranged Attacks have a 35% chance to Stun for 1.5 seconds.
+    - Inflicting 4 Bleed stacks Stuns the opponent for 2 seconds. This Stun will not happen again until the opponent's active Bleeds expire.
+【被动/常驻能力】
+  - Bleed
+  - Stormfall Blast
+  - Armor Pierce
+【招牌/觉醒能力】
+  Resolution
+  Windblade's desire to finish the fight increases Critical Rate based on opponent's lost Health.
+  Passive: Windblade's desire to finish the fight increases Critical Rate by up to 11~25% based on opponent's lost Health.
+【特殊攻击】
+  SP1: Circuit Slicer - An experiment to see what kinds of shockwaves enemies make as they're slammed to the ground.
+    - Inflicts Shock damage for 20~60% Attack over 2~6seconds. If the opponent has an active Power Gain effect or would activate one while Shocked, Power Failure will activate, Neutralizing and instant 90% attack will be inflicted as instant Shock Damage.
+  SP2: Sword Dance - They'll be awe-struck, and sword-struck.
+    - Attacks Armor Pierce 100% of the opponent's current Armor for 2~6seconds.
+  SP3: Strafing Run - Blow them apart from every direction.
+    - 35% chance to Stun for 3 seconds.
+【协同加成】
+  - Allies with Ironhide - +1~2~3~8% Armor.
+  - Enemies with Ramjet - +2~3~8% Attack Rating.
+  - Swordmasters with Bludgeon, Drift, Dinobot - 6~12~30% Critical Damage for each Sword Attack that isn't a critical hit until the next Critical Hit. (This does not count hits against opponents with active Crit Resist Buffs or while the Swordmaster bot has active Crit Rate Debuffs.) +6~8~12% more Critical Hits in Solo Missions.
+  - Sky Assault with Waspinator and Starscream - 7~10~25% anti-evade.
+  - Romance with Sideswipe - Windblade starts the fight with 17.5~35~80% of a Power bar.
+  - Rivals with Slipstream - +5~4~8% Critical Chance.
+  - Leadership (5-Star) - +10% Critical Rating
+
+========================================================================
+[56/57] 飞过山 (Bonecrusher) | 阵营: 霸天虎 (Decepticon) | 职业: 勇士 (Warrior) | 系列: Cinematic
+【基础能力】
+  - Crit Rate Buff
+  - Bleed
+【被动/常驻能力】
+  - When struck by melee critical hits: 59~90% chance to Bleed, dealing 67.2~89.6% Attack over 7 seconds.
+  - Passive: Opponents trigger 25% fewer Evades per stack of Bleed.
+  - Opponent's Special Attacks: Bonecrusher's hate toward the opponent grows. This raises his Critical Rating on Heavy and Special Attacks for 8 seconds.
+  - Heavy Attacks: - 70% chance to Bleed, dealing 45% attack over 5.6 seconds.
+【招牌/觉醒能力】
+  Pure Hate
+  Bleeding opponents fuel Bonecrusher's hatred, raising his Attack and Power Rate while reducing the opponent's.
+  - Passive: Bleeding opponents fuel Bonecrusher's hatred, raising his Attack by 16% and Power Rate by 7~30% per stack of Bleed. Opponent's Attack and Power Rate are reduced by the same amount.
+  - + about 0.3% per level.
+【特殊攻击】
+  SP1: Scorpion Sting - Side effects may include pain, paresthesia, and instant death.
+    - 59.4~90% chance to Bleed, dealing 105~115% Attack over 2 seconds.
+  SP2: Abhornado - A savage pirouette of claws and hatred.
+    - 71% chance to Bleed, dealing 47~72% Attack over 7 seconds.
+  SP3: No Survivors! - There is no nobility in retreat. No bone will be left uncrushed.
+    - 30~45% chance to Bleed, dealing 129~198% Attack over 11~18seconds.
+【协同加成】
+  - Allies - Barricade - +1~2~3~8% Armor.
+  - Allies - Grindor, Mixmaster - 1~2~3~8% Armor.
+  - Enemies - Optimus Prime (MV1) - +1~2~3~8% Attack Rating.
+  - Forged to Serve - Megatron (ROTF) - Megatron has 20~40~80% chance to Stun his opponent when they reach 20 impair charges.
+  - Forged to Serve - Megatron - Megatron's minions each provide him with a unique ability. In return Megatron provides +2~3~8% Armor.
+  - Leadership (5-Star) - Acting as a beacon of leadership for the team, all lower tier teammates gain +10% Critical Damage.
+
+========================================================================
+[57/57] Sharkticon | 阵营: none | 职业: Warrior • Scout • Tech • Demolitions • Tactician • Brawler | 系列: Generation 1 (Game Original)
+【招牌/觉醒能力】
+  Shark Enhancement
+  - Awakening this Sharkticon will Enhance it with abilities from some of the strongest bots on New Quintessa.
+  - This Bot unlocks abilities only once its Signature ability is awakened. Increase this Bot's signature level to improve its abilities.
+  (Only when a Sharkticon has this Signature Ability awakened can they use their abilities, which are some of the most potent abilities and Special Attack abilities from other Bots of their Class.)
+【特殊攻击】
+  - 3. Shark Attack - These Sharks are just as deadly on land.
+【协同加成】
+  - Shark Frenzy - All Sharkticons - If your entire team consists of Sharkticons, all Sharkticons heal 1~1.5~3% health for each Alive bot on your team when using Special Attack 3.

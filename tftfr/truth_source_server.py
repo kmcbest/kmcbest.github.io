@@ -129,13 +129,15 @@ def _compute_default_sp(sp_meta: dict, sp_key: str) -> dict:
     cnt = int(sp_meta.get("count") or 0)
     if sp_key == "sp3":
         hits = ["physical"] * cnt
+        ranges = ["melee"] * cnt
     else:
         mh = sp_meta.get("hits") or []
         hits = ["energy" if (i < len(mh) and mh[i].get("kind") == "ranged") else "physical" for i in range(cnt)]
+        ranges = ["ranged" if (i < len(mh) and mh[i].get("kind") == "ranged") else "melee" for i in range(cnt)]
     phys = sum(1 for h in hits if h == "physical")
     ener = sum(1 for h in hits if h == "energy")
     default_type = "energy" if ener > phys else "physical"
-    return {"count": cnt, "default_type": default_type, "hits": hits}
+    return {"count": cnt, "default_type": default_type, "hits": hits, "ranges": ranges}
 
 
 BASIC_MELEE_KEYS = ("L1", "L2", "L3", "L4", "M1", "M2")

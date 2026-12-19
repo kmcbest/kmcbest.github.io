@@ -455,6 +455,103 @@
         .switch.on-amber::after { left: 18px; background: #FCD34D; }
         .switch.on-phys { background: rgba(249, 115, 22, 0.35); border-color: var(--phys); }
         .switch.on-phys::after { left: 18px; background: #FB923C; }
+        .switch.on-partial { background: rgba(245, 158, 11, 0.28); border-color: #F59E0B; }
+        .switch.on-partial::after { left: 10px; background: #FBBF24; }
+
+        /* Mechanism Group Cards (Tab 2 & Tab 3) */
+        .mech-section-block { margin-bottom: 18px; }
+        .mech-section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-strong);
+            padding: 6px 4px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+        .mech-list { display: flex; flex-direction: column; gap: 8px; }
+        .mech-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: border-color 0.15s ease;
+        }
+        .mech-card.has-partial { border-color: rgba(245, 158, 11, 0.55); }
+        .mech-card.is-internal { opacity: 0.65; }
+        .mech-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            cursor: pointer;
+            user-select: none;
+            background: var(--bg-card);
+            transition: background 0.12s ease;
+            flex-wrap: wrap;
+        }
+        .mech-head:hover { background: var(--bg-card-hover); }
+        .mech-chevron {
+            color: var(--text-sub);
+            font-size: 11px;
+            transition: transform 0.15s ease;
+            width: 14px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .mech-card.open .mech-chevron { transform: rotate(90deg); color: var(--primary); }
+        .mech-main { flex: 1; min-width: 220px; }
+        .mech-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .mech-name { font-size: 14px; font-weight: 700; color: var(--text-strong); }
+        .mech-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; line-height: 1.4; }
+        .mech-owners-preview { font-size: 11.5px; color: var(--text-sub); margin-top: 2px; }
+        .mech-controls {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+        }
+        .mech-ctrl-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-soft);
+            padding: 4px 8px;
+            border-radius: 7px;
+            background: var(--bg-inset);
+            border: 1px solid var(--border);
+        }
+        .mech-partial-badge {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--amber-text);
+            background: var(--amber-bg);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            padding: 0 5px;
+            border-radius: 4px;
+        }
+        .mech-body {
+            display: none;
+            border-top: 1px solid var(--border);
+            background: var(--bg-card-2);
+            overflow-x: auto;
+        }
+        .mech-card.open .mech-body { display: block; }
+        .mech-body table { font-size: 12px; }
+        .mech-body thead { position: static; }
+        .mech-body th { padding: 7px 10px; font-size: 11px; }
+        .mech-body td { padding: 6px 10px; }
+        .tag-noicon {
+            background: var(--bg-chip-neutral);
+            color: var(--text-sub);
+            border-style: dashed;
+            font-size: 10.5px;
+        }
 
         .seg-pair { display: inline-flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
         .seg-btn {
@@ -505,6 +602,12 @@
         .except-input { width: 92px; padding: 3px 7px; font-size: 12px; text-align: center; font-family: ui-monospace, Consolas, monospace; }
 
         .hit-strip { display: flex; align-items: stretch; gap: 6px; flex-wrap: wrap; }
+        .hit-col {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 68px;
+        }
         .hit-chip {
             display: flex;
             flex-direction: column;
@@ -517,7 +620,7 @@
             transition: transform 0.08s ease, filter 0.12s ease;
             user-select: none;
         }
-        .hit-chip:hover { transform: translateY(-1px); filter: brightness(1.1); }
+        .hit-chip:hover, .range-chip:hover { transform: translateY(-1px); filter: brightness(1.1); }
         .hit-chip.is-phys { background: var(--phys-bg); border-color: var(--phys-bd); }
         .hit-chip.is-ener { background: var(--ener-bg); border-color: var(--ener-bd); }
         .hit-num { font-size: 10.5px; color: var(--text-muted); font-family: ui-monospace, Consolas, monospace; }
@@ -525,6 +628,36 @@
         .hit-chip.is-phys .hit-val { color: var(--phys-strong); }
         .hit-chip.is-ener .hit-val { color: var(--ener-strong); }
         .hit-meta { font-size: 9.5px; color: var(--text-sub); max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .range-chip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 3px 6px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.08s ease, filter 0.12s ease;
+        }
+        .range-chip.is-melee {
+            background: var(--green-bg);
+            border-color: rgba(16, 185, 129, 0.45);
+            color: var(--green-text);
+        }
+        .range-chip.is-ranged {
+            background: var(--purple-bg);
+            border-color: rgba(139, 92, 246, 0.45);
+            color: var(--purple-text);
+        }
+        .range-chip.is-cross {
+            border-style: dashed;
+            box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.35);
+        }
+        .seg-btn.sel-melee { background: var(--green); color: #fff; }
+        .seg-btn.sel-ranged { background: var(--purple); color: #fff; }
         .sp-expr { margin-top: 7px; font-size: 11.5px; color: var(--text-muted); }
         .sp-expr strong { color: var(--text-label); }
 
@@ -752,114 +885,72 @@
         <section class="tab-panel" id="panel-buffs">
             <div class="info-bar">
                 <div>
-                    数据提取自技能工厂 <code>stat_modifiers.json</code> + <code>stat_mod_appears.json</code>。
-                    可先在下方<strong>类别总览矩阵</strong>快速筛选或一键整类设定，再逐条微调例外。
+                    同机制的 Buff 已按<strong>代码实现与机制差异</strong>归并为同一组（如计时护甲 / 永久护甲 / 隐性天然护甲分开，犀牛盾 / 幻影盾 / 声波盾 / 录音机盾 / 天火盾各自独立）。
+                    直接在组右侧拨动开关即可整组设定，点击组卡片展开可查看归属角色并逐条设置例外。
                 </div>
                 <div id="buffStats" class="badge">加载中…</div>
             </div>
 
-            <div class="matrix-wrap">
-                <div class="matrix-head" id="buffMatrixToggle">
-                    <span class="matrix-title">📊 按 Buff 类别总览（点击卡片筛选该类别）</span>
-                    <span class="badge" id="buffMatrixHint">点击收起/展开</span>
-                </div>
-                <div class="matrix-grid" id="buffMatrixGrid"></div>
-            </div>
-
             <div class="toolbar">
-                <input type="text" class="input search-input" id="buffSearch" placeholder="搜索 ID / 归属角色 / 呼出词…">
-                <select class="select" id="buffTypeFilter"><option value="">全部类别</option></select>
+                <input type="text" class="input search-input" id="buffSearch" placeholder="搜索机制名 / 角色 / Modifier ID / 呼出词…">
+                <select class="select" id="buffSectionFilter"><option value="">全部板块</option></select>
                 <select class="select" id="buffStateFilter">
                     <option value="">全部状态</option>
-                    <option value="dispellable">可驱散</option>
-                    <option value="undispellable">不可驱散</option>
-                    <option value="stealable">可窃取</option>
-                    <option value="unstealable">不可窃取</option>
-                    <option value="permanent">永久 (d&lt;0)</option>
+                    <option value="dispellable">全可驱散</option>
+                    <option value="undispellable">全不可驱散</option>
+                    <option value="stealable">全可窃取</option>
+                    <option value="unstealable">全不可窃取</option>
+                    <option value="partial">组内有例外 (部分)</option>
                 </select>
                 <label class="check-label"><input type="checkbox" id="buffHideInternal" checked> 隐藏内部/辅助项</label>
                 <div class="toolbar-spacer"></div>
+                <button class="btn btn-sm" id="btnExpandAllBuffs">全部展开</button>
+                <button class="btn btn-sm" id="btnCollapseAllBuffs">全部收起</button>
                 <button class="btn btn-sm btn-green" data-bulk="buff:dispel:1">当前全可驱散</button>
                 <button class="btn btn-sm" data-bulk="buff:dispel:0">全不可驱散</button>
                 <button class="btn btn-sm btn-purple" data-bulk="buff:steal:1">全可窃取</button>
                 <button class="btn btn-sm" data-bulk="buff:steal:0">全不可窃取</button>
+                <button class="btn btn-sm btn-amber" id="btnUndoBuffBulk" style="display:none" title="撤销上一次批量/整组修改并写回数据库">↩️ 撤销上次批量</button>
                 <span class="result-count" id="buffCountLabel"></span>
             </div>
 
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Modifier ID</th>
-                            <th>归属角色</th>
-                            <th>类别</th>
-                            <th>名称 / 呼出</th>
-                            <th>数值 / 持续 / 叠层</th>
-                            <th class="cell-center">可驱散</th>
-                            <th class="cell-center">可窃取</th>
-                            <th>备注</th>
-                        </tr>
-                    </thead>
-                    <tbody id="buffTableBody"></tbody>
-                </table>
-            </div>
+            <div id="buffGroupContainer"></div>
         </section>
 
         <!-- TAB 3: Debuffs Purify -->
         <section class="tab-panel" id="panel-debuffs">
             <div class="info-bar">
                 <div>
-                    数据提取自技能工厂 <code>stat_modifiers.json</code> 中所有 <code>mt = "debuff"</code> 条目。
-                    勾选 <strong>「可净化」</strong> 与 <strong>「伤害减益 (DoT)」</strong>（用于野牛狂暴免伤、钢锁净化等判定）。
+                    同机制的 Debuff 已按<strong>代码实现与机制差异</strong>归并为同一组（如流血/燃烧/震击/酸液、计时破甲与永久破甲、计时玻璃瓦斯与永久玻璃瓦斯等各自独立）。
+                    直接在组右侧拨动<strong>「可净化」</strong>与<strong>「伤害减益 (DoT)」</strong>开关即可整组设定，展开可查看归属角色并逐条微调。
                 </div>
                 <div id="debuffStats" class="badge">加载中…</div>
             </div>
 
-            <div class="matrix-wrap">
-                <div class="matrix-head" id="debuffMatrixToggle">
-                    <span class="matrix-title">📊 按 Debuff 类别总览（点击卡片筛选该类别）</span>
-                    <span class="badge" id="debuffMatrixHint">点击收起/展开</span>
-                </div>
-                <div class="matrix-grid" id="debuffMatrixGrid"></div>
-            </div>
-
             <div class="toolbar">
-                <input type="text" class="input search-input" id="debuffSearch" placeholder="搜索 ID / 归属角色 / 呼出词…">
-                <select class="select" id="debuffTypeFilter"><option value="">全部类别</option></select>
+                <input type="text" class="input search-input" id="debuffSearch" placeholder="搜索机制名 / 角色 / Modifier ID / 呼出词…">
+                <select class="select" id="debuffSectionFilter"><option value="">全部板块</option></select>
                 <select class="select" id="debuffStateFilter">
                     <option value="">全部状态</option>
-                    <option value="purifiable">可净化</option>
-                    <option value="unpurifiable">不可净化</option>
+                    <option value="purifiable">全可净化</option>
+                    <option value="unpurifiable">全不可净化</option>
                     <option value="dot">伤害减益 (DoT)</option>
                     <option value="nondot">非 DoT</option>
-                    <option value="permanent">永久 (d&lt;0)</option>
+                    <option value="partial">组内有例外 (部分)</option>
                 </select>
                 <label class="check-label"><input type="checkbox" id="debuffHideInternal" checked> 隐藏内部/辅助项</label>
                 <div class="toolbar-spacer"></div>
+                <button class="btn btn-sm" id="btnExpandAllDebuffs">全部展开</button>
+                <button class="btn btn-sm" id="btnCollapseAllDebuffs">全部收起</button>
                 <button class="btn btn-sm btn-green" data-bulk="debuff:purify:1">当前全可净化</button>
                 <button class="btn btn-sm" data-bulk="debuff:purify:0">全不可净化</button>
                 <button class="btn btn-sm btn-amber" data-bulk="debuff:dot:1">全标为 DoT</button>
                 <button class="btn btn-sm" data-bulk="debuff:dot:0">取消 DoT</button>
+                <button class="btn btn-sm btn-amber" id="btnUndoDebuffBulk" style="display:none" title="撤销上一次批量/整组修改并写回数据库">↩️ 撤销上次批量</button>
                 <span class="result-count" id="debuffCountLabel"></span>
             </div>
 
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Modifier ID</th>
-                            <th>归属角色</th>
-                            <th>类别</th>
-                            <th>名称 / 呼出</th>
-                            <th>数值 / 持续 / 叠层</th>
-                            <th class="cell-center">可净化</th>
-                            <th class="cell-center">伤害减益(DoT)</th>
-                            <th>备注</th>
-                        </tr>
-                    </thead>
-                    <tbody id="debuffTableBody"></tbody>
-                </table>
-            </div>
+            <div id="debuffGroupContainer"></div>
         </section>
     </main>
 
@@ -875,6 +966,26 @@
             </div>
             <div class="modal-body">
                 <pre class="json-pre" id="jsonPreviewPre"></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bulk Confirm Modal -->
+    <div class="modal-bg" id="bulkConfirmModal">
+        <div class="modal" style="width:min(480px,100%);">
+            <div class="modal-head">
+                <strong id="bulkConfirmTitle">确认批量修改</strong>
+                <button class="btn btn-sm" id="btnBulkCancelTop">取消</button>
+            </div>
+            <div class="modal-body" style="display:flex;flex-direction:column;gap:14px;">
+                <div id="bulkConfirmDesc" style="font-size:13.5px;color:var(--text-main);line-height:1.6;"></div>
+                <div id="bulkConfirmWarn" style="display:none;font-size:12.5px;color:var(--red);background:var(--red-bg);border:1px solid rgba(239,68,68,0.4);border-radius:8px;padding:8px 10px;">
+                    ⚠️ 本次批量范围较大，建议先通过上方「类别」或搜索框缩小筛选范围后再批量操作。
+                </div>
+                <div style="display:flex;justify-content:flex-end;gap:10px;padding-top:4px;">
+                    <button class="btn" id="btnBulkCancel">取消</button>
+                    <button class="btn btn-primary" id="btnBulkSave">✅ 确认并保存</button>
+                </div>
             </div>
         </div>
     </div>
@@ -1035,13 +1146,19 @@
         function buildDefaultSpState(spMeta, key) {
             const count = Number(spMeta.count || 0);
             const hits = [];
+            const ranges = [];
             if (key === 'sp3') {
-                for (let i = 0; i < count; i++) hits.push('physical');
+                for (let i = 0; i < count; i++) {
+                    hits.push('physical');
+                    ranges.push('melee');
+                }
             } else {
                 const metaHits = spMeta.hits || [];
                 for (let i = 0; i < count; i++) {
                     const mk = metaHits[i] ? metaHits[i].kind : 'melee';
-                    hits.push(mk === 'ranged' ? 'energy' : 'physical');
+                    const isRanged = mk === 'ranged';
+                    hits.push(isRanged ? 'energy' : 'physical');
+                    ranges.push(isRanged ? 'ranged' : 'melee');
                 }
             }
             const base = computeBaseAndExceptions(hits);
@@ -1049,7 +1166,20 @@
                 count,
                 default_type: base.defaultType,
                 hits,
+                ranges,
             };
+        }
+
+        function ensureSpRanges(sp) {
+            if (!Array.isArray(sp.ranges) || sp.ranges.length !== sp.hits.length) {
+                sp.ranges = sp.hits.map((h, i) => {
+                    if (Array.isArray(sp.ranges) && (sp.ranges[i] === 'melee' || sp.ranges[i] === 'ranged')) {
+                        return sp.ranges[i];
+                    }
+                    return h === 'energy' ? 'ranged' : 'melee';
+                });
+            }
+            return sp.ranges;
         }
 
         function computeBaseAndExceptions(hits) {
@@ -1088,6 +1218,12 @@
                             dst[spk].count = sv[spk].hits.length;
                             dst[spk].hits = sv[spk].hits.map(x => x === 'energy' ? 'energy' : 'physical');
                             dst[spk].default_type = sv[spk].default_type === 'energy' ? 'energy' : 'physical';
+                            if (Array.isArray(sv[spk].ranges) && sv[spk].ranges.length === dst[spk].hits.length) {
+                                dst[spk].ranges = sv[spk].ranges.map(x => x === 'ranged' ? 'ranged' : 'melee');
+                            } else {
+                                // 默认：物理 -> 近战，能量 -> 远程
+                                dst[spk].ranges = dst[spk].hits.map(h => h === 'energy' ? 'ranged' : 'melee');
+                            }
                         }
                     }
                 }
@@ -1363,9 +1499,26 @@
             const oppZh = spState.default_type === 'energy' ? '物理' : '能量';
             const exc = [];
             spState.hits.forEach((h, i) => { if (h !== spState.default_type) exc.push(i + 1); });
-            if (!exc.length) return `全${defZh}（共 ${spState.hits.length} 击）`;
-            if (exc.length === spState.hits.length) return `全${oppZh}（共 ${spState.hits.length} 击）`;
-            return `默认全${defZh}，除了第 ${formatExceptionExpr(spState.hits, spState.default_type)} 击（为${oppZh}）`;
+            let dmgStr;
+            if (!exc.length) dmgStr = `全${defZh}（共 ${spState.hits.length} 击）`;
+            else if (exc.length === spState.hits.length) dmgStr = `全${oppZh}（共 ${spState.hits.length} 击）`;
+            else dmgStr = `默认全${defZh}，除了第 ${formatExceptionExpr(spState.hits, spState.default_type)} 击（为${oppZh}）`;
+
+            const ranges = ensureSpRanges(spState);
+            const hasMelee = ranges.includes('melee');
+            const hasRanged = ranges.includes('ranged');
+            let rngStr;
+            if (hasMelee && !hasRanged) rngStr = '全近战';
+            else if (hasRanged && !hasMelee) rngStr = '全远程';
+            else {
+                const rCnt = ranges.filter(r => r === 'ranged').length;
+                const mCnt = ranges.length - rCnt;
+                const maj = rCnt > mCnt ? 'ranged' : 'melee';
+                const majZh = maj === 'ranged' ? '远程' : '近战';
+                const minZh = maj === 'ranged' ? '近战' : '远程';
+                rngStr = `${majZh}，除第 ${formatExceptionExpr(ranges, maj)} 击（为${minZh}）`;
+            }
+            return `${dmgStr} ｜ 距离：${rngStr}`;
         }
 
         function botHasCustomOverride(b) {
@@ -1378,6 +1531,9 @@
             if (JSON.stringify(st.sp1.hits) !== JSON.stringify(def.hits)) return true;
             if (JSON.stringify(st.sp2.hits) !== JSON.stringify(def2.hits)) return true;
             if (JSON.stringify(st.sp3.hits) !== JSON.stringify(def3.hits)) return true;
+            if (JSON.stringify(ensureSpRanges(st.sp1)) !== JSON.stringify(def.ranges)) return true;
+            if (JSON.stringify(ensureSpRanges(st.sp2)) !== JSON.stringify(def2.ranges)) return true;
+            if (JSON.stringify(ensureSpRanges(st.sp3)) !== JSON.stringify(def3.ranges)) return true;
             return false;
         }
 
@@ -1431,24 +1587,28 @@
             document.getElementById('damageStats').textContent = `总角色 ${SEED.bots.length} | 已设基础例外 ${SEED.bots.filter(b => state.bots[b.bot_id].basic_override).length} | 已改动角色 ${botOverrides}`;
 
             let dispCnt = 0, stealCnt = 0, visBuff = 0;
+            const buffGrpSet = new Set();
             for (const x of SEED.buffs) {
                 if (x.is_internal) continue;
                 visBuff++;
+                buffGrpSet.add(x.mech_group || x.t);
                 if (state.buffs[x.id].dispellable) dispCnt++;
                 if (state.buffs[x.id].stealable) stealCnt++;
             }
-            document.getElementById('tabCountBuffs').textContent = `${visBuff}`;
-            document.getElementById('buffStats').textContent = `活跃 ${visBuff} 条 | 可驱散 ${dispCnt} | 可窃取 ${stealCnt}`;
+            document.getElementById('tabCountBuffs').textContent = `${buffGrpSet.size}类 · ${visBuff}条`;
+            document.getElementById('buffStats').textContent = `${buffGrpSet.size} 种机制 (${visBuff} 条) | 可驱散 ${dispCnt} | 可窃取 ${stealCnt}`;
 
             let purCnt = 0, dotCnt = 0, visDeb = 0;
+            const debGrpSet = new Set();
             for (const x of SEED.debuffs) {
                 if (x.is_internal) continue;
                 visDeb++;
+                debGrpSet.add(x.mech_group || x.t);
                 if (state.debuffs[x.id].purifiable) purCnt++;
                 if (state.debuffs[x.id].is_dot) dotCnt++;
             }
-            document.getElementById('tabCountDebuffs').textContent = `${visDeb}`;
-            document.getElementById('debuffStats').textContent = `活跃 ${visDeb} 条 | 可净化 ${purCnt} | 伤害减益 ${dotCnt}`;
+            document.getElementById('tabCountDebuffs').textContent = `${debGrpSet.size}类 · ${visDeb}条`;
+            document.getElementById('debuffStats').textContent = `${debGrpSet.size} 种机制 (${visDeb} 条) | 可净化 ${purCnt} | 伤害减益 ${dotCnt}`;
         }
 
         function renderBots() {
@@ -1588,13 +1748,19 @@
         function renderSpBox(b, st, spKey, label) {
             const meta = b[spKey];
             const spSt = st[spKey];
+            const ranges = ensureSpRanges(spSt);
             const excExpr = formatExceptionExpr(spSt.hits, spSt.default_type);
             const srcLabel = spKey === 'sp3'
                 ? (meta.src && meta.src !== 'none' ? `来自 ${meta.src}` : '未解析到SP3击数，可手动+/-')
                 : (meta.move ? `${meta.move}` : '未找到动作');
 
+            const allMelee = ranges.length > 0 && ranges.every(r => r === 'melee');
+            const allRanged = ranges.length > 0 && ranges.every(r => r === 'ranged');
+
             const chips = spSt.hits.map((h, i) => {
                 const isEner = h === 'energy';
+                const isRanged = ranges[i] === 'ranged';
+                const isCross = (isEner && !isRanged) || (!isEner && isRanged);
                 let sub = '';
                 let title = `第 ${i + 1} 击 · 点击切换物理/能量`;
                 if (spKey === 'sp3') {
@@ -1611,12 +1777,19 @@
                         sub = '手动';
                     }
                 }
+                const rangeTitle = `第 ${i + 1} 击距离：${isRanged ? '远程' : '近战'} · 点击切换近战/远程${isCross ? '（与默认近战物理/远程能量不同）' : ''}`;
                 return `
-                    <div class="hit-chip ${isEner ? 'is-ener' : 'is-phys'}" title="${esc(title)}"
-                         data-action="toggle-hit" data-bot="${esc(b.bot_id)}" data-sp="${spKey}" data-idx="${i}">
-                        <span class="hit-num">#${i + 1}</span>
-                        <span class="hit-val">${isEner ? '⚡ 能量' : '⚔️ 物理'}</span>
-                        <span class="hit-meta">${esc(sub)}</span>
+                    <div class="hit-col">
+                        <div class="hit-chip ${isEner ? 'is-ener' : 'is-phys'}" title="${esc(title)}"
+                             data-action="toggle-hit" data-bot="${esc(b.bot_id)}" data-sp="${spKey}" data-idx="${i}">
+                            <span class="hit-num">#${i + 1}</span>
+                            <span class="hit-val">${isEner ? '⚡ 能量' : '⚔️ 物理'}</span>
+                            <span class="hit-meta">${esc(sub)}</span>
+                        </div>
+                        <div class="range-chip ${isRanged ? 'is-ranged' : 'is-melee'} ${isCross ? 'is-cross' : ''}" title="${esc(rangeTitle)}"
+                             data-action="toggle-range" data-bot="${esc(b.bot_id)}" data-sp="${spKey}" data-idx="${i}">
+                            ${isRanged ? '🎯 远程' : '👊 近战'}
+                        </div>
                     </div>`;
             }).join('');
 
@@ -1636,6 +1809,10 @@
                             <input type="text" class="input except-input" data-action="sp-except" data-bot="${esc(b.bot_id)}" data-sp="${spKey}" value="${esc(excExpr)}" placeholder="如 1,3 或 末">
                             <span>击</span>
                         </span>
+                        <div class="seg-pair" title="快捷设为全部近战或全部远程">
+                            <button class="seg-btn ${allMelee ? 'sel-melee' : ''}" data-action="sp-range-all" data-bot="${esc(b.bot_id)}" data-sp="${spKey}" data-val="melee">全近战</button>
+                            <button class="seg-btn ${allRanged ? 'sel-ranged' : ''}" data-action="sp-range-all" data-bot="${esc(b.bot_id)}" data-sp="${spKey}" data-val="ranged">全远程</button>
+                        </div>
                         <button class="btn btn-sm" data-action="sp-resize" data-bot="${esc(b.bot_id)}" data-sp="${spKey}" data-delta="-1" title="减少1击">-1击</button>
                         <button class="btn btn-sm" data-action="sp-resize" data-bot="${esc(b.bot_id)}" data-sp="${spKey}" data-delta="1" title="增加1击">+1击</button>
                     </div>
@@ -1687,6 +1864,20 @@
                 const sp = st[el.dataset.sp];
                 const idx = parseInt(el.dataset.idx, 10);
                 sp.hits[idx] = sp.hits[idx] === 'energy' ? 'physical' : 'energy';
+                ensureSpRanges(sp);
+                persistBot(bid);
+                rerenderOneBot(bot);
+            } else if (act === 'toggle-range') {
+                const sp = st[el.dataset.sp];
+                const idx = parseInt(el.dataset.idx, 10);
+                const ranges = ensureSpRanges(sp);
+                ranges[idx] = ranges[idx] === 'ranged' ? 'melee' : 'ranged';
+                persistBot(bid);
+                rerenderOneBot(bot);
+            } else if (act === 'sp-range-all') {
+                const sp = st[el.dataset.sp];
+                const newRng = el.dataset.val === 'ranged' ? 'ranged' : 'melee';
+                sp.ranges = sp.hits.map(() => newRng);
                 persistBot(bid);
                 rerenderOneBot(bot);
             } else if (act === 'sp-default') {
@@ -1694,13 +1885,20 @@
                 const newDef = el.dataset.val;
                 sp.default_type = newDef;
                 sp.hits = sp.hits.map(() => newDef);
+                ensureSpRanges(sp);
                 persistBot(bid);
                 rerenderOneBot(bot);
             } else if (act === 'sp-resize') {
                 const sp = st[el.dataset.sp];
+                const ranges = ensureSpRanges(sp);
                 const delta = parseInt(el.dataset.delta, 10);
-                if (delta > 0) sp.hits.push(sp.default_type);
-                else if (sp.hits.length > 0) sp.hits.pop();
+                if (delta > 0) {
+                    sp.hits.push(sp.default_type);
+                    ranges.push(sp.default_type === 'energy' ? 'ranged' : 'melee');
+                } else if (sp.hits.length > 0) {
+                    sp.hits.pop();
+                    ranges.pop();
+                }
                 sp.count = sp.hits.length;
                 persistBot(bid);
                 rerenderOneBot(bot);
@@ -1754,147 +1952,326 @@
         });
 
         // ------------------------------------------------------------------
-        // Tab 2 & Tab 3: Buffs / Debuffs Rendering
+        // Tab 2 & Tab 3: Mechanism-Grouped Buffs / Debuffs Rendering
         // ------------------------------------------------------------------
-        function populateTypeSelect(selectId, list) {
-            const map = new Map();
+        const SECTION_ORDER = {
+            buff: ['护盾/护甲', '进攻增益', '暴击/护穿', '控制/规避', '能量/回复', '专属机制', '充能/计数', '其他', '内部'],
+            debuff: ['持续伤害(DoT)', '控制/封锁', '属性削弱', '能量干扰', '专属减益', '其他', '内部'],
+        };
+        const expandedGroups = { buff: new Set(), debuff: new Set() };
+
+        function populateSectionSelect(kind) {
+            const isBuff = kind === 'buff';
+            const list = isBuff ? SEED.buffs : SEED.debuffs;
+            const order = SECTION_ORDER[kind];
+            const counts = new Map();
+            const grpSets = new Map();
             for (const x of list) {
-                if (!map.has(x.t)) map.set(x.t, { label: x.t_zh, count: 0 });
-                map.get(x.t).count++;
+                const sec = x.mech_section || '其他';
+                counts.set(sec, (counts.get(sec) || 0) + 1);
+                if (!grpSets.has(sec)) grpSets.set(sec, new Set());
+                grpSets.get(sec).add(x.mech_group || x.t);
             }
-            const sel = document.getElementById(selectId);
-            const sorted = [...map.entries()].sort((a, b) => b[1].count - a[1].count);
-            sel.innerHTML = '<option value="">全部类别</option>' + sorted.map(([t, info]) =>
-                `<option value="${esc(t)}">${esc(info.label)} (${t}) · ${info.count}</option>`
+            const sel = document.getElementById(isBuff ? 'buffSectionFilter' : 'debuffSectionFilter');
+            const secs = [...counts.keys()].sort((a, b) => {
+                const ia = order.indexOf(a);
+                const ib = order.indexOf(b);
+                return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+            });
+            sel.innerHTML = '<option value="">全部板块</option>' + secs.map(s =>
+                `<option value="${esc(s)}">${esc(s)} (${grpSets.get(s).size}类 · ${counts.get(s)}条)</option>`
             ).join('');
         }
 
-        function getFilteredMods(kind) {
+        function buildMechGroups(kind) {
             const isBuff = kind === 'buff';
             const list = isBuff ? SEED.buffs : SEED.debuffs;
-            const q = document.getElementById(isBuff ? 'buffSearch' : 'debuffSearch').value.trim().toLowerCase();
-            const typeVal = document.getElementById(isBuff ? 'buffTypeFilter' : 'debuffTypeFilter').value;
+            const map = isBuff ? state.buffs : state.debuffs;
+            const hideInt = document.getElementById(isBuff ? 'buffHideInternal' : 'debuffHideInternal').checked;
+            const secVal = document.getElementById(isBuff ? 'buffSectionFilter' : 'debuffSectionFilter').value;
             const stateVal = document.getElementById(isBuff ? 'buffStateFilter' : 'debuffStateFilter').value;
-            const hideInt = document.getElementById(isBuff ? 'buffHideInternal' : 'debuffHideInternal').checked;
+            const q = document.getElementById(isBuff ? 'buffSearch' : 'debuffSearch').value.trim().toLowerCase();
 
-            return list.filter(x => {
-                if (hideInt && x.is_internal) return false;
-                if (typeVal && x.t !== typeVal) return false;
-                const st = (isBuff ? state.buffs : state.debuffs)[x.id];
-                if (isBuff) {
-                    if (stateVal === 'dispellable' && !st.dispellable) return false;
-                    if (stateVal === 'undispellable' && st.dispellable) return false;
-                    if (stateVal === 'stealable' && !st.stealable) return false;
-                    if (stateVal === 'unstealable' && st.stealable) return false;
-                } else {
-                    if (stateVal === 'purifiable' && !st.purifiable) return false;
-                    if (stateVal === 'unpurifiable' && st.purifiable) return false;
-                    if (stateVal === 'dot' && !st.is_dot) return false;
-                    if (stateVal === 'nondot' && st.is_dot) return false;
-                }
-                if (stateVal === 'permanent' && x.d >= 0) return false;
-                if (q) {
-                    const hay = `${x.id} ${x.owner} ${x.t} ${x.t_zh} ${x.label} ${x.callout}`.toLowerCase();
-                    if (!hay.includes(q)) return false;
-                }
-                return true;
-            });
-        }
-
-        function renderMatrix(kind) {
-            const isBuff = kind === 'buff';
-            const list = isBuff ? SEED.buffs : SEED.debuffs;
-            const hideInt = document.getElementById(isBuff ? 'buffHideInternal' : 'debuffHideInternal').checked;
-            const activeType = document.getElementById(isBuff ? 'buffTypeFilter' : 'debuffTypeFilter').value;
-            const groups = new Map();
+            const grpMap = new Map();
             for (const x of list) {
                 if (hideInt && x.is_internal) continue;
-                if (!groups.has(x.t)) groups.set(x.t, { t: x.t, zh: x.t_zh, total: 0, a: 0, b: 0 });
-                const g = groups.get(x.t);
-                const st = (isBuff ? state.buffs : state.debuffs)[x.id];
-                g.total++;
-                if (isBuff) { if (st.dispellable) g.a++; if (st.stealable) g.b++; }
-                else { if (st.purifiable) g.a++; if (st.is_dot) g.b++; }
+                const gid = x.mech_group || (kind + '_' + x.t);
+                if (!grpMap.has(gid)) {
+                    grpMap.set(gid, {
+                        id: gid,
+                        name: x.mech_name || x.t_zh,
+                        section: x.mech_section || (x.is_internal ? '内部' : '其他'),
+                        desc: x.mech_desc || '',
+                        isInternal: Boolean(x.is_internal),
+                        items: [],
+                    });
+                }
+                const g = grpMap.get(gid);
+                g.items.push(x);
+                if (!x.is_internal) g.isInternal = false;
             }
-            const grid = document.getElementById(isBuff ? 'buffMatrixGrid' : 'debuffMatrixGrid');
-            const sorted = [...groups.values()].sort((x, y) => y.total - x.total);
-            grid.innerHTML = sorted.map(g => `
-                <div class="matrix-card ${activeType === g.t ? 'selected' : ''}" data-matrix-kind="${kind}" data-type="${esc(g.t)}">
-                    <div class="matrix-card-top">
-                        <span class="matrix-card-name">${esc(g.zh)}</span>
-                        <span class="badge">${g.total}</span>
-                    </div>
-                    <div class="matrix-card-code">${esc(g.t)}</div>
-                    <div class="matrix-card-stats">
-                        ${isBuff
-                            ? `<span style="color:${g.a > 0 ? 'var(--green-text)' : 'var(--text-sub)'}">驱散 ${g.a}/${g.total}</span><span style="color:${g.b > 0 ? 'var(--purple-text)' : 'var(--text-sub)'}">窃取 ${g.b}/${g.total}</span>`
-                            : `<span style="color:${g.a > 0 ? 'var(--green-text)' : 'var(--text-sub)'}">净化 ${g.a}/${g.total}</span><span style="color:${g.b > 0 ? 'var(--amber-text)' : 'var(--text-sub)'}">DoT ${g.b}/${g.total}</span>`}
-                    </div>
-                </div>`).join('');
+
+            const result = [];
+            for (const g of grpMap.values()) {
+                if (secVal && g.section !== secVal) continue;
+                if (q) {
+                    const gHay = `${g.name} ${g.desc} ${g.section} ${g.id}`.toLowerCase();
+                    const gMatch = gHay.includes(q);
+                    const mMatch = g.items.some(x =>
+                        `${x.id} ${x.owner} ${x.t} ${x.t_zh} ${x.label} ${x.callout}`.toLowerCase().includes(q)
+                    );
+                    if (!gMatch && !mMatch) continue;
+                }
+                const n = g.items.length;
+                let cntA = 0, cntB = 0;
+                const owners = new Set();
+                for (const x of g.items) {
+                    const st = map[x.id];
+                    if (isBuff) {
+                        if (st.dispellable) cntA++;
+                        if (st.stealable) cntB++;
+                    } else {
+                        if (st.purifiable) cntA++;
+                        if (st.is_dot) cntB++;
+                    }
+                    if (x.owner) owners.add(x.owner);
+                }
+                g.cntA = cntA;
+                g.cntB = cntB;
+                g.partialA = cntA > 0 && cntA < n;
+                g.partialB = cntB > 0 && cntB < n;
+                g.hasPartial = g.partialA || g.partialB;
+                g.owners = [...owners];
+
+                if (stateVal === 'partial' && !g.hasPartial) continue;
+                if (isBuff) {
+                    if (stateVal === 'dispellable' && cntA !== n) continue;
+                    if (stateVal === 'undispellable' && cntA !== 0) continue;
+                    if (stateVal === 'stealable' && cntB !== n) continue;
+                    if (stateVal === 'unstealable' && cntB !== 0) continue;
+                } else {
+                    if (stateVal === 'purifiable' && cntA !== n) continue;
+                    if (stateVal === 'unpurifiable' && cntA !== 0) continue;
+                    if (stateVal === 'dot' && cntB !== n) continue;
+                    if (stateVal === 'nondot' && cntB !== 0) continue;
+                }
+                result.push(g);
+            }
+            return result;
+        }
+
+        function getFilteredMods(kind) {
+            const groups = buildMechGroups(kind);
+            const items = [];
+            for (const g of groups) items.push(...g.items);
+            return items;
         }
 
         function renderModTable(kind) {
             const isBuff = kind === 'buff';
-            const rows = getFilteredMods(kind);
-            const total = (isBuff ? SEED.buffs : SEED.debuffs).length;
-            document.getElementById(isBuff ? 'buffCountLabel' : 'debuffCountLabel').textContent = `显示 ${rows.length} / ${total}`;
-            const tbody = document.getElementById(isBuff ? 'buffTableBody' : 'debuffTableBody');
+            const groups = buildMechGroups(kind);
+            const totalItems = groups.reduce((s, g) => s + g.items.length, 0);
+            document.getElementById(isBuff ? 'buffCountLabel' : 'debuffCountLabel').textContent =
+                `显示 ${groups.length} 种机制 · ${totalItems} 条`;
 
-            tbody.innerHTML = rows.map(x => {
-                const st = (isBuff ? state.buffs : state.debuffs)[x.id];
-                const isEdited = isBuff
-                    ? (st.dispellable !== x.dispellable_default || st.stealable !== x.stealable_default || st.note)
-                    : (st.purifiable !== x.purifiable_default || st.is_dot !== x.is_dot_default || st.note);
+            const container = document.getElementById(isBuff ? 'buffGroupContainer' : 'debuffGroupContainer');
+            if (!groups.length) {
+                container.innerHTML = `<div style="padding:32px;text-align:center;color:var(--text-sub);background:var(--bg-card);border:1px solid var(--border);border-radius:10px;">没有匹配的${isBuff ? ' Buff ' : ' Debuff '}机制组</div>`;
+                updateGlobalBadges();
+                return;
+            }
+
+            // Bucket by section
+            const bySec = new Map();
+            for (const g of groups) {
+                if (!bySec.has(g.section)) bySec.set(g.section, []);
+                bySec.get(g.section).push(g);
+            }
+            const order = SECTION_ORDER[kind];
+            const sortedSecs = [...bySec.keys()].sort((a, b) => {
+                const ia = order.indexOf(a);
+                const ib = order.indexOf(b);
+                return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+            });
+
+            const propA = isBuff ? 'dispellable' : 'purifiable';
+            const propB = isBuff ? 'stealable' : 'is_dot';
+            const labelA = isBuff ? '可驱散' : '可净化';
+            const labelB = isBuff ? '可窃取' : '伤害减益(DoT)';
+            const onClsA = 'on-green';
+            const onClsB = isBuff ? 'on-purple' : 'on-amber';
+            const expSet = expandedGroups[kind];
+            const map = isBuff ? state.buffs : state.debuffs;
+
+            container.innerHTML = sortedSecs.map(sec => {
+                const secGroups = bySec.get(sec).sort((a, b) => b.items.length - a.items.length || a.name.localeCompare(b.name, 'zh'));
+                const secItemCnt = secGroups.reduce((s, g) => s + g.items.length, 0);
+                const cardsHtml = secGroups.map(g => {
+                    const n = g.items.length;
+                    const isOpen = expSet.has(g.id);
+                    const clsA = g.cntA === n ? onClsA : (g.partialA ? 'on-partial' : '');
+                    const clsB = g.cntB === n ? onClsB : (g.partialB ? 'on-partial' : '');
+                    const ownersPreview = g.owners.slice(0, 6).join('、') + (g.owners.length > 6 ? ` 等 ${g.owners.length} 个角色` : '');
+
+                    let bodyHtml = '';
+                    if (isOpen) {
+                        const rowsHtml = g.items.map(x => {
+                            const st = map[x.id];
+                            const isEdited = isBuff
+                                ? (st.dispellable !== x.dispellable_default || st.stealable !== x.stealable_default || st.note)
+                                : (st.purifiable !== x.purifiable_default || st.is_dot !== x.is_dot_default || st.note);
+                            const noIconTag = x.has_icon === false ? ' <span class="tag tag-noicon">无图标</span>' : '';
+                            return `
+                            <tr class="${x.is_internal ? 'is-internal' : ''} ${isEdited ? 'is-edited' : ''}">
+                                <td class="mono">${esc(x.id)}</td>
+                                <td>${esc(x.owner)}</td>
+                                <td>${esc(x.label || x.callout || '-')}${x.callout && x.callout !== x.label ? ` <span style="color:var(--text-sub);font-size:11px">[${esc(x.callout)}]</span>` : ''}${noIconTag}</td>
+                                <td class="mono" style="white-space:nowrap">${esc(formatModStats(x))}</td>
+                                <td class="cell-center">
+                                    <span class="switch ${st[propA] ? onClsA : ''}" style="display:inline-block;cursor:pointer"
+                                          data-mod-toggle="${kind}:${propA}" data-id="${esc(x.id)}"></span>
+                                </td>
+                                <td class="cell-center">
+                                    <span class="switch ${st[propB] ? onClsB : ''}" style="display:inline-block;cursor:pointer"
+                                          data-mod-toggle="${kind}:${propB}" data-id="${esc(x.id)}"></span>
+                                </td>
+                                <td><input type="text" class="input note-cell-input" data-mod-note="${kind}" data-id="${esc(x.id)}" value="${esc(st.note)}" placeholder="备注"></td>
+                            </tr>`;
+                        }).join('');
+
+                        bodyHtml = `
+                        <div class="mech-body">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Modifier ID</th>
+                                        <th>归属角色</th>
+                                        <th>名称 / 呼出</th>
+                                        <th>数值 / 持续 / 叠层</th>
+                                        <th class="cell-center">${labelA}</th>
+                                        <th class="cell-center">${labelB}</th>
+                                        <th>备注</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${rowsHtml}</tbody>
+                            </table>
+                        </div>`;
+                    }
+
+                    return `
+                    <div class="mech-card ${isOpen ? 'open' : ''} ${g.hasPartial ? 'has-partial' : ''} ${g.isInternal ? 'is-internal' : ''}" data-mech-kind="${kind}" data-mech-id="${esc(g.id)}">
+                        <div class="mech-head" data-mech-expand="${kind}" data-mech-id="${esc(g.id)}">
+                            <span class="mech-chevron">▶</span>
+                            <div class="mech-main">
+                                <div class="mech-name-row">
+                                    <span class="mech-name">${esc(g.name)}</span>
+                                    <span class="badge">${n} 条 · ${g.owners.length} 角色</span>
+                                    ${g.hasPartial ? '<span class="mech-partial-badge">含逐条例外</span>' : ''}
+                                </div>
+                                ${g.desc ? `<div class="mech-desc">${esc(g.desc)}</div>` : ''}
+                                <div class="mech-owners-preview">归属：${esc(ownersPreview)}</div>
+                            </div>
+                            <div class="mech-controls">
+                                <div class="mech-ctrl-item" data-group-toggle="${kind}:${propA}" data-mech-id="${esc(g.id)}" title="点击整组切换「${labelA}」">
+                                    <span>${labelA}</span>
+                                    ${g.partialA ? `<span class="mech-partial-badge">${g.cntA}/${n}</span>` : ''}
+                                    <span class="switch ${clsA}" style="pointer-events:none"></span>
+                                </div>
+                                <div class="mech-ctrl-item" data-group-toggle="${kind}:${propB}" data-mech-id="${esc(g.id)}" title="点击整组切换「${labelB}」">
+                                    <span>${labelB}</span>
+                                    ${g.partialB ? `<span class="mech-partial-badge">${g.cntB}/${n}</span>` : ''}
+                                    <span class="switch ${clsB}" style="pointer-events:none"></span>
+                                </div>
+                            </div>
+                        </div>
+                        ${bodyHtml}
+                    </div>`;
+                }).join('');
+
                 return `
-                <tr class="${x.is_internal ? 'is-internal' : ''} ${isEdited ? 'is-edited' : ''}">
-                    <td class="mono">${esc(x.id)}</td>
-                    <td>${esc(x.owner)}</td>
-                    <td><span class="tag">${esc(x.t_zh)}</span></td>
-                    <td>${esc(x.label || x.callout || '-')}${x.callout && x.callout !== x.label ? ` <span style="color:var(--text-sub);font-size:11px">[${esc(x.callout)}]</span>` : ''}</td>
-                    <td class="mono" style="white-space:nowrap">${esc(formatModStats(x))}</td>
-                    <td class="cell-center">
-                        <span class="switch ${isBuff ? (st.dispellable ? 'on-green' : '') : (st.purifiable ? 'on-green' : '')}" style="display:inline-block;cursor:pointer"
-                              data-mod-toggle="${kind}:${isBuff ? 'dispellable' : 'purifiable'}" data-id="${esc(x.id)}"></span>
-                    </td>
-                    <td class="cell-center">
-                        <span class="switch ${isBuff ? (st.stealable ? 'on-purple' : '') : (st.is_dot ? 'on-amber' : '')}" style="display:inline-block;cursor:pointer"
-                              data-mod-toggle="${kind}:${isBuff ? 'stealable' : 'is_dot'}" data-id="${esc(x.id)}"></span>
-                    </td>
-                    <td><input type="text" class="input note-cell-input" data-mod-note="${kind}" data-id="${esc(x.id)}" value="${esc(st.note)}" placeholder="备注"></td>
-                </tr>`;
+                <div class="mech-section-block">
+                    <div class="mech-section-title">
+                        <span>${esc(sec)}</span>
+                        <span class="badge">${secGroups.length} 类 · ${secItemCnt} 条</span>
+                    </div>
+                    <div class="mech-list">${cardsHtml}</div>
+                </div>`;
             }).join('');
 
-            renderMatrix(kind);
             updateGlobalBadges();
         }
 
-        // Toggle matrix collapse
+        // Bind events for Tab 2 & Tab 3 mechanism groups
         ['buff', 'debuff'].forEach(kind => {
-            document.getElementById(kind + 'MatrixToggle').addEventListener('click', () => {
-                const g = document.getElementById(kind + 'MatrixGrid');
-                g.style.display = g.style.display === 'none' ? 'grid' : 'none';
-            });
-            document.getElementById(kind + 'MatrixGrid').addEventListener('click', (e) => {
-                const card = e.target.closest('.matrix-card');
-                if (!card) return;
-                const sel = document.getElementById(kind + 'TypeFilter');
-                sel.value = sel.value === card.dataset.type ? '' : card.dataset.type;
-                renderModTable(kind);
-            });
-            [kind + 'Search', kind + 'TypeFilter', kind + 'StateFilter', kind + 'HideInternal'].forEach(id => {
+            const isBuff = kind === 'buff';
+            [kind + 'Search', kind + 'SectionFilter', kind + 'StateFilter', kind + 'HideInternal'].forEach(id => {
                 document.getElementById(id).addEventListener(id.endsWith('Search') ? 'input' : 'change', () => renderModTable(kind));
             });
-            document.getElementById(kind + 'TableBody').addEventListener('click', (e) => {
-                const sw = e.target.closest('[data-mod-toggle]');
-                if (!sw) return;
-                const [k, field] = sw.dataset.modToggle.split(':');
-                const id = sw.dataset.id;
-                const map = k === 'buff' ? state.buffs : state.debuffs;
-                map[id][field] = !map[id][field];
-                if (k === 'buff') persistBuff(id); else persistDebuff(id);
-                renderModTable(k);
+
+            document.getElementById(isBuff ? 'btnExpandAllBuffs' : 'btnExpandAllDebuffs').addEventListener('click', () => {
+                for (const g of buildMechGroups(kind)) expandedGroups[kind].add(g.id);
+                renderModTable(kind);
             });
-            document.getElementById(kind + 'TableBody').addEventListener('change', (e) => {
+            document.getElementById(isBuff ? 'btnCollapseAllBuffs' : 'btnCollapseAllDebuffs').addEventListener('click', () => {
+                expandedGroups[kind].clear();
+                renderModTable(kind);
+            });
+
+            const container = document.getElementById(isBuff ? 'buffGroupContainer' : 'debuffGroupContainer');
+            container.addEventListener('click', (e) => {
+                // 1. Group-level switch toggle
+                const grpToggle = e.target.closest('[data-group-toggle]');
+                if (grpToggle) {
+                    e.stopPropagation();
+                    const [k, prop] = grpToggle.dataset.groupToggle.split(':');
+                    const gid = grpToggle.dataset.mechId;
+                    const list = k === 'buff' ? SEED.buffs : SEED.debuffs;
+                    const hideInt = document.getElementById(k === 'buff' ? 'buffHideInternal' : 'debuffHideInternal').checked;
+                    const members = list.filter(x => (!hideInt || !x.is_internal) && (x.mech_group || (k + '_' + x.t)) === gid);
+                    if (!members.length) return;
+                    const map = k === 'buff' ? state.buffs : state.debuffs;
+                    const allOn = members.every(x => map[x.id][prop]);
+                    const targetVal = !allOn;
+                    const snapshot = {};
+                    const ids = [];
+                    for (const x of members) {
+                        snapshot[x.id] = { ...map[x.id] };
+                        map[x.id][prop] = targetVal;
+                        ids.push(x.id);
+                    }
+                    bulkUndoStack[k] = { snapshot, ids, label: `${members[0].mech_name || gid} → ${targetVal ? '开启' : '关闭'}` };
+                    const undoBtn = document.getElementById(k === 'buff' ? 'btnUndoBuffBulk' : 'btnUndoDebuffBulk');
+                    if (undoBtn) undoBtn.style.display = 'inline-flex';
+                    persistModsBulk(k, ids);
+                    renderModTable(k);
+                    return;
+                }
+
+                // 2. Individual member switch toggle
+                const sw = e.target.closest('[data-mod-toggle]');
+                if (sw) {
+                    e.stopPropagation();
+                    const [k, field] = sw.dataset.modToggle.split(':');
+                    const id = sw.dataset.id;
+                    const map = k === 'buff' ? state.buffs : state.debuffs;
+                    map[id][field] = !map[id][field];
+                    if (k === 'buff') persistBuff(id); else persistDebuff(id);
+                    renderModTable(k);
+                    return;
+                }
+
+                // 3. Expand / collapse group card
+                const head = e.target.closest('[data-mech-expand]');
+                if (head) {
+                    const k = head.dataset.mechExpand;
+                    const gid = head.dataset.mechId;
+                    if (expandedGroups[k].has(gid)) expandedGroups[k].delete(gid);
+                    else expandedGroups[k].add(gid);
+                    renderModTable(k);
+                }
+            });
+
+            container.addEventListener('change', (e) => {
                 if (e.target.dataset.modNote) {
                     const k = e.target.dataset.modNote;
                     const id = e.target.dataset.id;
@@ -1905,21 +2282,92 @@
             });
         });
 
-        // Bulk buttons
+        // Bulk buttons with Save/Cancel confirmation & 1-click Undo
+        const bulkUndoStack = { buff: null, debuff: null };
+        let pendingBulkAction = null;
+
+        const BULK_LABELS = {
+            'buff:dispel:1': '全部设为「可驱散」',
+            'buff:dispel:0': '全部设为「不可驱散」',
+            'buff:steal:1': '全部设为「可窃取」',
+            'buff:steal:0': '全部设为「不可窃取」',
+            'debuff:purify:1': '全部设为「可净化」',
+            'debuff:purify:0': '全部设为「不可净化」',
+            'debuff:dot:1': '全部标记为「伤害减益 (DoT)」',
+            'debuff:dot:0': '全部取消「伤害减益 (DoT)」',
+        };
+
         document.querySelectorAll('[data-bulk]').forEach(btn => {
             btn.addEventListener('click', () => {
-                const [kind, field, valStr] = btn.dataset.bulk.split(':');
+                const key = btn.dataset.bulk;
+                const [kind, field, valStr] = key.split(':');
                 const val = valStr === '1';
                 const rows = getFilteredMods(kind);
-                const map = kind === 'buff' ? state.buffs : state.debuffs;
+                if (!rows.length) {
+                    toast('当前筛选结果为空，无需批量修改');
+                    return;
+                }
                 const prop = kind === 'buff'
                     ? (field === 'dispel' ? 'dispellable' : 'stealable')
                     : (field === 'purify' ? 'purifiable' : 'is_dot');
-                const ids = [];
-                for (const x of rows) { map[x.id][prop] = val; ids.push(x.id); }
-                persistModsBulk(kind, ids);
+                const map = kind === 'buff' ? state.buffs : state.debuffs;
+                const changedCount = rows.filter(x => map[x.id][prop] !== val).length;
+                if (changedCount === 0) {
+                    toast(`当前 ${rows.length} 条记录已全部处于目标状态`);
+                    return;
+                }
+                pendingBulkAction = { kind, field, prop, val, rows, label: BULK_LABELS[key] || key };
+                document.getElementById('bulkConfirmTitle').textContent = `确认批量操作：${pendingBulkAction.label}`;
+                document.getElementById('bulkConfirmDesc').innerHTML =
+                    `将对当前筛选出的 <strong>${rows.length}</strong> 条 ${kind === 'buff' ? 'Buff' : 'Debuff'} 执行 <strong>${esc(pendingBulkAction.label)}</strong>（其中实际变更 <strong>${changedCount}</strong> 条）。<br><span style="color:var(--text-muted);font-size:12px;">点击「确认并保存」才会写入数据库，且保存后仍可点击「撤销上次批量」恢复。</span>`;
+                document.getElementById('bulkConfirmWarn').style.display = rows.length > 30 ? 'block' : 'none';
+                document.getElementById('bulkConfirmModal').classList.add('open');
+            });
+        });
+
+        function closeBulkModal() {
+            pendingBulkAction = null;
+            document.getElementById('bulkConfirmModal').classList.remove('open');
+        }
+        document.getElementById('btnBulkCancel').addEventListener('click', closeBulkModal);
+        document.getElementById('btnBulkCancelTop').addEventListener('click', closeBulkModal);
+        document.getElementById('bulkConfirmModal').addEventListener('click', (e) => {
+            if (e.target.id === 'bulkConfirmModal') closeBulkModal();
+        });
+        document.getElementById('btnBulkSave').addEventListener('click', () => {
+            if (!pendingBulkAction) return;
+            const { kind, prop, val, rows, label } = pendingBulkAction;
+            const map = kind === 'buff' ? state.buffs : state.debuffs;
+            const snapshot = {};
+            const ids = [];
+            for (const x of rows) {
+                snapshot[x.id] = { ...map[x.id] };
+                map[x.id][prop] = val;
+                ids.push(x.id);
+            }
+            bulkUndoStack[kind] = { snapshot, ids, label };
+            const undoBtn = document.getElementById(kind === 'buff' ? 'btnUndoBuffBulk' : 'btnUndoDebuffBulk');
+            if (undoBtn) undoBtn.style.display = 'inline-flex';
+            persistModsBulk(kind, ids);
+            renderModTable(kind);
+            closeBulkModal();
+            toast(`已保存批量修改：${label} (${ids.length} 条)`);
+        });
+
+        ['buff', 'debuff'].forEach(kind => {
+            const btn = document.getElementById(kind === 'buff' ? 'btnUndoBuffBulk' : 'btnUndoDebuffBulk');
+            btn.addEventListener('click', () => {
+                const snap = bulkUndoStack[kind];
+                if (!snap) return;
+                const map = kind === 'buff' ? state.buffs : state.debuffs;
+                for (const id of snap.ids) {
+                    if (snap.snapshot[id]) map[id] = { ...snap.snapshot[id] };
+                }
+                persistModsBulk(kind, snap.ids);
+                bulkUndoStack[kind] = null;
+                btn.style.display = 'none';
                 renderModTable(kind);
-                toast(`已批量更新 ${rows.length} 条记录`);
+                toast(`已撤销上次批量操作（恢复 ${snap.ids.length} 条）`);
             });
         });
 
@@ -1950,6 +2398,7 @@
                         default: s.default_type,
                         except_hits: exc,
                         hits: s.hits,
+                        ranges: ensureSpRanges(s),
                     };
                 }
                 if (Object.keys(spOut).length || (st.note && st.note.trim())) {
@@ -2217,8 +2666,8 @@
         }
 
         // Boot
-        populateTypeSelect('buffTypeFilter', SEED.buffs);
-        populateTypeSelect('debuffTypeFilter', SEED.debuffs);
+        populateSectionSelect('buff');
+        populateSectionSelect('debuff');
         renderBots();
         renderModTable('buff');
         renderModTable('debuff');

@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TFTF 战斗规则真理源工作台 (Damage Type / Dispel / Purify Truth Source)</title>
+    <style>
+        @font-face {
+            font-family: 'TecnicaBold';
+            src: url('./fonts/Tecnica_Bold_116.ttf') format('truetype'), url('./Tecnica_Bold_116.ttf') format('truetype');
+            font-display: swap;
+        }
+
+        :root {
+            --bg-main: #0B0E14;
+            --bg-header: linear-gradient(180deg, #131824 0%, rgba(11, 14, 20, 0.96) 100%);
+            --bg-card: #151A23;
+            --bg-card-2: #11161F;
+            --bg-card-hover: #1D2431;
+            --bg-darker: #080A0F;
+            --bg-inset: #0E131B;
+            --bg-btn: #1B2230;
+            --bg-btn-hover: #263044;
+            --bg-seg: #141A25;
+            --bg-chip-neutral: #1C2331;
+            --bg-thead: #10151F;
+            --bg-modal: #121824;
+            --bg-pre: #070A10;
+            --text-pre: #A5F3FC;
+            --border: #262F40;
+            --border-hi: #3B82F6;
+            --text-main: #F1F5F9;
+            --text-strong: #F8FAFC;
+            --text-soft: #CBD5E1;
+            --text-label: #E2E8F0;
+            --text-muted: #94A3B8;
+            --text-sub: #64748B;
+            --primary: #3B82F6;
+            --phys: #F97316;
+            --phys-text: #FDBA74;
+            --phys-strong: #FB923C;
+            --phys-bg: rgba(249, 115, 22, 0.14);
+            --phys-bd: rgba(249, 115, 22, 0.45);
+            --ener: #06B6D4;
+            --ener-text: #67E8F9;
+            --ener-strong: #22D3EE;
+            --ener-bg: rgba(6, 182, 212, 0.14);
+            --ener-bd: rgba(6, 182, 212, 0.45);
+            --green: #10B981;
+            --green-text: #6EE7B7;
+            --green-bg: rgba(16, 185, 129, 0.14);
+            --red: #EF4444;
+            --red-bg: rgba(239, 68, 68, 0.14);
+            --amber: #F59E0B;
+            --amber-text: #FCD34D;
+            --amber-bg: rgba(245, 158, 11, 0.14);
+            --purple: #A78BFA;
+            --purple-text: #DDD6FE;
+            --purple-bg: rgba(139, 92, 246, 0.16);
+            --switch-off: #273247;
+            --switch-off-bd: #384661;
+            --switch-knob: #94A3B8;
+            --tact-color: #3B82F6;
+            --braw-color: #A855F7;
+            --warr-color: #EF4444;
+            --scou-color: #22C55E;
+            --tech-color: #06B6D4;
+            --demo-color: #EAB308;
+        }
+
+        [data-theme="light"] {
+            --bg-main: #F1F5F9;
+            --bg-header: linear-gradient(180deg, #FFFFFF 0%, rgba(248, 250, 252, 0.96) 100%);
+            --bg-card: #FFFFFF;
+            --bg-card-2: #F8FAFC;
+            --bg-card-hover: #F1F5F9;
+            --bg-darker: #FFFFFF;
+            --bg-inset: #F1F5F9;
+            --bg-btn: #FFFFFF;
+            --bg-btn-hover: #E2E8F0;
+            --bg-seg: #E2E8F0;
+            --bg-chip-neutral: #E2E8F0;
+            --bg-thead: #F1F5F9;
+            --bg-modal: #FFFFFF;
+            --bg-pre: #0F172A;
+            --text-pre: #67E8F9;
+            --border: #CBD5E1;
+            --border-hi: #2563EB;
+            --text-main: #0F172A;
+            --text-strong: #0F172A;
+            --text-soft: #334155;
+            --text-label: #1E293B;
+            --text-muted: #475569;
+            --text-sub: #64748B;
+            --primary: #2563EB;
+            --phys: #EA580C;
+            --phys-text: #9A3412;
+            --phys-strong: #C2410C;
+            --phys-bg: rgba(249, 115, 22, 0.12);
+            --phys-bd: rgba(234, 88, 12, 0.45);
+            --ener: #0891B2;
+            --ener-text: #155E75;
+            --ener-strong: #0E7490;
+            --ener-bg: rgba(6, 182, 212, 0.12);
+            --ener-bd: rgba(8, 145, 178, 0.45);
+            --green: #059669;
+            --green-text: #065F46;
+            --green-bg: rgba(16, 185, 129, 0.13);
+            --red: #DC2626;
+            --red-bg: rgba(239, 68, 68, 0.11);
+            --amber: #D97706;
+            --amber-text: #92400E;
+            --amber-bg: rgba(245, 158, 11, 0.14);
+            --purple: #7C3AED;
+            --purple-text: #5B21B6;
+            --purple-bg: rgba(139, 92, 246, 0.13);
+            --switch-off: #CBD5E1;
+            --switch-off-bd: #94A3B8;
+            --switch-knob: #FFFFFF;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--bg-main);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+            line-height: 1.45;
+            padding-bottom: 90px;
+        }
+
+        header {
+            background: var(--bg-header);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-inner {
+            max-width: 1520px;
+            margin: 0 auto;
+            padding: 12px 24px 0 24px;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding-bottom: 12px;
+        }
+
+        .logo-group { display: flex; align-items: center; gap: 10px; }
+        .logo-title {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            background: linear-gradient(90deg, #60A5FA, #22D3EE, #A78BFA);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(59, 130, 246, 0.35);
+            background: rgba(59, 130, 246, 0.14);
+            color: var(--primary);
+            white-space: nowrap;
+        }
+        .save-pill {
+            font-size: 11px;
+            color: var(--green);
+            background: var(--green-bg);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+
+        .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+        .btn {
+            background: var(--bg-btn);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+        .btn:hover { background: var(--bg-btn-hover); border-color: var(--text-sub); }
+        .btn-primary {
+            background: linear-gradient(135deg, #2563EB, #0891B2);
+            border-color: rgba(96, 165, 250, 0.5);
+            color: #fff;
+        }
+        .btn-primary:hover { filter: brightness(1.1); }
+        .btn-danger { color: var(--red); border-color: rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.08); }
+        .btn-danger:hover { background: rgba(239, 68, 68, 0.18); }
+        .btn-sm { padding: 4px 9px; font-size: 12px; border-radius: 6px; }
+        .btn-phys { background: var(--phys-bg); border-color: var(--phys-bd); color: var(--phys-text); }
+        .btn-phys.active, .btn-phys:hover { background: var(--phys); color: #fff; border-color: var(--phys); }
+        .btn-ener { background: var(--ener-bg); border-color: var(--ener-bd); color: var(--ener-text); }
+        .btn-ener.active, .btn-ener:hover { background: var(--ener); color: #fff; border-color: var(--ener); }
+        .btn-green { background: var(--green-bg); border-color: rgba(16, 185, 129, 0.4); color: var(--green-text); }
+        .btn-green:hover { background: var(--green); color: #fff; }
+        .btn-purple { background: var(--purple-bg); border-color: rgba(167, 139, 250, 0.45); color: var(--purple-text); }
+        .btn-purple:hover { background: #7C3AED; color: #fff; }
+        .btn-amber { background: var(--amber-bg); border-color: rgba(245, 158, 11, 0.45); color: var(--amber-text); }
+        .btn-amber:hover { background: var(--amber); color: #fff; }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+        }
+        .tab-btn {
+            background: transparent;
+            border: none;
+            border-bottom: 2.5px solid transparent;
+            color: var(--text-muted);
+            padding: 9px 18px 10px 18px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+        .tab-btn:hover { color: var(--text-main); background: rgba(59, 130, 246, 0.05); }
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: rgba(59, 130, 246, 0.1);
+        }
+        .tab-count {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background: var(--bg-chip-neutral);
+            color: var(--text-soft);
+        }
+        .tab-btn.active .tab-count { background: rgba(59, 130, 246, 0.18); color: var(--primary); }
+
+        main {
+            max-width: 1520px;
+            margin: 0 auto;
+            padding: 18px 24px;
+        }
+
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        /* Toolbar & Info Banner */
+        .info-bar {
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.09), rgba(6, 182, 212, 0.05));
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 12.5px;
+            color: var(--text-soft);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .info-bar strong { color: var(--text-strong); }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+        }
+        .input, .select {
+            background: var(--bg-darker);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 6px 10px;
+            font-size: 12.5px;
+            outline: none;
+        }
+        .input:focus, .select:focus { border-color: var(--border-hi); }
+        .search-input { min-width: 220px; flex: 1; max-width: 340px; }
+        .check-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            cursor: pointer;
+            user-select: none;
+        }
+        .check-label input { accent-color: var(--primary); width: 14px; height: 14px; }
+        .toolbar-spacer { flex: 1; }
+        .result-count { font-size: 12px; color: var(--text-sub); }
+
+        /* Bot Card (Tab 1) */
+        .bot-list { display: flex; flex-direction: column; gap: 10px; }
+        .bot-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color 0.15s ease;
+        }
+        .bot-card.has-override { border-color: rgba(249, 115, 22, 0.45); }
+        .bot-card-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            cursor: pointer;
+            user-select: none;
+            background: var(--bg-card);
+            transition: background 0.12s ease;
+            flex-wrap: wrap;
+        }
+        .bot-card-head:hover { background: var(--bg-card-hover); }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+            background: var(--bg-inset);
+            flex-shrink: 0;
+        }
+        .avatar-fallback {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 16px;
+            background: var(--bg-chip-neutral);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+        .bot-ident { min-width: 170px; }
+        .bot-name { font-size: 14.5px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+        .bot-sub { font-size: 11.5px; color: var(--text-sub); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+        .class-dot { width: 8px; height: 8px; border-radius: 99px; display: inline-block; }
+        .tag {
+            font-size: 11px;
+            padding: 1px 7px;
+            border-radius: 5px;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            background: var(--bg-chip-neutral);
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+        .tag-phys { background: var(--phys-bg); border-color: var(--phys-bd); color: var(--phys-text); }
+        .tag-ener { background: var(--ener-bg); border-color: var(--ener-bd); color: var(--ener-text); }
+        .tag-mix { background: var(--purple-bg); border-color: rgba(167, 139, 250, 0.45); color: var(--purple-text); }
+        .tag-warn { background: var(--amber-bg); border-color: rgba(245, 158, 11, 0.45); color: var(--amber-text); }
+        .tag-src-kabam { color: var(--primary); border-color: rgba(59, 130, 246, 0.35); }
+        .tag-src-netflix { color: var(--red); border-color: rgba(239, 68, 68, 0.35); }
+        .tag-src-revival { color: var(--purple); border-color: rgba(139, 92, 246, 0.35); }
+        .tag-src-foc { color: var(--amber-text); border-color: rgba(245, 158, 11, 0.35); }
+
+        .bot-summary-tags { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: 1; }
+        .expand-chevron {
+            color: var(--text-sub);
+            font-size: 12px;
+            transition: transform 0.15s ease;
+            margin-left: auto;
+        }
+        .bot-card.open .expand-chevron { transform: rotate(90deg); color: var(--primary); }
+
+        .bot-body {
+            display: none;
+            border-top: 1px solid var(--border);
+            background: var(--bg-card-2);
+            padding: 14px;
+        }
+        .bot-card.open .bot-body { display: block; }
+
+        /* Basic Attack Control Row */
+        .basic-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding: 10px 12px;
+            background: var(--bg-inset);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            margin-bottom: 12px;
+        }
+        .switch-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 12.5px;
+            font-weight: 700;
+            user-select: none;
+        }
+        .switch {
+            position: relative;
+            width: 36px;
+            height: 20px;
+            background: var(--switch-off);
+            border-radius: 999px;
+            transition: background 0.15s ease;
+            border: 1px solid var(--switch-off-bd);
+            flex-shrink: 0;
+        }
+        .switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 14px;
+            height: 14px;
+            background: var(--switch-knob);
+            border-radius: 50%;
+            transition: all 0.15s ease;
+        }
+        .switch.on { background: rgba(59, 130, 246, 0.35); border-color: #3B82F6; }
+        .switch.on::after { left: 18px; background: #60A5FA; }
+        .switch.on-green { background: rgba(16, 185, 129, 0.32); border-color: #10B981; }
+        .switch.on-green::after { left: 18px; background: #34D399; }
+        .switch.on-purple { background: rgba(139, 92, 246, 0.35); border-color: #A78BFA; }
+        .switch.on-purple::after { left: 18px; background: #C4B5FD; }
+        .switch.on-amber { background: rgba(245, 158, 11, 0.32); border-color: #F59E0B; }
+        .switch.on-amber::after { left: 18px; background: #FCD34D; }
+        .switch.on-phys { background: rgba(249, 115, 22, 0.35); border-color: var(--phys); }
+        .switch.on-phys::after { left: 18px; background: #FB923C; }
+
+        .seg-pair { display: inline-flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
+        .seg-btn {
+            background: var(--bg-seg);
+            color: var(--text-muted);
+            border: none;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.12s ease;
+        }
+        .seg-btn + .seg-btn { border-left: 1px solid var(--border); }
+        .seg-btn.sel-phys { background: var(--phys); color: #fff; }
+        .seg-btn.sel-ener { background: var(--ener); color: #fff; }
+
+        .basic-field { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--text-muted); }
+
+        /* SP Block */
+        .sp-grid { display: flex; flex-direction: column; gap: 10px; }
+        .sp-box {
+            background: var(--bg-inset);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 10px 12px;
+        }
+        .sp-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+        .sp-badge {
+            font-size: 12px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: var(--bg-chip-neutral);
+            color: var(--text-strong);
+            min-width: 44px;
+            text-align: center;
+        }
+        .sp-title { font-size: 13px; font-weight: 700; }
+        .sp-move { font-size: 11px; color: var(--text-sub); font-family: ui-monospace, Consolas, monospace; }
+        .sp-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+        .except-wrap { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-muted); }
+        .except-input { width: 92px; padding: 3px 7px; font-size: 12px; text-align: center; font-family: ui-monospace, Consolas, monospace; }
+
+        .hit-strip { display: flex; align-items: stretch; gap: 6px; flex-wrap: wrap; }
+        .hit-chip {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 68px;
+            padding: 5px 8px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: transform 0.08s ease, filter 0.12s ease;
+            user-select: none;
+        }
+        .hit-chip:hover { transform: translateY(-1px); filter: brightness(1.1); }
+        .hit-chip.is-phys { background: var(--phys-bg); border-color: var(--phys-bd); }
+        .hit-chip.is-ener { background: var(--ener-bg); border-color: var(--ener-bd); }
+        .hit-num { font-size: 10.5px; color: var(--text-muted); font-family: ui-monospace, Consolas, monospace; }
+        .hit-val { font-size: 12.5px; font-weight: 800; }
+        .hit-chip.is-phys .hit-val { color: var(--phys-strong); }
+        .hit-chip.is-ener .hit-val { color: var(--ener-strong); }
+        .hit-meta { font-size: 9.5px; color: var(--text-sub); max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .sp-expr { margin-top: 7px; font-size: 11.5px; color: var(--text-muted); }
+        .sp-expr strong { color: var(--text-label); }
+
+        .bot-note-row { margin-top: 10px; display: flex; align-items: center; gap: 8px; }
+        .bot-note-input { flex: 1; }
+
+        /* Category Summary Matrix (Tabs 2 & 3) */
+        .matrix-wrap {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+        }
+        .matrix-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .matrix-title { font-size: 13px; font-weight: 700; color: var(--text-label); }
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 8px;
+        }
+        .matrix-card {
+            background: var(--bg-inset);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            transition: border-color 0.12s ease;
+        }
+        .matrix-card:hover { border-color: #475569; }
+        .matrix-card.selected { border-color: var(--primary); background: rgba(59, 130, 246, 0.08); }
+        .matrix-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+        .matrix-card-name { font-size: 12.5px; font-weight: 700; }
+        .matrix-card-code { font-size: 10.5px; color: var(--text-sub); font-family: ui-monospace, Consolas, monospace; }
+        .matrix-card-stats { font-size: 11px; color: var(--text-muted); display: flex; gap: 8px; flex-wrap: wrap; }
+
+        /* Table (Tabs 2 & 3) */
+        .table-wrap {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+        table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+        thead { background: var(--bg-thead); border-bottom: 1px solid var(--border); position: sticky; top: 0; }
+        th {
+            text-align: left;
+            padding: 9px 10px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+        td {
+            padding: 8px 10px;
+            border-bottom: 1px solid rgba(38, 47, 64, 0.65);
+            vertical-align: middle;
+        }
+        tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+        tbody tr.is-internal { opacity: 0.58; }
+        tbody tr.is-edited { background: rgba(59, 130, 246, 0.06); }
+        .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11.8px; color: var(--text-soft); }
+        .note-cell-input { width: 100%; min-width: 140px; padding: 4px 7px; font-size: 12px; }
+        .cell-center { text-align: center; }
+
+        /* Modal & Toast */
+        .modal-bg {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            z-index: 300;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-bg.open { display: flex; }
+        .modal {
+            background: var(--bg-modal);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            width: min(920px, 100%);
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        .modal-body { padding: 14px 16px; overflow: auto; flex: 1; }
+        .json-pre {
+            background: var(--bg-pre);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            font-family: ui-monospace, Consolas, monospace;
+            font-size: 12px;
+            color: var(--text-pre);
+            white-space: pre;
+            overflow: auto;
+            max-height: 62vh;
+        }
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--bg-modal);
+            color: var(--text-strong);
+            border: 1px solid var(--primary);
+            padding: 9px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.2s ease;
+            z-index: 400;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        @media (max-width: 720px) {
+            .header-inner { padding: 10px 14px 0 14px; }
+            main { padding: 12px 14px; }
+            .sp-controls { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="header-top">
+                <div class="logo-group">
+                    <span class="logo-title">TFTF 战斗规则真理源工作台</span>
+                    <span class="badge">Truth Source v1.1</span>
+                    <span class="save-pill" id="modeBadge">检测后端…</span>
+                    <span class="save-pill" id="saveStatus">准备就绪</span>
+                </div>
+                <div class="header-actions">
+                    <input type="file" id="importFile" accept=".json" style="display:none">
+                    <button class="btn" id="btnTheme" title="切换白天 / 夜间模式">☀️ 白天模式</button>
+                    <button class="btn" id="btnCloud" title="SQLite <-> Upstash 双向同步 / 云端 Token 设置">☁️ 云端同步</button>
+                    <button class="btn" id="btnImport" title="导入之前导出的 JSON 继续编辑">导入 JSON</button>
+                    <button class="btn" id="btnPreview">预览 JSON</button>
+                    <button class="btn" id="btnCopy">复制 JSON</button>
+                    <button class="btn btn-primary" id="btnExport">导出真理源 JSON</button>
+                    <button class="btn btn-danger" id="btnReset">重置默认</button>
+                </div>
+            </div>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="damage">
+                    ⚔️ 物理 / 能量攻击
+                    <span class="tab-count" id="tabCountDamage">0</span>
+                </button>
+                <button class="tab-btn" data-tab="buffs">
+                    🛡️ Buff 可驱散 / 可窃取
+                    <span class="tab-count" id="tabCountBuffs">0</span>
+                </button>
+                <button class="tab-btn" data-tab="debuffs">
+                    ☣️ Debuff 可净化
+                    <span class="tab-count" id="tabCountDebuffs">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- TAB 1: Physical / Energy Attack -->
+        <section class="tab-panel active" id="panel-damage">
+            <div class="info-bar">
+                <div>
+                    <strong>默认规则：</strong>基础近战 = <span style="color:var(--phys-strong)">物理</span>、基础远程 = <span style="color:var(--ener-strong)">能量</span>（仅打开「覆盖基础攻击」开关的角色会写入例外）；
+                    SP1/SP2 段数与判定类型直读 <code>moves.assetbundle</code>（<code>HitMoveEvent</code>=物理、<code>Projectile</code>=能量），SP3 击数来自 <code>all_sp3_parsed.json</code>。
+                    可用 <strong>「默认全物理/全能量 + 除了第 X 击」</strong> 或直接点击每击胶囊调整。
+                </div>
+                <div id="damageStats" class="badge">加载中…</div>
+            </div>
+
+            <div class="toolbar">
+                <input type="text" class="input search-input" id="botSearch" placeholder="搜索角色中文名 / 英文名 / bot_id…">
+                <select class="select" id="botSource">
+                    <option value="">全部来源</option>
+                    <option value="Kabam">Kabam (官方)</option>
+                    <option value="Netflix">Netflix (独占)</option>
+                    <option value="Fall of Cybertron">FoC</option>
+                    <option value="Revival">Revival (原创)</option>
+                </select>
+                <select class="select" id="botClass">
+                    <option value="">全部职阶</option>
+                    <option value="warrior">斗士 Warrior</option>
+                    <option value="brawler">猛将 Brawler</option>
+                    <option value="tactician">战略 Tactician</option>
+                    <option value="scout">侦察 Scout</option>
+                    <option value="tech">科技 Tech</option>
+                    <option value="demolition">爆破 Demolition</option>
+                </select>
+                <label class="check-label"><input type="checkbox" id="botOnlyOverride"> 仅看已修改/有例外</label>
+                <label class="check-label"><input type="checkbox" id="botOnlyMissingSp3"> 仅看缺 SP3 段数</label>
+                <div class="toolbar-spacer"></div>
+                <button class="btn btn-sm" id="btnExpandAll">全部展开</button>
+                <button class="btn btn-sm" id="btnCollapseAll">全部收起</button>
+                <span class="result-count" id="botCountLabel"></span>
+            </div>
+
+            <div class="bot-list" id="botList"></div>
+        </section>
+
+        <!-- TAB 2: Buffs Dispel / Steal -->
+        <section class="tab-panel" id="panel-buffs">
+            <div class="info-bar">
+                <div>
+                    数据提取自技能工厂 <code>stat_modifiers.json</code> + <code>stat_mod_appears.json</code>。
+                    可先在下方<strong>类别总览矩阵</strong>快速筛选或一键整类设定，再逐条微调例外。
+                </div>
+                <div id="buffStats" class="badge">加载中…</div>
+            </div>
+
+            <div class="matrix-wrap">
+                <div class="matrix-head" id="buffMatrixToggle">
+                    <span class="matrix-title">📊 按 Buff 类别总览（点击卡片筛选该类别）</span>
+                    <span class="badge" id="buffMatrixHint">点击收起/展开</span>
+                </div>
+                <div class="matrix-grid" id="buffMatrixGrid"></div>
+            </div>
+
+            <div class="toolbar">
+                <input type="text" class="input search-input" id="buffSearch" placeholder="搜索 ID / 归属角色 / 呼出词…">
+                <select class="select" id="buffTypeFilter"><option value="">全部类别</option></select>
+                <select class="select" id="buffStateFilter">
+                    <option value="">全部状态</option>
+                    <option value="dispellable">可驱散</option>
+                    <option value="undispellable">不可驱散</option>
+                    <option value="stealable">可窃取</option>
+                    <option value="unstealable">不可窃取</option>
+                    <option value="permanent">永久 (d&lt;0)</option>
+                </select>
+                <label class="check-label"><input type="checkbox" id="buffHideInternal" checked> 隐藏内部/辅助项</label>
+                <div class="toolbar-spacer"></div>
+                <button class="btn btn-sm btn-green" data-bulk="buff:dispel:1">当前全可驱散</button>
+                <button class="btn btn-sm" data-bulk="buff:dispel:0">全不可驱散</button>
+                <button class="btn btn-sm btn-purple" data-bulk="buff:steal:1">全可窃取</button>
+                <button class="btn btn-sm" data-bulk="buff:steal:0">全不可窃取</button>
+                <span class="result-count" id="buffCountLabel"></span>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Modifier ID</th>
+                            <th>归属角色</th>
+                            <th>类别</th>
+                            <th>名称 / 呼出</th>
+                            <th>数值 / 持续 / 叠层</th>
+                            <th class="cell-center">可驱散</th>
+                            <th class="cell-center">可窃取</th>
+                            <th>备注</th>
+                        </tr>
+                    </thead>
+                    <tbody id="buffTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- TAB 3: Debuffs Purify -->
+        <section class="tab-panel" id="panel-debuffs">
+            <div class="info-bar">
+                <div>
+                    数据提取自技能工厂 <code>stat_modifiers.json</code> 中所有 <code>mt = "debuff"</code> 条目。
+                    勾选 <strong>「可净化」</strong> 与 <strong>「伤害减益 (DoT)」</strong>（用于野牛狂暴免伤、钢锁净化等判定）。
+                </div>
+                <div id="debuffStats" class="badge">加载中…</div>
+            </div>
+
+            <div class="matrix-wrap">
+                <div class="matrix-head" id="debuffMatrixToggle">
+                    <span class="matrix-title">📊 按 Debuff 类别总览（点击卡片筛选该类别）</span>
+                    <span class="badge" id="debuffMatrixHint">点击收起/展开</span>
+                </div>
+                <div class="matrix-grid" id="debuffMatrixGrid"></div>
+            </div>
+
+            <div class="toolbar">
+                <input type="text" class="input search-input" id="debuffSearch" placeholder="搜索 ID / 归属角色 / 呼出词…">
+                <select class="select" id="debuffTypeFilter"><option value="">全部类别</option></select>
+                <select class="select" id="debuffStateFilter">
+                    <option value="">全部状态</option>
+                    <option value="purifiable">可净化</option>
+                    <option value="unpurifiable">不可净化</option>
+                    <option value="dot">伤害减益 (DoT)</option>
+                    <option value="nondot">非 DoT</option>
+                    <option value="permanent">永久 (d&lt;0)</option>
+                </select>
+                <label class="check-label"><input type="checkbox" id="debuffHideInternal" checked> 隐藏内部/辅助项</label>
+                <div class="toolbar-spacer"></div>
+                <button class="btn btn-sm btn-green" data-bulk="debuff:purify:1">当前全可净化</button>
+                <button class="btn btn-sm" data-bulk="debuff:purify:0">全不可净化</button>
+                <button class="btn btn-sm btn-amber" data-bulk="debuff:dot:1">全标为 DoT</button>
+                <button class="btn btn-sm" data-bulk="debuff:dot:0">取消 DoT</button>
+                <span class="result-count" id="debuffCountLabel"></span>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Modifier ID</th>
+                            <th>归属角色</th>
+                            <th>类别</th>
+                            <th>名称 / 呼出</th>
+                            <th>数值 / 持续 / 叠层</th>
+                            <th class="cell-center">可净化</th>
+                            <th class="cell-center">伤害减益(DoT)</th>
+                            <th>备注</th>
+                        </tr>
+                    </thead>
+                    <tbody id="debuffTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- JSON Preview Modal -->
+    <div class="modal-bg" id="previewModal">
+        <div class="modal">
+            <div class="modal-head">
+                <strong>导出 JSON 预览（tftf_combat_truth_source.json）</strong>
+                <div style="display:flex;gap:8px;">
+                    <button class="btn btn-sm btn-primary" id="btnModalCopy">复制全部</button>
+                    <button class="btn btn-sm" id="btnModalClose">关闭</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <pre class="json-pre" id="jsonPreviewPre"></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cloud / Sync Modal -->
+    <div class="modal-bg" id="cloudModal">
+        <div class="modal" style="width:min(580px,100%);">
+            <div class="modal-head">
+                <strong>☁️ 数据库 / Upstash 云端同步</strong>
+                <button class="btn btn-sm" id="btnCloudClose">关闭</button>
+            </div>
+            <div class="modal-body" style="display:flex;flex-direction:column;gap:12px;">
+                <div style="font-size:12.5px;color:var(--text-soft);background:var(--bg-inset);border:1px solid var(--border);border-radius:8px;padding:10px 12px;" id="cloudModeInfo">
+                    当前模式：检测中…
+                </div>
+                <div id="sqliteSyncBox" style="display:none;gap:8px;flex-wrap:wrap;">
+                    <button class="btn btn-primary" id="btnPushUpstash">⬆️ 推送本地 DB → Upstash</button>
+                    <button class="btn" id="btnPullUpstash">⬇️ 从 Upstash 拉取 → 本地 DB</button>
+                </div>
+                <div style="border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:8px;">
+                    <div style="font-size:12px;color:var(--text-muted);font-weight:700;">GitHub Pages 直连 Upstash 配置（仅保存在当前浏览器 localStorage，不写入代码）</div>
+                    <input type="text" class="input" id="cfgUpstashUrl" placeholder="Upstash REST URL (默认 https://deciding-bulldog-136761.upstash.io)">
+                    <input type="password" class="input" id="cfgUpstashRead" placeholder="只读 Token（用于拉取）">
+                    <input type="password" class="input" id="cfgUpstashWrite" placeholder="读写 Token（用于增量 HSET 写入）">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button class="btn btn-sm btn-green" id="btnSaveUpstashCfg">保存配置并重连</button>
+                        <button class="btn btn-sm" id="btnClearUpstashCfg">清除浏览器 Token</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="./data/truth_source_seed.js"></script>
+    <script>
+    (() => {
+        const STORAGE_KEY = 'tftf_combat_truth_source_v1';
+        const THEME_KEY = 'tftf_truth_theme_v1';
+
+        function applyTheme(theme) {
+            const t = theme === 'light' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', t);
+            const btn = document.getElementById('btnTheme');
+            if (btn) btn.textContent = t === 'light' ? '🌙 夜间模式' : '☀️ 白天模式';
+            try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+        }
+
+        const savedTheme = (() => {
+            try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; }
+        })();
+        const initTheme = savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        applyTheme(initTheme);
+        document.getElementById('btnTheme').addEventListener('click', () => {
+            const cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+            applyTheme(cur === 'light' ? 'dark' : 'light');
+        });
+        const CLOUD_CFG_KEY = 'tftf_truth_upstash_cfg_v1';
+        const DEFAULT_UPSTASH_URL = 'https://deciding-bulldog-136761.upstash.io';
+        const DEFAULT_UPSTASH_READ = 'ggAAAAAAAhY5AAIgcDG7a511dMnvUap5JjML7kdCMH0hQAG95-3BtwD6YEaFeQ';
+        const HASH_DAMAGE = 'tftf:truth:damage';
+        const HASH_BUFFS = 'tftf:truth:buffs';
+        const HASH_DEBUFFS = 'tftf:truth:debuffs';
+        const LOCAL_API_BASE = (location.protocol === 'http:' || location.protocol === 'https:') && (location.hostname === '127.0.0.1' || location.hostname === 'localhost')
+            ? ''
+            : 'http://127.0.0.1:8788';
+
+        // backendMode: 'sqlite' | 'upstash' | 'offline'
+        let backendMode = 'offline';
+        let backendInfo = '';
+        let savePending = 0;
+
+        const SEED = window.TFTF_TRUTH_SEED;
+        if (!SEED) {
+            document.body.innerHTML = '<div style="padding:40px;color:#FCA5A5;font-size:16px;">未加载到 ./data/truth_source_seed.js，请确认文件存在。</div>';
+            return;
+        }
+
+        const CLASS_COLORS = {
+            warrior: '#EF4444',
+            brawler: '#A855F7',
+            tactician: '#3B82F6',
+            scout: '#22C55E',
+            tech: '#06B6D4',
+            demolition: '#EAB308',
+        };
+        const CLASS_LABELS = {
+            warrior: '斗士',
+            brawler: '猛将',
+            tactician: '战略',
+            scout: '侦察',
+            tech: '科技',
+            demolition: '爆破',
+        };
+
+        // ------------------------------------------------------------------
+        // State Initialization & Persistence
+        // ------------------------------------------------------------------
+        const BASIC_MELEE_KEYS = ['L1', 'L2', 'L3', 'L4', 'M1', 'M2'];
+        const BASIC_RANGED_KEYS = ['R1', 'R2', 'R3'];
+        const BASIC_ALL_KEYS = ['L1', 'L2', 'L3', 'L4', 'M1', 'M2', 'R1', 'R2', 'R3', 'H'];
+
+        function makeDefaultBasicHits(melee = 'physical', ranged = 'energy', heavy = 'physical') {
+            const h = {};
+            for (const k of BASIC_MELEE_KEYS) h[k] = melee;
+            for (const k of BASIC_RANGED_KEYS) h[k] = ranged;
+            h.H = heavy;
+            return h;
+        }
+
+        function summarizeBasicGroup(hits, keys, defaultVal) {
+            const vals = keys.map(k => hits[k] || defaultVal);
+            const allSame = vals.every(v => v === vals[0]);
+            if (allSame && vals[0] === defaultVal) return { state: 'default', val: defaultVal, text: '' };
+            if (allSame) return { state: 'all', val: vals[0], text: vals[0] === 'energy' ? '全能' : '全物' };
+            const exc = keys.filter(k => (hits[k] || defaultVal) !== defaultVal);
+            return { state: 'mixed', val: 'mixed', text: exc.join(',') + (defaultVal === 'physical' ? '能' : '物') };
+        }
+
+        function buildInitialState() {
+            const bots = {};
+            for (const b of SEED.bots) {
+                const bd = b.basic_default || {};
+                const hasBasicOverride = Boolean(bd.melee || bd.ranged);
+                const melee = bd.melee || 'physical';
+                const ranged = bd.ranged || 'energy';
+                bots[b.bot_id] = {
+                    basic_override: hasBasicOverride,
+                    basic_melee: melee,
+                    basic_ranged: ranged,
+                    basic_hits: makeDefaultBasicHits(melee, ranged, 'physical'),
+                    note: '',
+                    sp1: buildDefaultSpState(b.sp1, 'sp1'),
+                    sp2: buildDefaultSpState(b.sp2, 'sp2'),
+                    sp3: buildDefaultSpState(b.sp3, 'sp3'),
+                };
+            }
+            const buffs = {};
+            for (const x of SEED.buffs) {
+                buffs[x.id] = {
+                    dispellable: Boolean(x.dispellable_default),
+                    stealable: Boolean(x.stealable_default),
+                    note: '',
+                };
+            }
+            const debuffs = {};
+            for (const x of SEED.debuffs) {
+                debuffs[x.id] = {
+                    purifiable: Boolean(x.purifiable_default),
+                    is_dot: Boolean(x.is_dot_default),
+                    note: '',
+                };
+            }
+            return { version: 1, bots, buffs, debuffs };
+        }
+
+        function buildDefaultSpState(spMeta, key) {
+            const count = Number(spMeta.count || 0);
+            const hits = [];
+            if (key === 'sp3') {
+                for (let i = 0; i < count; i++) hits.push('physical');
+            } else {
+                const metaHits = spMeta.hits || [];
+                for (let i = 0; i < count; i++) {
+                    const mk = metaHits[i] ? metaHits[i].kind : 'melee';
+                    hits.push(mk === 'ranged' ? 'energy' : 'physical');
+                }
+            }
+            const base = computeBaseAndExceptions(hits);
+            return {
+                count,
+                default_type: base.defaultType,
+                hits,
+            };
+        }
+
+        function computeBaseAndExceptions(hits) {
+            if (!hits.length) return { defaultType: 'physical', exceptions: [] };
+            let phys = 0, ener = 0;
+            for (const h of hits) (h === 'energy' ? ener++ : phys++);
+            const defaultType = ener > phys ? 'energy' : 'physical';
+            const exceptions = [];
+            hits.forEach((h, i) => {
+                if (h !== defaultType) exceptions.push(i + 1);
+            });
+            return { defaultType, exceptions };
+        }
+
+        function mergeSavedState(saved) {
+            const base = buildInitialState();
+            if (!saved || typeof saved !== 'object') return base;
+            if (saved.bots) {
+                for (const [bid, sv] of Object.entries(saved.bots)) {
+                    if (!base.bots[bid]) continue;
+                    const dst = base.bots[bid];
+                    if (typeof sv.basic_override === 'boolean') dst.basic_override = sv.basic_override;
+                    if (sv.basic_melee === 'physical' || sv.basic_melee === 'energy') dst.basic_melee = sv.basic_melee;
+                    if (sv.basic_ranged === 'physical' || sv.basic_ranged === 'energy') dst.basic_ranged = sv.basic_ranged;
+                    dst.basic_hits = makeDefaultBasicHits(dst.basic_melee, dst.basic_ranged, 'physical');
+                    if (sv.basic_hits && typeof sv.basic_hits === 'object') {
+                        for (const k of BASIC_ALL_KEYS) {
+                            if (sv.basic_hits[k] === 'physical' || sv.basic_hits[k] === 'energy') {
+                                dst.basic_hits[k] = sv.basic_hits[k];
+                            }
+                        }
+                    }
+                    if (typeof sv.note === 'string') dst.note = sv.note;
+                    for (const spk of ['sp1', 'sp2', 'sp3']) {
+                        if (sv[spk] && Array.isArray(sv[spk].hits)) {
+                            dst[spk].count = sv[spk].hits.length;
+                            dst[spk].hits = sv[spk].hits.map(x => x === 'energy' ? 'energy' : 'physical');
+                            dst[spk].default_type = sv[spk].default_type === 'energy' ? 'energy' : 'physical';
+                        }
+                    }
+                }
+            }
+            if (saved.buffs) {
+                for (const [id, sv] of Object.entries(saved.buffs)) {
+                    if (!base.buffs[id]) continue;
+                    if (typeof sv.dispellable === 'boolean') base.buffs[id].dispellable = sv.dispellable;
+                    if (typeof sv.stealable === 'boolean') base.buffs[id].stealable = sv.stealable;
+                    if (typeof sv.note === 'string') base.buffs[id].note = sv.note;
+                }
+            }
+            if (saved.debuffs) {
+                for (const [id, sv] of Object.entries(saved.debuffs)) {
+                    if (!base.debuffs[id]) continue;
+                    if (typeof sv.purifiable === 'boolean') base.debuffs[id].purifiable = sv.purifiable;
+                    if (typeof sv.is_dot === 'boolean') base.debuffs[id].is_dot = sv.is_dot;
+                    if (typeof sv.note === 'string') base.debuffs[id].note = sv.note;
+                }
+            }
+            return base;
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) return mergeSavedState(JSON.parse(raw));
+            } catch (e) { console.warn('loadState failed:', e); }
+            return buildInitialState();
+        }
+
+        let state = loadState();
+        const expandedBots = new Set();
+
+        function getCloudCfg() {
+            try {
+                const raw = localStorage.getItem(CLOUD_CFG_KEY);
+                const c = raw ? JSON.parse(raw) : {};
+                return {
+                    url: (c.url || DEFAULT_UPSTASH_URL).replace(/\/+$/, ''),
+                    readToken: c.readToken || DEFAULT_UPSTASH_READ,
+                    writeToken: c.writeToken || '',
+                };
+            } catch (e) {
+                return { url: DEFAULT_UPSTASH_URL, readToken: DEFAULT_UPSTASH_READ, writeToken: '' };
+            }
+        }
+
+        function setSaveStatus(text, isErr = false, isBusy = false) {
+            const el = document.getElementById('saveStatus');
+            el.textContent = text;
+            el.style.color = isErr ? 'var(--red)' : (isBusy ? 'var(--amber-text)' : 'var(--green-text)');
+            el.style.borderColor = isErr ? 'rgba(239,68,68,0.45)' : (isBusy ? 'rgba(245,158,11,0.45)' : 'rgba(16,185,129,0.35)');
+            el.style.background = isErr ? 'rgba(239,68,68,0.14)' : (isBusy ? 'rgba(245,158,11,0.14)' : 'var(--green-bg)');
+        }
+
+        function updateModeBadge() {
+            const el = document.getElementById('modeBadge');
+            const infoEl = document.getElementById('cloudModeInfo');
+            const box = document.getElementById('sqliteSyncBox');
+            if (backendMode === 'sqlite') {
+                el.textContent = '🗄️ SQLite 本地直连';
+                el.style.color = 'var(--green-text)';
+                el.style.borderColor = 'rgba(16,185,129,0.45)';
+                el.style.background = 'rgba(16,185,129,0.14)';
+                infoEl.innerHTML = `当前模式：<strong>SQLite 本地直连（实时增量落盘）</strong><br><span style="color:var(--text-muted)">${esc(backendInfo)}</span>`;
+                box.style.display = 'flex';
+            } else if (backendMode === 'upstash') {
+                const hasW = Boolean(getCloudCfg().writeToken);
+                el.textContent = hasW ? '☁️ Upstash 云端实时' : '☁️ Upstash 只读';
+                el.style.color = hasW ? 'var(--primary)' : 'var(--amber-text)';
+                el.style.borderColor = hasW ? 'rgba(59,130,246,0.45)' : 'rgba(245,158,11,0.45)';
+                el.style.background = hasW ? 'rgba(59,130,246,0.14)' : 'rgba(245,158,11,0.14)';
+                infoEl.innerHTML = `当前模式：<strong>Upstash 云端 Hash 直连 (${hasW ? '可增量写入' : '只读预览'})</strong><br><span style="color:var(--text-muted)">Keys: ${HASH_DAMAGE}, ${HASH_BUFFS}, ${HASH_DEBUFFS}</span>`;
+                box.style.display = 'none';
+            } else {
+                el.textContent = '💾 离线 localStorage';
+                el.style.color = 'var(--amber-text)';
+                el.style.borderColor = 'rgba(245,158,11,0.4)';
+                el.style.background = 'rgba(245,158,11,0.12)';
+                infoEl.innerHTML = `当前模式：<strong>纯离线浏览器存储</strong><br><span style="color:var(--text-muted)">未检测到本地 SQLite 服务 (127.0.0.1:8788)，可在下方填写 Upstash Token 直连云端。</span>`;
+                box.style.display = 'none';
+            }
+        }
+
+        async function upstashCmd(args, useWrite = false) {
+            const cfg = getCloudCfg();
+            const tok = useWrite ? cfg.writeToken : (cfg.readToken || cfg.writeToken);
+            if (!tok) throw new Error(useWrite ? '未配置 Upstash 读写 Token' : '未配置 Upstash Token');
+            const res = await fetch(cfg.url, {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${tok}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify(args),
+                cache: 'no-store',
+            });
+            if (!res.ok) throw new Error(`Upstash HTTP ${res.status}`);
+            return res.json();
+        }
+
+        function parseHashResult(res) {
+            const arr = (res && res.result) || [];
+            const out = {};
+            if (Array.isArray(arr)) {
+                for (let i = 0; i < arr.length - 1; i += 2) {
+                    try { out[arr[i]] = typeof arr[i + 1] === 'string' ? JSON.parse(arr[i + 1]) : arr[i + 1]; } catch (e) {}
+                }
+            }
+            return out;
+        }
+
+        function saveStateLocal() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        }
+
+        function saveState() {
+            saveStateLocal();
+            if (backendMode === 'offline') {
+                setSaveStatus('已存浏览器 ' + new Date().toLocaleTimeString('zh-CN', { hour12: false }));
+            }
+        }
+
+        async function trackPersist(promiseFn, label) {
+            saveStateLocal();
+            if (backendMode === 'offline') {
+                setSaveStatus('已存浏览器 ' + new Date().toLocaleTimeString('zh-CN', { hour12: false }));
+                return;
+            }
+            if (backendMode === 'upstash' && !getCloudCfg().writeToken) {
+                setSaveStatus('只读模式（已暂存浏览器）', false, true);
+                return;
+            }
+            savePending++;
+            setSaveStatus(`保存中 (${savePending})…`, false, true);
+            try {
+                await promiseFn();
+                savePending = Math.max(0, savePending - 1);
+                if (savePending === 0) {
+                    const dest = backendMode === 'sqlite' ? 'DB' : '云端';
+                    setSaveStatus(`已存入${dest} ${new Date().toLocaleTimeString('zh-CN', { hour12: false })}`);
+                }
+            } catch (err) {
+                savePending = Math.max(0, savePending - 1);
+                setSaveStatus(`保存失败: ${label}`, true, false);
+                toast(`保存失败 (${label}): ${err.message}`);
+            }
+        }
+
+        function persistBot(bid) {
+            const b = SEED.bots.find(x => x.bot_id === bid);
+            const payload = { ...state.bots[bid], name_zh: b ? b.name_zh : '' };
+            trackPersist(async () => {
+                if (backendMode === 'sqlite') {
+                    const res = await fetch(`${LOCAL_API_BASE}/api/truth/bot/${encodeURIComponent(bid)}`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload),
+                    });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                } else if (backendMode === 'upstash') {
+                    await upstashCmd(['HSET', HASH_DAMAGE, bid, JSON.stringify(payload)], true);
+                }
+            }, bid);
+        }
+
+        function persistBuff(id) {
+            const payload = state.buffs[id];
+            trackPersist(async () => {
+                if (backendMode === 'sqlite') {
+                    const res = await fetch(`${LOCAL_API_BASE}/api/truth/buff/${encodeURIComponent(id)}`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload),
+                    });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                } else if (backendMode === 'upstash') {
+                    await upstashCmd(['HSET', HASH_BUFFS, id, JSON.stringify(payload)], true);
+                }
+            }, id);
+        }
+
+        function persistDebuff(id) {
+            const payload = state.debuffs[id];
+            trackPersist(async () => {
+                if (backendMode === 'sqlite') {
+                    const res = await fetch(`${LOCAL_API_BASE}/api/truth/debuff/${encodeURIComponent(id)}`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload),
+                    });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                } else if (backendMode === 'upstash') {
+                    await upstashCmd(['HSET', HASH_DEBUFFS, id, JSON.stringify(payload)], true);
+                }
+            }, id);
+        }
+
+        function persistModsBulk(kind, ids) {
+            if (!ids.length) return;
+            const isBuff = kind === 'buff';
+            const map = isBuff ? state.buffs : state.debuffs;
+            const items = {};
+            for (const id of ids) items[id] = map[id];
+            trackPersist(async () => {
+                if (backendMode === 'sqlite') {
+                    const res = await fetch(`${LOCAL_API_BASE}/api/truth/${isBuff ? 'buffs' : 'debuffs'}/bulk`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ items }),
+                    });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                } else if (backendMode === 'upstash') {
+                    const hk = isBuff ? HASH_BUFFS : HASH_DEBUFFS;
+                    const cmd = ['HSET', hk];
+                    for (const [k, v] of Object.entries(items)) { cmd.push(k, JSON.stringify(v)); }
+                    await upstashCmd(cmd, true);
+                }
+            }, `${kind}_bulk(${ids.length})`);
+        }
+
+        function toast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toast._t);
+            toast._t = setTimeout(() => el.classList.remove('show'), 2200);
+        }
+
+        // ------------------------------------------------------------------
+        // Expression Helpers ("除了第 2, 4 击")
+        // ------------------------------------------------------------------
+        function formatExceptionExpr(hits, defaultType) {
+            const exc = [];
+            hits.forEach((h, i) => { if (h !== defaultType) exc.push(i + 1); });
+            if (!exc.length) return '';
+            // compress consecutive ranges e.g. 2,3,4 -> 2-4
+            const parts = [];
+            let s = exc[0], p = exc[0];
+            for (let i = 1; i < exc.length; i++) {
+                if (exc[i] === p + 1) { p = exc[i]; continue; }
+                parts.push(s === p ? `${s}` : (p === s + 1 ? `${s},${p}` : `${s}-${p}`));
+                s = p = exc[i];
+            }
+            parts.push(s === p ? `${s}` : (p === s + 1 ? `${s},${p}` : `${s}-${p}`));
+            return parts.join(',');
+        }
+
+        function parseExceptionExpr(expr, count) {
+            const out = new Set();
+            const txt = String(expr || '').trim().replace(/，/g, ',').replace(/、/g, ',').replace(/[~～—]/g, '-');
+            if (!txt) return out;
+            for (const tok of txt.split(/[\s,]+/)) {
+                if (!tok) continue;
+                if (tok === '末' || tok === 'last' || tok === '尾') {
+                    if (count > 0) out.add(count);
+                    continue;
+                }
+                const m = tok.match(/^(\d+)-(\d+)$/);
+                if (m) {
+                    const a = Math.max(1, parseInt(m[1], 10));
+                    const b = Math.min(count, parseInt(m[2], 10));
+                    for (let k = a; k <= b; k++) out.add(k);
+                } else if (/^\d+$/.test(tok)) {
+                    const n = parseInt(tok, 10);
+                    if (n >= 1 && n <= count) out.add(n);
+                }
+            }
+            return out;
+        }
+
+        function describeSpRule(spState) {
+            if (!spState.hits.length) return '未读取到段数（可点 + 手动添加）';
+            const defZh = spState.default_type === 'energy' ? '能量' : '物理';
+            const oppZh = spState.default_type === 'energy' ? '物理' : '能量';
+            const exc = [];
+            spState.hits.forEach((h, i) => { if (h !== spState.default_type) exc.push(i + 1); });
+            if (!exc.length) return `全${defZh}（共 ${spState.hits.length} 击）`;
+            if (exc.length === spState.hits.length) return `全${oppZh}（共 ${spState.hits.length} 击）`;
+            return `默认全${defZh}，除了第 ${formatExceptionExpr(spState.hits, spState.default_type)} 击（为${oppZh}）`;
+        }
+
+        function botHasCustomOverride(b) {
+            const st = state.bots[b.bot_id];
+            if (st.basic_override) return true;
+            if (st.note && st.note.trim()) return true;
+            const def = buildDefaultSpState(b.sp1, 'sp1');
+            const def2 = buildDefaultSpState(b.sp2, 'sp2');
+            const def3 = buildDefaultSpState(b.sp3, 'sp3');
+            if (JSON.stringify(st.sp1.hits) !== JSON.stringify(def.hits)) return true;
+            if (JSON.stringify(st.sp2.hits) !== JSON.stringify(def2.hits)) return true;
+            if (JSON.stringify(st.sp3.hits) !== JSON.stringify(def3.hits)) return true;
+            return false;
+        }
+
+        // ------------------------------------------------------------------
+        // Tab Switching
+        // ------------------------------------------------------------------
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+                document.querySelectorAll('.tab-panel').forEach(x => x.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+            });
+        });
+
+        // ------------------------------------------------------------------
+        // Render Helpers
+        // ------------------------------------------------------------------
+        function esc(s) {
+            return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        function formatModStats(x) {
+            const mStr = x.m === 0 ? '0' : (Math.abs(x.m) < 5 ? `${(x.m * 100).toFixed(1).replace(/\.0$/, '')}%` : `${x.m}`);
+            const dStr = x.d < 0 ? '永久' : (x.d === 0 ? '瞬时' : `${x.d}s`);
+            const stStr = x.st > 1 ? `×${x.st}` : '单层';
+            return `${mStr} · ${dStr} · ${stStr}`;
+        }
+
+        function spSummaryTag(label, spState) {
+            if (!spState.hits.length) return `<span class="tag tag-warn">${label}: 待补击数</span>`;
+            const hasPhys = spState.hits.includes('physical');
+            const hasEner = spState.hits.includes('energy');
+            if (hasPhys && hasEner) {
+                const exc = formatExceptionExpr(spState.hits, spState.default_type);
+                const def = spState.default_type === 'energy' ? '能' : '物';
+                return `<span class="tag tag-mix">${label}: ${def}除${exc} (${spState.hits.length}击)</span>`;
+            }
+            return hasEner
+                ? `<span class="tag tag-ener">${label}: 全能 (${spState.hits.length}击)</span>`
+                : `<span class="tag tag-phys">${label}: 全物 (${spState.hits.length}击)</span>`;
+        }
+
+        // ------------------------------------------------------------------
+        // Tab 1: Damage Type Rendering
+        // ------------------------------------------------------------------
+        function updateGlobalBadges() {
+            let botOverrides = 0;
+            for (const b of SEED.bots) if (botHasCustomOverride(b)) botOverrides++;
+            document.getElementById('tabCountDamage').textContent = `${SEED.bots.length} · 例外${botOverrides}`;
+            document.getElementById('damageStats').textContent = `总角色 ${SEED.bots.length} | 已设基础例外 ${SEED.bots.filter(b => state.bots[b.bot_id].basic_override).length} | 已改动角色 ${botOverrides}`;
+
+            let dispCnt = 0, stealCnt = 0, visBuff = 0;
+            for (const x of SEED.buffs) {
+                if (x.is_internal) continue;
+                visBuff++;
+                if (state.buffs[x.id].dispellable) dispCnt++;
+                if (state.buffs[x.id].stealable) stealCnt++;
+            }
+            document.getElementById('tabCountBuffs').textContent = `${visBuff}`;
+            document.getElementById('buffStats').textContent = `活跃 ${visBuff} 条 | 可驱散 ${dispCnt} | 可窃取 ${stealCnt}`;
+
+            let purCnt = 0, dotCnt = 0, visDeb = 0;
+            for (const x of SEED.debuffs) {
+                if (x.is_internal) continue;
+                visDeb++;
+                if (state.debuffs[x.id].purifiable) purCnt++;
+                if (state.debuffs[x.id].is_dot) dotCnt++;
+            }
+            document.getElementById('tabCountDebuffs').textContent = `${visDeb}`;
+            document.getElementById('debuffStats').textContent = `活跃 ${visDeb} 条 | 可净化 ${purCnt} | 伤害减益 ${dotCnt}`;
+        }
+
+        function renderBots() {
+            const q = document.getElementById('botSearch').value.trim().toLowerCase();
+            const src = document.getElementById('botSource').value;
+            const cls = document.getElementById('botClass').value;
+            const onlyOvr = document.getElementById('botOnlyOverride').checked;
+            const onlyNoSp3 = document.getElementById('botOnlyMissingSp3').checked;
+
+            const filtered = SEED.bots.filter(b => {
+                if (src && b.source !== src) return false;
+                if (cls && b.class !== cls) return false;
+                if (onlyOvr && !botHasCustomOverride(b)) return false;
+                if (onlyNoSp3 && state.bots[b.bot_id].sp3.hits.length > 0) return false;
+                if (q) {
+                    const hay = `${b.name_zh} ${b.name_en} ${b.bot_id}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            document.getElementById('botCountLabel').textContent = `显示 ${filtered.length} / ${SEED.bots.length}`;
+            const container = document.getElementById('botList');
+            container.innerHTML = filtered.map(b => renderBotCard(b)).join('');
+            updateGlobalBadges();
+        }
+
+        function renderBotCard(b) {
+            const st = state.bots[b.bot_id];
+            const isOpen = expandedBots.has(b.bot_id);
+            const hasOvr = botHasCustomOverride(b);
+            const cColor = CLASS_COLORS[b.class] || '#64748B';
+            const srcTagCls = b.source === 'Kabam' ? 'tag-src-kabam' : (b.source === 'Netflix' ? 'tag-src-netflix' : (b.source === 'Revival' ? 'tag-src-revival' : 'tag-src-foc'));
+
+            const avatarHtml = b.portrait
+                ? `<img class="avatar" src="${esc(b.portrait)}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="avatar-fallback" style="display:none">${esc(b.name_zh.slice(0,1))}</div>`
+                : `<div class="avatar-fallback">${esc(b.name_zh.slice(0,1))}</div>`;
+
+            let basicTags = '';
+            if (st.basic_override) {
+                const bh = st.basic_hits || makeDefaultBasicHits(st.basic_melee, st.basic_ranged, 'physical');
+                const ms = summarizeBasicGroup(bh, BASIC_MELEE_KEYS, 'physical');
+                const rs = summarizeBasicGroup(bh, BASIC_RANGED_KEYS, 'energy');
+                const hEner = bh.H === 'energy';
+                if (ms.state === 'all') basicTags += `<span class="tag tag-ener">近战:${ms.text}</span>`;
+                else if (ms.state === 'mixed') basicTags += `<span class="tag tag-mix">近战:${esc(ms.text)}</span>`;
+                if (rs.state === 'all') basicTags += `<span class="tag tag-phys">远程:${rs.text}</span>`;
+                else if (rs.state === 'mixed') basicTags += `<span class="tag tag-mix">远程:${esc(rs.text)}</span>`;
+                if (hEner) basicTags += `<span class="tag tag-ener">重击:能量</span>`;
+                if (!basicTags) basicTags = '<span class="tag">基础:默认</span>';
+            }
+
+            return `
+            <div class="bot-card ${isOpen ? 'open' : ''} ${hasOvr ? 'has-override' : ''}" data-bot="${esc(b.bot_id)}">
+                <div class="bot-card-head" data-action="toggle-bot" data-bot="${esc(b.bot_id)}">
+                    ${avatarHtml}
+                    <div class="bot-ident">
+                        <div class="bot-name">
+                            <span class="class-dot" style="background:${cColor}" title="${CLASS_LABELS[b.class] || b.class}"></span>
+                            ${esc(b.name_zh)}
+                            <span style="font-size:12px;font-weight:500;color:var(--text-muted)">${esc(b.name_en)}</span>
+                        </div>
+                        <div class="bot-sub">${esc(b.bot_id)}</div>
+                    </div>
+                    <div class="bot-summary-tags">
+                        <span class="tag ${srcTagCls}">${esc(b.source)}</span>
+                        ${basicTags}
+                        ${spSummaryTag('SP1', st.sp1)}
+                        ${spSummaryTag('SP2', st.sp2)}
+                        ${spSummaryTag('SP3', st.sp3)}
+                    </div>
+                    <span class="expand-chevron">▶</span>
+                </div>
+                <div class="bot-body">
+                    ${isOpen ? renderBotBody(b, st) : ''}
+                </div>
+            </div>`;
+        }
+
+        function renderBasicChip(bid, key, label, val) {
+            const isEner = val === 'energy';
+            return `
+                <div class="hit-chip ${isEner ? 'is-ener' : 'is-phys'}" style="min-width:58px;padding:4px 7px;"
+                     title="${label} · 点击切换物理/能量"
+                     data-action="toggle-basic-hit" data-bot="${esc(bid)}" data-key="${key}">
+                    <span class="hit-num">${label}</span>
+                    <span class="hit-val" style="font-size:11.5px;">${isEner ? '⚡ 能量' : '⚔️ 物理'}</span>
+                </div>`;
+        }
+
+        function renderBotBody(b, st) {
+            const bh = st.basic_hits || makeDefaultBasicHits(st.basic_melee, st.basic_ranged, 'physical');
+            return `
+                <div class="basic-row" style="flex-direction:column;align-items:stretch;gap:10px;">
+                    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+                        <div class="switch-wrap" data-action="toggle-basic-override" data-bot="${esc(b.bot_id)}">
+                            <span class="switch ${st.basic_override ? 'on-phys' : ''}"></span>
+                            <span>覆盖基础攻击默认</span>
+                        </div>
+                        ${st.basic_override ? '' : `<span style="font-size:12px;color:var(--text-sub)">按默认计算：L1-L4 / M1-M2 / 重击 = 物理，R1-R3 = 能量</span>`}
+                    </div>
+                    ${st.basic_override ? `
+                        <div style="display:flex;flex-direction:column;gap:8px;padding-top:4px;border-top:1px dashed rgba(56,70,97,0.7);">
+                            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                                <span style="font-size:12px;font-weight:700;color:var(--text-label);min-width:86px;">近战 (6击)</span>
+                                <div class="hit-strip">${BASIC_MELEE_KEYS.map(k => renderBasicChip(b.bot_id, k, k, bh[k])).join('')}</div>
+                                <div class="seg-pair" style="margin-left:auto;">
+                                    <button class="seg-btn" data-action="set-basic-group" data-bot="${esc(b.bot_id)}" data-group="melee" data-val="physical">全物理</button>
+                                    <button class="seg-btn" data-action="set-basic-group" data-bot="${esc(b.bot_id)}" data-group="melee" data-val="energy">全能量</button>
+                                </div>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                                <span style="font-size:12px;font-weight:700;color:var(--text-label);min-width:86px;">远程 (3发)</span>
+                                <div class="hit-strip">${BASIC_RANGED_KEYS.map(k => renderBasicChip(b.bot_id, k, k, bh[k])).join('')}</div>
+                                <div class="seg-pair" style="margin-left:4px;">
+                                    <button class="seg-btn" data-action="set-basic-group" data-bot="${esc(b.bot_id)}" data-group="ranged" data-val="physical">全物理</button>
+                                    <button class="seg-btn" data-action="set-basic-group" data-bot="${esc(b.bot_id)}" data-group="ranged" data-val="energy">全能量</button>
+                                </div>
+                                <span style="font-size:12px;font-weight:700;color:var(--text-label);margin-left:18px;">重击</span>
+                                ${renderBasicChip(b.bot_id, 'H', 'H', bh.H)}
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+                <div class="sp-grid">
+                    ${renderSpBox(b, st, 'sp1', 'SP1')}
+                    ${renderSpBox(b, st, 'sp2', 'SP2')}
+                    ${renderSpBox(b, st, 'sp3', 'SP3')}
+                </div>
+                <div class="bot-note-row">
+                    <span style="font-size:12px;color:var(--text-muted);white-space:nowrap;">备注：</span>
+                    <input type="text" class="input bot-note-input" data-action="bot-note" data-bot="${esc(b.bot_id)}" value="${esc(st.note)}" placeholder="可选：记录特例说明、技能来源或存疑击数…">
+                </div>
+            `;
+        }
+
+        function renderSpBox(b, st, spKey, label) {
+            const meta = b[spKey];
+            const spSt = st[spKey];
+            const excExpr = formatExceptionExpr(spSt.hits, spSt.default_type);
+            const srcLabel = spKey === 'sp3'
+                ? (meta.src && meta.src !== 'none' ? `来自 ${meta.src}` : '未解析到SP3击数，可手动+/-')
+                : (meta.move ? `${meta.move}` : '未找到动作');
+
+            const chips = spSt.hits.map((h, i) => {
+                const isEner = h === 'energy';
+                let sub = '';
+                let title = `第 ${i + 1} 击 · 点击切换物理/能量`;
+                if (spKey === 'sp3') {
+                    const t = meta.times && meta.times[i];
+                    sub = t !== undefined ? `${t}s` : '手动';
+                    title = `SP3 第 ${i + 1} 击 (${sub}) · 点击切换`;
+                } else {
+                    const mh = meta.hits && meta.hits[i];
+                    if (mh) {
+                        const damPct = mh.dam ? ` ${Math.round(mh.dam * 100)}%` : '';
+                        sub = (mh.kind === 'ranged' ? '投射' : '近战') + damPct;
+                        title = `${mh.note} | 帧 f=${mh.f} | 占比 ${mh.dam}`;
+                    } else {
+                        sub = '手动';
+                    }
+                }
+                return `
+                    <div class="hit-chip ${isEner ? 'is-ener' : 'is-phys'}" title="${esc(title)}"
+                         data-action="toggle-hit" data-bot="${esc(b.bot_id)}" data-sp="${spKey}" data-idx="${i}">
+                        <span class="hit-num">#${i + 1}</span>
+                        <span class="hit-val">${isEner ? '⚡ 能量' : '⚔️ 物理'}</span>
+                        <span class="hit-meta">${esc(sub)}</span>
+                    </div>`;
+            }).join('');
+
+            return `
+            <div class="sp-box">
+                <div class="sp-head">
+                    <span class="sp-badge">${label}</span>
+                    <span class="sp-title">${esc(meta.title || label)}</span>
+                    <span class="sp-move">${esc(srcLabel)}${meta.hint ? ` · [${esc(meta.hint)}]` : ''}</span>
+                    <div class="sp-controls">
+                        <div class="seg-pair" title="快捷设为全部物理或全部能量（配合右侧例外输入框）">
+                            <button class="seg-btn ${spSt.default_type === 'physical' ? 'sel-phys' : ''}" data-action="sp-default" data-bot="${esc(b.bot_id)}" data-sp="${spKey}" data-val="physical">默认全物理</button>
+                            <button class="seg-btn ${spSt.default_type === 'energy' ? 'sel-ener' : ''}" data-action="sp-default" data-bot="${esc(b.bot_id)}" data-sp="${spKey}" data-val="energy">默认全能量</button>
+                        </div>
+                        <span class="except-wrap">
+                            <span>除了第</span>
+                            <input type="text" class="input except-input" data-action="sp-except" data-bot="${esc(b.bot_id)}" data-sp="${spKey}" value="${esc(excExpr)}" placeholder="如 1,3 或 末">
+                            <span>击</span>
+                        </span>
+                        <button class="btn btn-sm" data-action="sp-resize" data-bot="${esc(b.bot_id)}" data-sp="${spKey}" data-delta="-1" title="减少1击">-1击</button>
+                        <button class="btn btn-sm" data-action="sp-resize" data-bot="${esc(b.bot_id)}" data-sp="${spKey}" data-delta="1" title="增加1击">+1击</button>
+                    </div>
+                </div>
+                <div class="hit-strip">${chips || '<span style="font-size:12px;color:var(--text-sub)">暂无击数数据，点击「+1击」手动添加。</span>'}</div>
+                <div class="sp-expr">当前规则：<strong>${esc(describeSpRule(spSt))}</strong></div>
+            </div>`;
+        }
+
+        // Event delegation for Tab 1
+        document.getElementById('botList').addEventListener('click', (e) => {
+            const el = e.target.closest('[data-action]');
+            if (!el) return;
+            const act = el.dataset.action;
+            const bid = el.dataset.bot;
+            const bot = SEED.bots.find(x => x.bot_id === bid);
+            if (!bot) return;
+            const st = state.bots[bid];
+
+            if (act === 'toggle-bot') {
+                if (expandedBots.has(bid)) expandedBots.delete(bid); else expandedBots.add(bid);
+                rerenderOneBot(bot);
+            } else if (act === 'toggle-basic-override') {
+                st.basic_override = !st.basic_override;
+                if (!st.basic_hits) st.basic_hits = makeDefaultBasicHits(st.basic_melee, st.basic_ranged, 'physical');
+                persistBot(bid);
+                rerenderOneBot(bot);
+            } else if (act === 'toggle-basic-hit') {
+                if (!st.basic_hits) st.basic_hits = makeDefaultBasicHits(st.basic_melee, st.basic_ranged, 'physical');
+                const k = el.dataset.key;
+                st.basic_hits[k] = st.basic_hits[k] === 'energy' ? 'physical' : 'energy';
+                st.basic_melee = BASIC_MELEE_KEYS.every(x => st.basic_hits[x] === 'energy') ? 'energy' : 'physical';
+                st.basic_ranged = BASIC_RANGED_KEYS.every(x => st.basic_hits[x] === 'physical') ? 'physical' : 'energy';
+                persistBot(bid);
+                rerenderOneBot(bot);
+            } else if (act === 'set-basic-group') {
+                if (!st.basic_hits) st.basic_hits = makeDefaultBasicHits(st.basic_melee, st.basic_ranged, 'physical');
+                const val = el.dataset.val;
+                if (el.dataset.group === 'melee') {
+                    for (const k of BASIC_MELEE_KEYS) st.basic_hits[k] = val;
+                    st.basic_melee = val;
+                } else if (el.dataset.group === 'ranged') {
+                    for (const k of BASIC_RANGED_KEYS) st.basic_hits[k] = val;
+                    st.basic_ranged = val;
+                }
+                persistBot(bid);
+                rerenderOneBot(bot);
+            } else if (act === 'toggle-hit') {
+                const sp = st[el.dataset.sp];
+                const idx = parseInt(el.dataset.idx, 10);
+                sp.hits[idx] = sp.hits[idx] === 'energy' ? 'physical' : 'energy';
+                persistBot(bid);
+                rerenderOneBot(bot);
+            } else if (act === 'sp-default') {
+                const sp = st[el.dataset.sp];
+                const newDef = el.dataset.val;
+                sp.default_type = newDef;
+                sp.hits = sp.hits.map(() => newDef);
+                persistBot(bid);
+                rerenderOneBot(bot);
+            } else if (act === 'sp-resize') {
+                const sp = st[el.dataset.sp];
+                const delta = parseInt(el.dataset.delta, 10);
+                if (delta > 0) sp.hits.push(sp.default_type);
+                else if (sp.hits.length > 0) sp.hits.pop();
+                sp.count = sp.hits.length;
+                persistBot(bid);
+                rerenderOneBot(bot);
+            }
+        });
+
+        document.getElementById('botList').addEventListener('change', (e) => {
+            const el = e.target;
+            if (el.dataset.action === 'sp-except') {
+                const bid = el.dataset.bot;
+                const bot = SEED.bots.find(x => x.bot_id === bid);
+                const sp = state.bots[bid][el.dataset.sp];
+                const excSet = parseExceptionExpr(el.value, sp.hits.length);
+                const opp = sp.default_type === 'energy' ? 'physical' : 'energy';
+                sp.hits = sp.hits.map((_, i) => excSet.has(i + 1) ? opp : sp.default_type);
+                persistBot(bid);
+                rerenderOneBot(bot);
+            } else if (el.dataset.action === 'bot-note') {
+                state.bots[el.dataset.bot].note = el.value;
+                persistBot(el.dataset.bot);
+                updateGlobalBadges();
+            }
+        });
+
+        document.getElementById('botList').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && e.target.dataset.action === 'sp-except') {
+                e.target.blur();
+            }
+        });
+
+        function rerenderOneBot(bot) {
+            const old = document.querySelector(`.bot-card[data-bot="${CSS.escape(bot.bot_id)}"]`);
+            if (old) {
+                const tmp = document.createElement('div');
+                tmp.innerHTML = renderBotCard(bot).trim();
+                old.replaceWith(tmp.firstElementChild);
+            }
+            updateGlobalBadges();
+        }
+
+        ['botSearch', 'botSource', 'botClass', 'botOnlyOverride', 'botOnlyMissingSp3'].forEach(id => {
+            document.getElementById(id).addEventListener(id === 'botSearch' ? 'input' : 'change', renderBots);
+        });
+        document.getElementById('btnExpandAll').addEventListener('click', () => {
+            document.querySelectorAll('.bot-card').forEach(c => expandedBots.add(c.dataset.bot));
+            renderBots();
+        });
+        document.getElementById('btnCollapseAll').addEventListener('click', () => {
+            expandedBots.clear();
+            renderBots();
+        });
+
+        // ------------------------------------------------------------------
+        // Tab 2 & Tab 3: Buffs / Debuffs Rendering
+        // ------------------------------------------------------------------
+        function populateTypeSelect(selectId, list) {
+            const map = new Map();
+            for (const x of list) {
+                if (!map.has(x.t)) map.set(x.t, { label: x.t_zh, count: 0 });
+                map.get(x.t).count++;
+            }
+            const sel = document.getElementById(selectId);
+            const sorted = [...map.entries()].sort((a, b) => b[1].count - a[1].count);
+            sel.innerHTML = '<option value="">全部类别</option>' + sorted.map(([t, info]) =>
+                `<option value="${esc(t)}">${esc(info.label)} (${t}) · ${info.count}</option>`
+            ).join('');
+        }
+
+        function getFilteredMods(kind) {
+            const isBuff = kind === 'buff';
+            const list = isBuff ? SEED.buffs : SEED.debuffs;
+            const q = document.getElementById(isBuff ? 'buffSearch' : 'debuffSearch').value.trim().toLowerCase();
+            const typeVal = document.getElementById(isBuff ? 'buffTypeFilter' : 'debuffTypeFilter').value;
+            const stateVal = document.getElementById(isBuff ? 'buffStateFilter' : 'debuffStateFilter').value;
+            const hideInt = document.getElementById(isBuff ? 'buffHideInternal' : 'debuffHideInternal').checked;
+
+            return list.filter(x => {
+                if (hideInt && x.is_internal) return false;
+                if (typeVal && x.t !== typeVal) return false;
+                const st = (isBuff ? state.buffs : state.debuffs)[x.id];
+                if (isBuff) {
+                    if (stateVal === 'dispellable' && !st.dispellable) return false;
+                    if (stateVal === 'undispellable' && st.dispellable) return false;
+                    if (stateVal === 'stealable' && !st.stealable) return false;
+                    if (stateVal === 'unstealable' && st.stealable) return false;
+                } else {
+                    if (stateVal === 'purifiable' && !st.purifiable) return false;
+                    if (stateVal === 'unpurifiable' && st.purifiable) return false;
+                    if (stateVal === 'dot' && !st.is_dot) return false;
+                    if (stateVal === 'nondot' && st.is_dot) return false;
+                }
+                if (stateVal === 'permanent' && x.d >= 0) return false;
+                if (q) {
+                    const hay = `${x.id} ${x.owner} ${x.t} ${x.t_zh} ${x.label} ${x.callout}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+        }
+
+        function renderMatrix(kind) {
+            const isBuff = kind === 'buff';
+            const list = isBuff ? SEED.buffs : SEED.debuffs;
+            const hideInt = document.getElementById(isBuff ? 'buffHideInternal' : 'debuffHideInternal').checked;
+            const activeType = document.getElementById(isBuff ? 'buffTypeFilter' : 'debuffTypeFilter').value;
+            const groups = new Map();
+            for (const x of list) {
+                if (hideInt && x.is_internal) continue;
+                if (!groups.has(x.t)) groups.set(x.t, { t: x.t, zh: x.t_zh, total: 0, a: 0, b: 0 });
+                const g = groups.get(x.t);
+                const st = (isBuff ? state.buffs : state.debuffs)[x.id];
+                g.total++;
+                if (isBuff) { if (st.dispellable) g.a++; if (st.stealable) g.b++; }
+                else { if (st.purifiable) g.a++; if (st.is_dot) g.b++; }
+            }
+            const grid = document.getElementById(isBuff ? 'buffMatrixGrid' : 'debuffMatrixGrid');
+            const sorted = [...groups.values()].sort((x, y) => y.total - x.total);
+            grid.innerHTML = sorted.map(g => `
+                <div class="matrix-card ${activeType === g.t ? 'selected' : ''}" data-matrix-kind="${kind}" data-type="${esc(g.t)}">
+                    <div class="matrix-card-top">
+                        <span class="matrix-card-name">${esc(g.zh)}</span>
+                        <span class="badge">${g.total}</span>
+                    </div>
+                    <div class="matrix-card-code">${esc(g.t)}</div>
+                    <div class="matrix-card-stats">
+                        ${isBuff
+                            ? `<span style="color:${g.a > 0 ? 'var(--green-text)' : 'var(--text-sub)'}">驱散 ${g.a}/${g.total}</span><span style="color:${g.b > 0 ? 'var(--purple-text)' : 'var(--text-sub)'}">窃取 ${g.b}/${g.total}</span>`
+                            : `<span style="color:${g.a > 0 ? 'var(--green-text)' : 'var(--text-sub)'}">净化 ${g.a}/${g.total}</span><span style="color:${g.b > 0 ? 'var(--amber-text)' : 'var(--text-sub)'}">DoT ${g.b}/${g.total}</span>`}
+                    </div>
+                </div>`).join('');
+        }
+
+        function renderModTable(kind) {
+            const isBuff = kind === 'buff';
+            const rows = getFilteredMods(kind);
+            const total = (isBuff ? SEED.buffs : SEED.debuffs).length;
+            document.getElementById(isBuff ? 'buffCountLabel' : 'debuffCountLabel').textContent = `显示 ${rows.length} / ${total}`;
+            const tbody = document.getElementById(isBuff ? 'buffTableBody' : 'debuffTableBody');
+
+            tbody.innerHTML = rows.map(x => {
+                const st = (isBuff ? state.buffs : state.debuffs)[x.id];
+                const isEdited = isBuff
+                    ? (st.dispellable !== x.dispellable_default || st.stealable !== x.stealable_default || st.note)
+                    : (st.purifiable !== x.purifiable_default || st.is_dot !== x.is_dot_default || st.note);
+                return `
+                <tr class="${x.is_internal ? 'is-internal' : ''} ${isEdited ? 'is-edited' : ''}">
+                    <td class="mono">${esc(x.id)}</td>
+                    <td>${esc(x.owner)}</td>
+                    <td><span class="tag">${esc(x.t_zh)}</span></td>
+                    <td>${esc(x.label || x.callout || '-')}${x.callout && x.callout !== x.label ? ` <span style="color:var(--text-sub);font-size:11px">[${esc(x.callout)}]</span>` : ''}</td>
+                    <td class="mono" style="white-space:nowrap">${esc(formatModStats(x))}</td>
+                    <td class="cell-center">
+                        <span class="switch ${isBuff ? (st.dispellable ? 'on-green' : '') : (st.purifiable ? 'on-green' : '')}" style="display:inline-block;cursor:pointer"
+                              data-mod-toggle="${kind}:${isBuff ? 'dispellable' : 'purifiable'}" data-id="${esc(x.id)}"></span>
+                    </td>
+                    <td class="cell-center">
+                        <span class="switch ${isBuff ? (st.stealable ? 'on-purple' : '') : (st.is_dot ? 'on-amber' : '')}" style="display:inline-block;cursor:pointer"
+                              data-mod-toggle="${kind}:${isBuff ? 'stealable' : 'is_dot'}" data-id="${esc(x.id)}"></span>
+                    </td>
+                    <td><input type="text" class="input note-cell-input" data-mod-note="${kind}" data-id="${esc(x.id)}" value="${esc(st.note)}" placeholder="备注"></td>
+                </tr>`;
+            }).join('');
+
+            renderMatrix(kind);
+            updateGlobalBadges();
+        }
+
+        // Toggle matrix collapse
+        ['buff', 'debuff'].forEach(kind => {
+            document.getElementById(kind + 'MatrixToggle').addEventListener('click', () => {
+                const g = document.getElementById(kind + 'MatrixGrid');
+                g.style.display = g.style.display === 'none' ? 'grid' : 'none';
+            });
+            document.getElementById(kind + 'MatrixGrid').addEventListener('click', (e) => {
+                const card = e.target.closest('.matrix-card');
+                if (!card) return;
+                const sel = document.getElementById(kind + 'TypeFilter');
+                sel.value = sel.value === card.dataset.type ? '' : card.dataset.type;
+                renderModTable(kind);
+            });
+            [kind + 'Search', kind + 'TypeFilter', kind + 'StateFilter', kind + 'HideInternal'].forEach(id => {
+                document.getElementById(id).addEventListener(id.endsWith('Search') ? 'input' : 'change', () => renderModTable(kind));
+            });
+            document.getElementById(kind + 'TableBody').addEventListener('click', (e) => {
+                const sw = e.target.closest('[data-mod-toggle]');
+                if (!sw) return;
+                const [k, field] = sw.dataset.modToggle.split(':');
+                const id = sw.dataset.id;
+                const map = k === 'buff' ? state.buffs : state.debuffs;
+                map[id][field] = !map[id][field];
+                if (k === 'buff') persistBuff(id); else persistDebuff(id);
+                renderModTable(k);
+            });
+            document.getElementById(kind + 'TableBody').addEventListener('change', (e) => {
+                if (e.target.dataset.modNote) {
+                    const k = e.target.dataset.modNote;
+                    const id = e.target.dataset.id;
+                    (k === 'buff' ? state.buffs : state.debuffs)[id].note = e.target.value;
+                    if (k === 'buff') persistBuff(id); else persistDebuff(id);
+                    updateGlobalBadges();
+                }
+            });
+        });
+
+        // Bulk buttons
+        document.querySelectorAll('[data-bulk]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const [kind, field, valStr] = btn.dataset.bulk.split(':');
+                const val = valStr === '1';
+                const rows = getFilteredMods(kind);
+                const map = kind === 'buff' ? state.buffs : state.debuffs;
+                const prop = kind === 'buff'
+                    ? (field === 'dispel' ? 'dispellable' : 'stealable')
+                    : (field === 'purify' ? 'purifiable' : 'is_dot');
+                const ids = [];
+                for (const x of rows) { map[x.id][prop] = val; ids.push(x.id); }
+                persistModsBulk(kind, ids);
+                renderModTable(kind);
+                toast(`已批量更新 ${rows.length} 条记录`);
+            });
+        });
+
+        // ------------------------------------------------------------------
+        // Export / Import / Preview / Reset
+        // ------------------------------------------------------------------
+        function buildExportPayload() {
+            const basicOverrides = {};
+            const specialDamageTypes = {};
+            for (const b of SEED.bots) {
+                const st = state.bots[b.bot_id];
+                if (st.basic_override) {
+                    const bh = st.basic_hits || makeDefaultBasicHits(st.basic_melee, st.basic_ranged, 'physical');
+                    basicOverrides[b.bot_id] = {
+                        name_zh: b.name_zh,
+                        melee: st.basic_melee,
+                        ranged: st.basic_ranged,
+                        hits: { ...bh },
+                    };
+                }
+                const spOut = {};
+                for (const spk of ['sp1', 'sp2', 'sp3']) {
+                    const s = st[spk];
+                    if (!s.hits.length) continue;
+                    const exc = [];
+                    s.hits.forEach((h, i) => { if (h !== s.default_type) exc.push(i + 1); });
+                    spOut[spk] = {
+                        default: s.default_type,
+                        except_hits: exc,
+                        hits: s.hits,
+                    };
+                }
+                if (Object.keys(spOut).length || (st.note && st.note.trim())) {
+                    specialDamageTypes[b.bot_id] = {
+                        name_zh: b.name_zh,
+                        ...spOut,
+                        ...(st.note && st.note.trim() ? { note: st.note.trim() } : {}),
+                    };
+                }
+            }
+
+            const dispellableBuffs = [];
+            const stealableBuffs = [];
+            const undispellableBuffs = [];
+            for (const x of SEED.buffs) {
+                const st = state.buffs[x.id];
+                if (st.dispellable) dispellableBuffs.push(x.id);
+                else if (!x.is_internal) undispellableBuffs.push(x.id);
+                if (st.stealable) stealableBuffs.push(x.id);
+            }
+
+            const purifiableDebuffs = [];
+            const unpurifiableDebuffs = [];
+            const dotDebuffs = [];
+            for (const x of SEED.debuffs) {
+                const st = state.debuffs[x.id];
+                if (st.purifiable) purifiableDebuffs.push(x.id);
+                else if (!x.is_internal) unpurifiableDebuffs.push(x.id);
+                if (st.is_dot) dotDebuffs.push(x.id);
+            }
+
+            return {
+                schema_version: 'tftf_combat_truth_source_v1',
+                exported_at: new Date().toISOString(),
+                defaults: {
+                    basic_melee: 'physical',
+                    basic_ranged: 'energy',
+                },
+                basic_attack_overrides: basicOverrides,
+                special_attack_damage_types: specialDamageTypes,
+                buff_rules: {
+                    dispellable_ids: dispellableBuffs,
+                    stealable_ids: stealableBuffs,
+                    undispellable_ids: undispellableBuffs,
+                },
+                debuff_rules: {
+                    purifiable_ids: purifiableDebuffs,
+                    unpurifiable_ids: unpurifiableDebuffs,
+                    dot_ids: dotDebuffs,
+                },
+                _editor_state: state,
+            };
+        }
+
+        function exportText() {
+            return JSON.stringify(buildExportPayload(), null, 2);
+        }
+
+        document.getElementById('btnExport').addEventListener('click', () => {
+            const blob = new Blob([exportText()], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'tftf_combat_truth_source.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            toast('已导出 tftf_combat_truth_source.json');
+        });
+
+        document.getElementById('btnCopy').addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(exportText());
+                toast('已复制真理源 JSON 到剪贴板');
+            } catch (e) {
+                toast('复制失败，请使用「预览 JSON」手动复制');
+            }
+        });
+
+        document.getElementById('btnPreview').addEventListener('click', () => {
+            document.getElementById('jsonPreviewPre').textContent = exportText();
+            document.getElementById('previewModal').classList.add('open');
+        });
+        document.getElementById('btnModalClose').addEventListener('click', () => {
+            document.getElementById('previewModal').classList.remove('open');
+        });
+        document.getElementById('btnModalCopy').addEventListener('click', async () => {
+            await navigator.clipboard.writeText(exportText());
+            toast('已复制全部 JSON');
+        });
+        document.getElementById('previewModal').addEventListener('click', (e) => {
+            if (e.target.id === 'previewModal') e.currentTarget.classList.remove('open');
+        });
+
+        document.getElementById('btnImport').addEventListener('click', () => {
+            document.getElementById('importFile').click();
+        });
+        document.getElementById('importFile').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+                const parsed = JSON.parse(await file.text());
+                state = mergeSavedState(parsed._editor_state || parsed);
+                saveStateLocal();
+                if (backendMode === 'sqlite') {
+                    await fetch(`${LOCAL_API_BASE}/api/truth/import`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(state),
+                    });
+                }
+                renderBots();
+                renderModTable('buff');
+                renderModTable('debuff');
+                toast('导入成功：' + file.name);
+            } catch (err) {
+                toast('导入失败：' + err.message);
+            }
+            e.target.value = '';
+        });
+
+        document.getElementById('btnReset').addEventListener('click', async () => {
+            if (!confirm('确定恢复为初始默认真理源吗？' + (backendMode === 'sqlite' ? '（会重置本地数据库中的 3 张真理源表）' : ''))) return;
+            localStorage.removeItem(STORAGE_KEY);
+            if (backendMode === 'sqlite') {
+                const r = await fetch(`${LOCAL_API_BASE}/api/truth/reset`, { method: 'POST' });
+                const j = await r.json();
+                state = mergeSavedState(j.data);
+            } else {
+                state = buildInitialState();
+            }
+            saveStateLocal();
+            renderBots();
+            renderModTable('buff');
+            renderModTable('debuff');
+            toast('已重置为默认值');
+        });
+
+        // Cloud / Sync Modal
+        document.getElementById('btnCloud').addEventListener('click', () => {
+            const cfg = getCloudCfg();
+            document.getElementById('cfgUpstashUrl').value = cfg.url;
+            document.getElementById('cfgUpstashRead').value = cfg.readToken;
+            document.getElementById('cfgUpstashWrite').value = cfg.writeToken;
+            updateModeBadge();
+            document.getElementById('cloudModal').classList.add('open');
+        });
+        document.getElementById('btnCloudClose').addEventListener('click', () => {
+            document.getElementById('cloudModal').classList.remove('open');
+        });
+        document.getElementById('cloudModal').addEventListener('click', (e) => {
+            if (e.target.id === 'cloudModal') e.currentTarget.classList.remove('open');
+        });
+        document.getElementById('btnSaveUpstashCfg').addEventListener('click', async () => {
+            const cfg = {
+                url: document.getElementById('cfgUpstashUrl').value.trim() || DEFAULT_UPSTASH_URL,
+                readToken: document.getElementById('cfgUpstashRead').value.trim() || DEFAULT_UPSTASH_READ,
+                writeToken: document.getElementById('cfgUpstashWrite').value.trim(),
+            };
+            localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cfg));
+            document.getElementById('cloudModal').classList.remove('open');
+            await detectAndLoadBackend();
+            toast('已保存 Upstash 配置并刷新连接');
+        });
+        document.getElementById('btnClearUpstashCfg').addEventListener('click', async () => {
+            localStorage.removeItem(CLOUD_CFG_KEY);
+            document.getElementById('cfgUpstashWrite').value = '';
+            await detectAndLoadBackend();
+            toast('已清除浏览器保存的 Token');
+        });
+        document.getElementById('btnPushUpstash').addEventListener('click', async () => {
+            if (!confirm('将本地 SQLite 的 3 张真理源表推送到 Upstash（覆盖同名 Hash 字段）？')) return;
+            setSaveStatus('推送 Upstash 中…', false, true);
+            try {
+                const res = await fetch(`${LOCAL_API_BASE}/api/upstash/push`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+                const j = await res.json();
+                if (!j.ok) throw new Error(j.error || 'push failed');
+                setSaveStatus('已推送 Upstash');
+                toast(`推送完成：角色 ${j.pushed.bots} / Buff ${j.pushed.buffs} / Debuff ${j.pushed.debuffs}`);
+            } catch (e) {
+                setSaveStatus('推送失败', true, false);
+                toast('推送失败：' + e.message);
+            }
+        });
+        document.getElementById('btnPullUpstash').addEventListener('click', async () => {
+            if (!confirm('从 Upstash 拉取最新真理源字段合并到本地 SQLite？')) return;
+            setSaveStatus('拉取 Upstash 中…', false, true);
+            try {
+                const res = await fetch(`${LOCAL_API_BASE}/api/upstash/pull`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+                const j = await res.json();
+                if (!j.ok) throw new Error(j.error || 'pull failed');
+                state = mergeSavedState(j.data);
+                saveStateLocal();
+                renderBots();
+                renderModTable('buff');
+                renderModTable('debuff');
+                setSaveStatus('已拉取并落盘 DB');
+                toast(`拉取完成：角色 ${j.pulled.bots} / Buff ${j.pulled.buffs} / Debuff ${j.pulled.debuffs}`);
+            } catch (e) {
+                setSaveStatus('拉取失败', true, false);
+                toast('拉取失败：' + e.message);
+            }
+        });
+
+        async function detectAndLoadBackend() {
+            // 1. Try local SQLite server
+            try {
+                const ctrl = new AbortController();
+                const timer = setTimeout(() => ctrl.abort(), 900);
+                const hr = await fetch(`${LOCAL_API_BASE}/api/health`, { signal: ctrl.signal, cache: 'no-store' });
+                clearTimeout(timer);
+                if (hr.ok) {
+                    const hj = await hr.json();
+                    if (hj && hj.ok) {
+                        backendMode = 'sqlite';
+                        backendInfo = `${hj.db_path} | 角色 ${hj.counts.bots} · Buff ${hj.counts.buffs} · Debuff ${hj.counts.debuffs}${hj.upstash_configured ? ' · Upstash已就绪' : ''}`;
+                        const dr = await fetch(`${LOCAL_API_BASE}/api/truth`, { cache: 'no-store' });
+                        if (dr.ok) {
+                            const dj = await dr.json();
+                            state = mergeSavedState(dj);
+                            saveStateLocal();
+                        }
+                        updateModeBadge();
+                        setSaveStatus('已同步 SQLite');
+                        renderBots();
+                        renderModTable('buff');
+                        renderModTable('debuff');
+                        return;
+                    }
+                }
+            } catch (e) {}
+
+            // 2. Try Upstash cloud (when hosted on GitHub Pages or configured)
+            const cfg = getCloudCfg();
+            if (cfg.url && (cfg.writeToken || cfg.readToken)) {
+                try {
+                    const [dRes, bRes, dbRes] = await Promise.all([
+                        upstashCmd(['HGETALL', HASH_DAMAGE], false),
+                        upstashCmd(['HGETALL', HASH_BUFFS], false),
+                        upstashCmd(['HGETALL', HASH_DEBUFFS], false),
+                    ]);
+                    const remoteBots = parseHashResult(dRes);
+                    const remoteBuffs = parseHashResult(bRes);
+                    const remoteDebuffs = parseHashResult(dbRes);
+                    const hasRemote = Object.keys(remoteBots).length || Object.keys(remoteBuffs).length || Object.keys(remoteDebuffs).length;
+                    if (hasRemote || cfg.writeToken) {
+                        backendMode = 'upstash';
+                        if (hasRemote) {
+                            state = mergeSavedState({ bots: remoteBots, buffs: remoteBuffs, debuffs: remoteDebuffs });
+                            saveStateLocal();
+                        }
+                        updateModeBadge();
+                        setSaveStatus(cfg.writeToken ? '已连接 Upstash' : 'Upstash 只读');
+                        renderBots();
+                        renderModTable('buff');
+                        renderModTable('debuff');
+                        return;
+                    }
+                } catch (e) { console.warn('Upstash connect failed:', e); }
+            }
+
+            // 3. Offline localStorage fallback
+            backendMode = 'offline';
+            updateModeBadge();
+            setSaveStatus('离线浏览器缓存');
+        }
+
+        // Boot
+        populateTypeSelect('buffTypeFilter', SEED.buffs);
+        populateTypeSelect('debuffTypeFilter', SEED.debuffs);
+        renderBots();
+        renderModTable('buff');
+        renderModTable('debuff');
+        updateModeBadge();
+        detectAndLoadBackend();
+    })();
+    </script>
+</body>
+</html>

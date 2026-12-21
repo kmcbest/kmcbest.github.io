@@ -7420,7 +7420,8 @@
             if (descZhInp) ab.desc_zh = descZhInp.value;
             if (descEnInp) ab.desc_en = descEnInp.value;
             if (ab.category !== 'synergy') {
-                materializeVarMeta(ab);
+                // Only live-refresh the preview/controls against preserved ab.var_meta;
+                // materializeVarMeta runs on save/blur so intermediate typing/deleting cannot erase Fandom curves.
                 refreshAbilityVarAuditDom(aid);
             }
             gCurBotDetail.updated_at = new Date().toISOString().replace('T', ' ').substring(0, 19);

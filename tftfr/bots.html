@@ -1551,6 +1551,35 @@
             color: #FFF;
         }
 
+        .ability-order-btns {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            margin-right: 4px;
+            padding-right: 6px;
+            border-right: 1px solid rgba(148, 163, 184, 0.22);
+        }
+
+        .btn-card-action.order {
+            padding: 3px 6px;
+            font-size: 11px;
+            line-height: 1.1;
+            min-width: 22px;
+            color: #94A3B8;
+            border-color: rgba(148, 163, 184, 0.25);
+        }
+
+        .btn-card-action.order:hover:not(:disabled) {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: #38BDF8;
+            color: #E0F2FE;
+        }
+
+        .btn-card-action.order:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
         /* Copy Ability Modal Styles */
         .copy-modal-content {
             max-width: 820px;
@@ -6974,7 +7003,7 @@
             }
         }
 
-        function createAbilityCardElement(ab) {
+        function createAbilityCardElement(ab, catIndex = -1, catTotal = 0) {
             const abCard = document.createElement('div');
             abCard.className = 'ability-card';
 
@@ -7008,6 +7037,14 @@
                     <input type="text" class="ability-title-edit-input" id="title_zh_${ab.id}" value="${escapeHtml(ab.title_zh || '')}" data-orig-val="${escapeHtml(ab.title_zh || '')}" onfocus="this.dataset.origVal = this.value" oninput="updateDraftFromInput(${ab.id})" onblur="handleAbilityInputBlur(this, ${ab.id})" placeholder="${(ab.category && ab.category.startsWith('sp')) ? '效果标题 (如: 震击伤害 / 弱点扫描)...' : '中文标题...'}">
                     <input type="text" class="ability-title-edit-input en" id="title_en_${ab.id}" value="${escapeHtml(ab.title_en || '')}" data-orig-val="${escapeHtml(ab.title_en || '')}" onfocus="this.dataset.origVal = this.value" oninput="updateDraftFromInput(${ab.id})" onblur="handleAbilityInputBlur(this, ${ab.id})" placeholder="${(ab.category && ab.category.startsWith('sp')) ? 'Effect Title (e.g. Shock Damage)...' : 'English Title...'}">
                     <div class="ability-card-actions">
+                        ${(ab.category === 'passive' && catTotal > 1) ? `
+                        <div class="ability-order-btns" title="调整被动技能显示顺序">
+                            <button type="button" class="btn-card-action order" onclick="moveAbilityOrder('${ab.id}', 'top')" ${catIndex <= 0 ? 'disabled' : ''} title="置顶">⤒</button>
+                            <button type="button" class="btn-card-action order" onclick="moveAbilityOrder('${ab.id}', 'up')" ${catIndex <= 0 ? 'disabled' : ''} title="上移">↑</button>
+                            <button type="button" class="btn-card-action order" onclick="moveAbilityOrder('${ab.id}', 'down')" ${catIndex >= catTotal - 1 ? 'disabled' : ''} title="下移">↓</button>
+                            <button type="button" class="btn-card-action order" onclick="moveAbilityOrder('${ab.id}', 'bottom')" ${catIndex >= catTotal - 1 ? 'disabled' : ''} title="置底">⤓</button>
+                        </div>
+                        ` : ''}
                         <select class="ability-status-select" style="background: rgba(15, 23, 42, 0.9); color: #CBD5E1; border-color: rgba(148, 163, 184, 0.35);" onchange="changeAbilityCategory(${ab.id}, this.value)" title="调整所属技能分类">
                             <option value="basic" ${ab.category === 'basic' ? 'selected' : ''}>基础</option>
                             <option value="passive" ${ab.category === 'passive' ? 'selected' : ''}>被动</option>
@@ -7128,6 +7165,70 @@
             }
         }
 
+        // Reorder passive abilities (top / up / down / bottom) and persist to cloud
+        async function moveAbilityOrder(aid, direction) {
+            if (!gCurBotId || !gCurBotDetail || !Array.isArray(gCurBotDetail.abilities)) return;
+            if (document.activeElement && typeof document.activeElement.blur === 'function') {
+                document.activeElement.blur();
+            }
+
+            const allAbs = gCurBotDetail.abilities;
+            const slotIndices = [];
+            const passiveItems = [];
+            for (let i = 0; i < allAbs.length; i++) {
+                if (allAbs[i] && allAbs[i].category === 'passive') {
+                    slotIndices.push(i);
+                    passiveItems.push(allAbs[i]);
+                }
+            }
+            if (passiveItems.length <= 1) return;
+
+            const aidStr = String(aid);
+            const curPos = passiveItems.findIndex(a => String(a.id) === aidStr);
+            if (curPos < 0) return;
+
+            let targetPos = curPos;
+            if (direction === 'top') targetPos = 0;
+            else if (direction === 'up') targetPos = curPos - 1;
+            else if (direction === 'down') targetPos = curPos + 1;
+            else if (direction === 'bottom') targetPos = passiveItems.length - 1;
+
+            if (targetPos < 0 || targetPos >= passiveItems.length || targetPos === curPos) return;
+
+            const [moved] = passiveItems.splice(curPos, 1);
+            passiveItems.splice(targetPos, 0, moved);
+
+            // Preserve numeric sort_order range while keeping strictly increasing values
+            const existingOrders = passiveItems
+                .map(a => Number(a.sort_order))
+                .filter(n => Number.isFinite(n) && n > 0)
+                .sort((a, b) => a - b);
+            const hasUniqueOrders = existingOrders.length === passiveItems.length &&
+                new Set(existingOrders).size === existingOrders.length;
+            const baseOrder = existingOrders.length > 0 ? existingOrders[0] : 100;
+
+            passiveItems.forEach((item, idx) => {
+                item.sort_order = hasUniqueOrders ? existingOrders[idx] : (baseOrder + idx);
+                allAbs[slotIndices[idx]] = item;
+            });
+
+            if (gAllBotsData && gAllBotsData[gCurBotId]) {
+                gAllBotsData[gCurBotId] = gCurBotDetail;
+            }
+
+            renderCategorizedAbilities(allAbs);
+            saveToLocalStorageDraft(gCurBotId, gCurBotDetail);
+
+            const labelMap = { top: '已置顶', up: '已上移', down: '已下移', bottom: '已置底' };
+            try {
+                await saveCharacterData(gCurBotId, { abilities: allAbs });
+                showToast(`${labelMap[direction] || '已调整顺序'}并同步云端`);
+            } catch (err) {
+                console.error('moveAbilityOrder failed:', err);
+                showToast('顺序云端保存失败，请重试', 3000);
+            }
+        }
+
         // Render Categorized Abilities into 5 Sections (SP1, SP2, SP3 fixed under Special Attacks)
         function renderCategorizedAbilities(abilities) {
             const container = document.getElementById('mAbilitySectionsContainer');
@@ -7180,8 +7281,8 @@
                     const contentArea = block.querySelector(`#cat_content_${secDef.key}`);
 
                     if (absInCat.length > 0) {
-                        absInCat.forEach(ab => {
-                            contentArea.appendChild(createAbilityCardElement(ab));
+                        absInCat.forEach((ab, idx) => {
+                            contentArea.appendChild(createAbilityCardElement(ab, idx, absInCat.length));
                         });
                     } else {
                         if (secDef.key === 'basic') {

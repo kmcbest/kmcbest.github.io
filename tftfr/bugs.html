@@ -1,0 +1,2584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TFTF 角色技能问题反馈</title>
+    <style>
+        @font-face {
+            font-family: 'TecnicaBold';
+            src: url('./fonts/Tecnica_Bold_116.ttf') format('truetype'), url('./Tecnica_Bold_116.ttf') format('truetype');
+            font-display: swap;
+        }
+
+        .tecnica-icon {
+            font-family: 'TecnicaBold', sans-serif !important;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-style: normal;
+            line-height: 1;
+            vertical-align: middle;
+        }
+
+        :root {
+            --bg-body: #070b14;
+            --bg-card: rgba(15, 23, 42, 0.92);
+            --bg-card-hover: rgba(23, 35, 62, 0.95);
+            --bg-elevated: rgba(11, 18, 33, 0.96);
+            --border: rgba(148, 163, 184, 0.18);
+            --border-strong: rgba(56, 189, 248, 0.45);
+            --text-main: #f1f5f9;
+            --text-sub: #94a3b8;
+            --text-muted: #64748b;
+            --primary: #38bdf8;
+            --primary-dark: #0284c7;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --purple: #a855f7;
+            --radius: 14px;
+            --radius-sm: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top center, #0f1b33 0%, #070b14 55%);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        /* Header */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(7, 11, 20, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .brand-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(14, 165, 233, 0.1));
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 16px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: var(--text-sub);
+            margin-top: -1px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .btn-admin {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid var(--border);
+            color: var(--text-sub);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-admin:hover {
+            border-color: var(--border-strong);
+            color: var(--text-main);
+        }
+
+        .btn-admin.unlocked {
+            background: rgba(34, 197, 94, 0.16);
+            border-color: rgba(34, 197, 94, 0.55);
+            color: #86efac;
+        }
+
+        .admin-menu-wrap {
+            position: relative;
+        }
+
+        .admin-dropdown {
+            position: absolute;
+            top: calc(100% + 6px);
+            right: 0;
+            min-width: 148px;
+            background: #0f172a;
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            padding: 6px;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+            display: none;
+            z-index: 90;
+        }
+
+        .admin-dropdown.open {
+            display: block;
+        }
+
+        .admin-dropdown button {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 8px 10px;
+            border-radius: 7px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .admin-dropdown button:hover {
+            background: rgba(56, 189, 248, 0.14);
+        }
+
+        .admin-dropdown button.logout {
+            color: #fca5a5;
+        }
+
+        .admin-dropdown button.logout:hover {
+            background: rgba(239, 68, 68, 0.16);
+        }
+
+        .form-submit-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-submit-row .btn-primary {
+            flex: 1;
+            width: auto;
+        }
+
+        .btn-cancel-sm {
+            padding: 12px 16px;
+            border-radius: 11px;
+            border: 1px solid var(--border);
+            background: rgba(30, 41, 59, 0.78);
+            color: var(--text-sub);
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.15s;
+        }
+
+        .btn-cancel-sm:hover {
+            border-color: var(--border-strong);
+            color: var(--text-main);
+        }
+
+        /* Nav Tabs */
+        .nav-tabs-wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 16px 10px;
+        }
+
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: rgba(15, 23, 42, 0.85);
+            padding: 4px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .nav-tab {
+            border: none;
+            background: transparent;
+            color: var(--text-sub);
+            font-size: 14px;
+            font-weight: 600;
+            padding: 9px 12px;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+        }
+
+        .tab-count {
+            font-size: 11px;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            font-weight: 700;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 16px 16px 64px;
+        }
+
+        .view-pane {
+            display: none;
+        }
+
+        .view-pane.active {
+            display: block;
+            animation: fadeIn 0.18s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Questionnaire Wizard */
+        .wizard-shell {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            padding: 10px 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+        }
+
+        .step-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-muted);
+            font-weight: 600;
+            cursor: default;
+        }
+
+        .step-pill.active {
+            color: var(--primary);
+        }
+
+        .step-pill.done {
+            color: #86efac;
+            cursor: pointer;
+        }
+
+        .step-num {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            background: rgba(100, 116, 139, 0.25);
+        }
+
+        .step-pill.active .step-num {
+            background: var(--primary);
+            color: #04101f;
+        }
+
+        .step-pill.done .step-num {
+            background: rgba(34, 197, 94, 0.25);
+            color: #86efac;
+        }
+
+        .step-sep {
+            color: var(--text-muted);
+            opacity: 0.45;
+        }
+
+        .panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px;
+            margin-bottom: 14px;
+        }
+
+        .panel-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0 0 4px;
+        }
+
+        .panel-desc {
+            font-size: 13px;
+            color: var(--text-sub);
+            margin: 0 0 16px;
+        }
+
+        .btn-back-link {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-sub);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 11px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-back-link:hover {
+            border-color: var(--border-strong);
+            color: var(--text-main);
+        }
+
+        /* Step 1: 6 Class Grid */
+        .class-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        @media (min-width: 560px) {
+            .class-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+            }
+        }
+
+        .class-card {
+            position: relative;
+            background: rgba(11, 18, 33, 0.92);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.14s, border-color 0.2s, background 0.2s;
+            color: var(--text-main);
+        }
+
+        .class-card:hover, .class-card:active {
+            transform: translateY(-2px);
+            border-color: var(--cls-color, var(--primary));
+            background: rgba(20, 32, 56, 0.95);
+        }
+
+        .class-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--cls-color, var(--primary));
+            background: color-mix(in srgb, var(--cls-color, #38bdf8) 18%, transparent);
+            border: 1px solid color-mix(in srgb, var(--cls-color, #38bdf8) 45%, transparent);
+        }
+
+        .class-name {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .class-en {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .class-meta {
+            font-size: 11px;
+            color: var(--text-sub);
+            margin-top: 6px;
+        }
+
+        .corner-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 6px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(245, 158, 11, 0.2);
+            color: #fcd34d;
+            border: 1px solid rgba(245, 158, 11, 0.45);
+        }
+
+        /* Step 2: Bot Grid */
+        .search-box {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(7, 11, 20, 0.85);
+            color: var(--text-main);
+            font-size: 14px;
+            margin-bottom: 12px;
+            outline: none;
+        }
+
+        .search-box:focus {
+            border-color: var(--primary);
+        }
+
+        .bot-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        @media (min-width: 560px) {
+            .bot-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .bot-card {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 12px;
+            background: rgba(11, 18, 33, 0.92);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            text-align: left;
+            color: var(--text-main);
+            transition: border-color 0.2s, background 0.2s, transform 0.12s;
+            min-width: 0;
+        }
+
+        .bot-card:hover, .bot-card:active {
+            border-color: var(--primary);
+            background: var(--bg-card-hover);
+            transform: translateY(-1px);
+        }
+
+        .bot-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            object-fit: cover;
+            background: #1e293b;
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            flex-shrink: 0;
+        }
+
+        .bot-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .bot-name-zh {
+            font-size: 14px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .bot-name-en {
+            font-size: 11px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .bot-bug-tag {
+            font-size: 10px;
+            font-weight: 700;
+            margin-top: 3px;
+            display: inline-block;
+            color: #fcd34d;
+        }
+
+        .bot-bug-tag.clean {
+            color: #475569;
+        }
+
+        /* Step 3: Selected Bot Header & Bug List & Form */
+        .selected-bot-banner {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 12px;
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            margin-bottom: 14px;
+        }
+
+        .selected-bot-banner img {
+            width: 54px;
+            height: 54px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: #1e293b;
+            flex-shrink: 0;
+        }
+
+        .class-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            border: 1px solid transparent;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .st-open { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
+        .st-confirmed { background: rgba(249, 115, 22, 0.18); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.45); }
+        .st-fixing { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); }
+        .st-fixed_unverified { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.45); }
+        .st-done { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); }
+        .st-duplicate { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+        .st-wontfix { background: rgba(100, 116, 139, 0.18); color: #94a3b8; border: 1px solid rgba(100, 116, 139, 0.35); }
+
+        .existing-bug-item {
+            background: rgba(7, 11, 20, 0.72);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .existing-bug-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+
+        .bug-text {
+            font-size: 13.5px;
+            color: var(--text-main);
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .bug-expected {
+            font-size: 12.5px;
+            color: #93c5fd;
+            margin-top: 6px;
+            padding-left: 8px;
+            border-left: 2px solid rgba(56, 189, 248, 0.45);
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .bug-note {
+            font-size: 12px;
+            color: #86efac;
+            background: rgba(34, 197, 94, 0.08);
+            border: 1px solid rgba(34, 197, 94, 0.25);
+            border-radius: 8px;
+            padding: 6px 9px;
+            margin-top: 8px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .bug-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+        }
+
+        .btn-vote {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid var(--border);
+            color: var(--text-sub);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .btn-vote:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-vote.voted {
+            background: rgba(56, 189, 248, 0.18);
+            border-color: rgba(56, 189, 248, 0.55);
+            color: #7dd3fc;
+            cursor: default;
+        }
+
+        /* Collapsible Skills Reference */
+        .skills-fold {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: rgba(7, 11, 20, 0.55);
+            margin-bottom: 14px;
+            overflow: hidden;
+        }
+
+        .skills-fold summary {
+            padding: 10px 12px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            color: #7dd3fc;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .skills-fold summary::-webkit-details-marker { display: none; }
+
+        .skills-fold-body {
+            padding: 0 12px 12px;
+            border-top: 1px solid var(--border);
+            max-height: 300px;
+            overflow-y: auto;
+            font-size: 12.5px;
+        }
+
+        .skill-ref-row {
+            padding: 8px 0;
+            border-bottom: 1px dashed rgba(148, 163, 184, 0.14);
+        }
+
+        .skill-ref-row:last-child { border-bottom: none; }
+        .skill-ref-cat {
+            font-size: 10px;
+            font-weight: 700;
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.14);
+            padding: 1px 6px;
+            border-radius: 4px;
+            margin-right: 6px;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .req-mark {
+            color: #f87171;
+            margin-left: 3px;
+        }
+
+        .opt-mark {
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 500;
+            margin-left: 4px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(7, 11, 20, 0.88);
+            color: var(--text-main);
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+        }
+
+        textarea.form-control {
+            min-height: 92px;
+            resize: vertical;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #0ea5e9, #0284c7);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35);
+            transition: opacity 0.2s, transform 0.12s;
+        }
+
+        .btn-primary:hover:not(:disabled) { transform: translateY(-1px); }
+        .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+        .btn-secondary {
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 9px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover { border-color: var(--border-strong); }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.16);
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            color: #fca5a5;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Success Screen */
+        .success-box {
+            text-align: center;
+            padding: 28px 18px;
+        }
+
+        .success-icon {
+            font-size: 46px;
+            margin-bottom: 10px;
+        }
+
+        .success-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 18px;
+        }
+
+        /* Summary Board */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        @media (min-width: 720px) {
+            .stats-bar {
+                grid-template-columns: repeat(6, 1fr);
+            }
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.15s, background 0.15s;
+        }
+
+        .stat-card:hover, .stat-card.active {
+            border-color: var(--primary);
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        .stat-num {
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-sub);
+            margin-top: 3px;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+
+        .toolbar select, .toolbar input {
+            background: rgba(11, 18, 33, 0.92);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            border-radius: 9px;
+            padding: 8px 10px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .toolbar input {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .admin-bar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            border-radius: 11px;
+            background: rgba(34, 197, 94, 0.08);
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            font-size: 12.5px;
+        }
+
+        .admin-bar.active { display: flex; }
+
+        .admin-bar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* Desktop Table */
+        .table-wrap {
+            display: none;
+            overflow-x: auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        @media (min-width: 820px) {
+            .table-wrap { display: block; }
+            .mobile-cards { display: none !important; }
+        }
+
+        table.bug-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .bug-table th {
+            text-align: left;
+            padding: 11px 12px;
+            font-size: 12px;
+            color: var(--text-sub);
+            background: rgba(7, 11, 20, 0.72);
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .bug-table td {
+            padding: 11px 12px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            vertical-align: top;
+        }
+
+        .bug-table tr:last-child td { border-bottom: none; }
+        .bug-table tr:hover td { background: rgba(56, 189, 248, 0.04); }
+
+        .tbl-bot {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 128px;
+        }
+
+        .tbl-bot img {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: #1e293b;
+            flex-shrink: 0;
+        }
+
+        .status-select {
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 4px 7px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .cell-wrap {
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-width: 280px;
+        }
+
+        .cell-muted {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        /* Mobile Card List */
+        .mobile-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .m-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 13px;
+        }
+
+        .m-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .m-card-bot {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .m-card-bot img {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: #1e293b;
+            flex-shrink: 0;
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+            background: rgba(3, 7, 15, 0.78);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.active { display: flex; }
+
+        .modal-box {
+            width: 100%;
+            max-width: 520px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #0f172a;
+            border: 1px solid var(--border-strong);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            color: var(--text-sub);
+            font-size: 22px;
+            cursor: pointer;
+            line-height: 1;
+            padding: 2px 6px;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 14px;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 28px 16px;
+            font-size: 13.5px;
+            background: var(--bg-card);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 24px;
+            transform: translateX(-50%) translateY(20px);
+            z-index: 120;
+            background: #0f172a;
+            border: 1px solid rgba(56, 189, 248, 0.55);
+            color: #f8fafc;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.22s;
+            max-width: 90vw;
+            text-align: center;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .row-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .btn-mini {
+            padding: 4px 8px;
+            font-size: 11px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: rgba(30, 41, 59, 0.9);
+            color: var(--text-sub);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-mini:hover { color: var(--text-main); border-color: var(--primary); }
+        .btn-mini.del:hover { color: #fca5a5; border-color: #ef4444; }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-badge">🛠</div>
+                <div>
+                    <div class="brand-title">TFTF 角色技能问题反馈</div>
+                    <div class="brand-sub">先查重再提交 · 状态实时同步</div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="admin-menu-wrap" id="adminMenuWrap">
+                    <button type="button" class="btn-admin" id="btnAdminToggle" onclick="handleAdminButtonClick(event)">🔒 管理解锁</button>
+                    <div class="admin-dropdown" id="adminDropdown">
+                        <button type="button" onclick="adminMenuGoBoard()">📊 查看汇总表</button>
+                        <button type="button" onclick="adminMenuToggleNotify()" id="btnMenuNotify">🔔 开启30分钟提醒</button>
+                        <button type="button" class="logout" onclick="adminMenuLogout()">🚪 注销管理</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-tabs-wrap">
+            <div class="nav-tabs">
+                <button type="button" class="nav-tab active" id="tabReport" onclick="switchView('report')">📝 提交反馈</button>
+                <button type="button" class="nav-tab" id="tabBoard" onclick="switchView('board')">📊 问题汇总 <span class="tab-count" id="tabTotalCount">0</span></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- View 1: Mobile-friendly Questionnaire Wizard -->
+        <section class="view-pane active" id="viewReport">
+            <div class="wizard-shell">
+                <div class="step-indicator" id="stepIndicator">
+                    <span class="step-pill active" id="spStep1" onclick="goWizardStep(1)"><span class="step-num">1</span>选职业</span>
+                    <span class="step-sep">›</span>
+                    <span class="step-pill" id="spStep2" onclick="gSelClass && goWizardStep(2)"><span class="step-num">2</span>选角色</span>
+                    <span class="step-sep">›</span>
+                    <span class="step-pill" id="spStep3"><span class="step-num">3</span>查重与反馈</span>
+                </div>
+
+                <!-- Loading -->
+                <div class="panel" id="wizardLoading">
+                    <div class="panel-title">正在加载角色与反馈记录…</div>
+                    <div class="panel-desc" style="margin-bottom:0;">请稍候片刻</div>
+                </div>
+
+                <!-- Step 1: Select Class -->
+                <div class="panel" id="step1Pane" style="display:none;">
+                    <h2 class="panel-title">你想反馈哪个职业的角色？</h2>
+                    <p class="panel-desc">先选 6 大职业之一，角标数字为该职业当前待处理的问题数</p>
+                    <div class="class-grid" id="classGrid"></div>
+                </div>
+
+                <!-- Step 2: Select Bot -->
+                <div class="panel" id="step2Pane" style="display:none;">
+                    <button type="button" class="btn-back-link" onclick="goWizardStep(1)">‹ 返回重选职业</button>
+                    <h2 class="panel-title" id="step2Title">选择角色</h2>
+                    <p class="panel-desc">点击要反馈的角色，查看已汇报问题并提交新反馈</p>
+                    <input type="text" class="search-box" id="botSearchInput" placeholder="搜索角色中文名或英文名…" oninput="renderBotGrid()">
+                    <div class="bot-grid" id="botGrid"></div>
+                </div>
+
+                <!-- Step 3: Existing Bugs + Form -->
+                <div id="step3Pane" style="display:none;">
+                    <div class="panel">
+                        <button type="button" class="btn-back-link" onclick="goWizardStep(2)">‹ 返回重选角色</button>
+                        <div class="selected-bot-banner" id="selectedBotBanner"></div>
+
+                        <details class="skills-fold" id="skillsFold" ontoggle="if (this.open) loadSelectedBotSkills()">
+                            <summary>
+                                <span>📖 对照该角色当前技能描述（可选展开）</span>
+                                <span style="font-size:11px;color:var(--text-muted);">点击展开</span>
+                            </summary>
+                            <div class="skills-fold-body" id="skillsFoldBody">展开后自动加载…</div>
+                        </details>
+
+                        <h3 style="font-size:14px;margin:6px 0 10px;display:flex;align-items:center;justify-content:space-between;">
+                            <span>该角色已汇报的问题（请先核对避免重复）</span>
+                            <span id="botExistingCount" style="font-size:12px;color:var(--text-sub);font-weight:500;">0 条</span>
+                        </h3>
+                        <div id="existingBugsList"></div>
+                    </div>
+
+                    <div class="panel">
+                        <h2 class="panel-title">没有找到你的问题？填写新反馈</h2>
+                        <p class="panel-desc">尽量写清触发条件（如：SP1 命中后、格挡反击、觉醒后等），方便快速定位</p>
+                        <form id="reportForm" onsubmit="submitReportForm(event)">
+                            <div class="form-group">
+                                <label class="form-label" for="inpIssue">目前的问题<span class="req-mark">*</span></label>
+                                <textarea class="form-control" id="inpIssue" required placeholder="例如：重击暴击后没有弹出流血，或者伤害数字与技能描述不符…"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="inpExpected">希望的效果<span class="opt-mark">选填</span></label>
+                                <textarea class="form-control" id="inpExpected" style="min-height:72px;" placeholder="例如：希望按描述稳定触发 1 层 4 秒流血…"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="inpReporter">你的昵称<span class="opt-mark">选填，自动记住</span></label>
+                                <input type="text" class="form-control" id="inpReporter" placeholder="方便修复后找你复测">
+                            </div>
+                            <div class="form-submit-row">
+                                <button type="submit" class="btn-primary" id="btnSubmitReport">提交反馈</button>
+                                <button type="button" class="btn-cancel-sm" onclick="cancelReportForm()">取消</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Step 4: Success -->
+                <div class="panel success-box" id="stepSuccessPane" style="display:none;">
+                    <div class="success-icon">✅</div>
+                    <h2 class="panel-title">反馈已提交！</h2>
+                    <p class="panel-desc" id="successSubText" style="margin-bottom:0;">感谢你的测试反馈，问题已进入汇总表</p>
+                    <div class="success-actions">
+                        <button type="button" class="btn-secondary" onclick="continueSameBot()">继续反馈该角色</button>
+                        <button type="button" class="btn-secondary" onclick="goWizardStep(1)">换个角色</button>
+                        <button type="button" class="btn-primary" style="width:auto;padding:9px 18px;font-size:13px;" onclick="switchView('board')">查看汇总表</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- View 2: Summary Table / Board -->
+        <section class="view-pane" id="viewBoard">
+            <div class="stats-bar" id="statsBar"></div>
+
+            <div class="admin-bar" id="adminBar">
+                <div><strong>🔓 管理模式已解锁</strong> — 可直接切换状态、编辑内容、新增或删除记录</div>
+                <div class="admin-bar-actions">
+                    <button type="button" class="btn-secondary" onclick="openEditorModal(null)">＋ 直接新增</button>
+                    <button type="button" class="btn-secondary" id="btnNotifyToggle" onclick="togglePollNotify()">🔔 30分钟提醒: 关</button>
+                    <button type="button" class="btn-secondary" onclick="testNotifyChime()">试听</button>
+                    <button type="button" class="btn-secondary" onclick="exportUnresolvedMarkdown()">复制未解决 MD</button>
+                    <button type="button" class="btn-secondary" onclick="exportCsv()">导出 CSV</button>
+                    <button type="button" class="btn-secondary" onclick="lockAdmin()">注销</button>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <select id="fltClass" onchange="onBoardClassFilterChange()">
+                    <option value="">全部职业</option>
+                </select>
+                <select id="fltBot" onchange="renderBoard()">
+                    <option value="">全部角色</option>
+                </select>
+                <select id="fltStatus" onchange="renderBoard()">
+                    <option value="">全部状态</option>
+                    <option value="__unresolved__">仅未解决</option>
+                </select>
+                <select id="fltSort" onchange="renderBoard()">
+                    <option value="newest">最新提交</option>
+                    <option value="votes">+1 热度优先</option>
+                </select>
+                <input type="text" id="fltSearch" placeholder="搜索问题、期望、角色或汇报人…" oninput="renderBoard()">
+                <button type="button" class="btn-secondary" onclick="refreshReports()">↻ 刷新</button>
+            </div>
+
+            <div class="table-wrap">
+                <table class="bug-table">
+                    <thead>
+                        <tr>
+                            <th>角色</th>
+                            <th>目前的问题</th>
+                            <th>希望的效果</th>
+                            <th>状态</th>
+                            <th>处理备注</th>
+                            <th>热度</th>
+                            <th>汇报 / 时间</th>
+                            <th id="thAdminCol" style="display:none;">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="boardTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="mobile-cards" id="boardMobileCards"></div>
+            <div class="empty-state" id="boardEmptyState" style="display:none;">暂无符合条件的反馈记录</div>
+        </section>
+    </main>
+
+    <!-- Password Modal -->
+    <div class="modal-backdrop" id="pwModal">
+        <div class="modal-box" style="max-width:360px;">
+            <div class="modal-header">
+                <div class="modal-title">输入管理密码</div>
+                <button type="button" class="modal-close" onclick="closePwModal()">×</button>
+            </div>
+            <form onsubmit="submitAdminPassword(event)">
+                <div class="form-group">
+                    <label class="form-label" for="inpAdminPw">管理密码</label>
+                    <input type="password" class="form-control" id="inpAdminPw" placeholder="请输入密码…" autocomplete="off">
+                </div>
+                <div id="pwError" style="color:#f87171;font-size:12px;margin-top:-8px;margin-bottom:10px;display:none;">密码不正确</div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closePwModal()">取消</button>
+                    <button type="submit" class="btn-primary" style="width:auto;padding:9px 20px;font-size:13px;">解锁编辑</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Add / Edit Modal -->
+    <div class="modal-backdrop" id="editorModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title" id="editorModalTitle">新增问题记录</div>
+                <button type="button" class="modal-close" onclick="closeEditorModal()">×</button>
+            </div>
+            <form onsubmit="saveEditorModal(event)">
+                <input type="hidden" id="edId">
+                <div class="form-group">
+                    <label class="form-label" for="edBotId">角色<span class="req-mark">*</span></label>
+                    <select class="form-control" id="edBotId" required></select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="edIssue">目前的问题<span class="req-mark">*</span></label>
+                    <textarea class="form-control" id="edIssue" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="edExpected">希望的效果<span class="opt-mark">选填</span></label>
+                    <textarea class="form-control" id="edExpected" style="min-height:68px;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="edStatus">当前状态</label>
+                    <select class="form-control" id="edStatus"></select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="edNote">处理备注<span class="opt-mark">选填</span></label>
+                    <textarea class="form-control" id="edNote" style="min-height:64px;" placeholder="例如：已在 12/28 新包修复，待实测确认"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="edReporter">汇报人<span class="opt-mark">选填</span></label>
+                    <input type="text" class="form-control" id="edReporter" placeholder="留空默认显示“管理员”">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeEditorModal()">取消</button>
+                    <button type="button" class="btn-secondary" id="btnSaveAndContinue" onclick="saveEditorModal(event, true)">保存并继续该角色</button>
+                    <button type="submit" class="btn-primary" style="width:auto;padding:9px 22px;font-size:13px;" id="btnSaveEditor">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toastEl"></div>
+
+    <script>
+        // ============================================================
+        // Config & Constants (dedicated Redis Hash: tftf:bug_reports)
+        // ============================================================
+        const KV = {
+            url: "https://deciding-bulldog-136761.upstash.io",
+            writeToken: "gQAAAAAAAhY5AAIgcDEyZGMwZDRhNzRlZGQ0MDI2YWM2YmI3ZDExNTc3ZjZmNA",
+            readToken: "ggAAAAAAAhY5AAIgcDG7a511dMnvUap5JjML7kdCMH0hQAG95-3BtwD6YEaFeQ",
+            bugHashKey: "tftf:bug_reports",
+            overviewKey: "tftf:overview"
+        };
+
+        const ADMIN_PASS = "tftf";
+        const LS_REPORTER_KEY = "tftf_bug_reporter_name";
+        const LS_VOTED_KEY = "tftf_bug_voted_ids";
+        const SS_ADMIN_KEY = "tftf_bug_admin_unlocked";
+
+        const CLASS_DEFS = [
+            { code: "braw", name: "斗士", en: "Brawler",     color: "#7D34BC", icon: "\ue301" },
+            { code: "warr", name: "战士", en: "Warrior",     color: "#E9312D", icon: "\ue305" },
+            { code: "scou", name: "侦查", en: "Scout",       color: "#1D9F06", icon: "\ue304" },
+            { code: "tech", name: "科技", en: "Tech",        color: "#09BCDD", icon: "\ue306" },
+            { code: "demo", name: "爆破", en: "Demolitions", color: "#F5BD0D", icon: "\ue303" },
+            { code: "tact", name: "战术", en: "Tactician",   color: "#0543EF", icon: "\ue302" }
+        ];
+
+        const CLASS_MAP = Object.fromEntries(CLASS_DEFS.map(c => [c.code, c]));
+
+        const STATUS_DEFS = [
+            { code: "open", label: "待处理", unresolved: true },
+            { code: "confirmed", label: "已确认", unresolved: true },
+            { code: "fixing", label: "修复中", unresolved: true },
+            { code: "fixed_unverified", label: "已修复·待复测", unresolved: true },
+            { code: "done", label: "已解决", unresolved: false },
+            { code: "duplicate", label: "重复反馈", unresolved: false },
+            { code: "wontfix", label: "暂不处理", unresolved: false }
+        ];
+
+        const STATUS_MAP = Object.fromEntries(STATUS_DEFS.map(s => [s.code, s]));
+
+        const CAT_LABELS = {
+            signature: "招牌",
+            sp1: "SP1",
+            sp2: "SP2",
+            sp3: "SP3",
+            basic: "基础",
+            passive: "被动",
+            synergy: "协同"
+        };
+
+        // App State
+        let gCharacters = [];
+        let gCharMap = {};
+        let gReports = [];
+        let gSelClass = "";
+        let gSelBotId = "";
+        let gIsAdmin = sessionStorage.getItem(SS_ADMIN_KEY) === "1";
+        let gVotedIds = new Set();
+        let gSkillsCache = {};
+        let gLastStatsFilter = "";
+
+        try {
+            const savedVotes = JSON.parse(localStorage.getItem(LS_VOTED_KEY) || "[]");
+            if (Array.isArray(savedVotes)) gVotedIds = new Set(savedVotes);
+        } catch (e) {}
+
+        // ============================================================
+        // Upstash Redis REST helpers (Hash-based for safe concurrency)
+        // ============================================================
+        async function redisCmd(cmdArray, isWrite) {
+            const token = isWrite ? KV.writeToken : KV.readToken;
+            const res = await fetch(KV.url, {
+                method: "POST",
+                headers: {
+                    "Authorization": "Bearer " + token,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(cmdArray),
+                cache: "no-store"
+            });
+            if (!res.ok) throw new Error("网络请求失败 (" + res.status + ")");
+            return await res.json();
+        }
+
+        async function kvGetJson(key) {
+            const data = await redisCmd(["GET", key], false);
+            if (!data || data.result == null) return null;
+            let parsed = typeof data.result === "string" ? JSON.parse(data.result) : data.result;
+            if (typeof parsed === "string") {
+                try { parsed = JSON.parse(parsed); } catch (e) {}
+            }
+            return parsed;
+        }
+
+        async function fetchAllReports() {
+            const data = await redisCmd(["HGETALL", KV.bugHashKey], false);
+            const raw = data && data.result;
+            const list = [];
+            if (Array.isArray(raw)) {
+                for (let i = 0; i < raw.length; i += 2) {
+                    try {
+                        const obj = JSON.parse(raw[i + 1]);
+                        if (obj && obj.id) list.push(obj);
+                    } catch (e) {}
+                }
+            } else if (raw && typeof raw === "object") {
+                Object.values(raw).forEach(v => {
+                    try {
+                        const obj = typeof v === "string" ? JSON.parse(v) : v;
+                        if (obj && obj.id) list.push(obj);
+                    } catch (e) {}
+                });
+            }
+            list.sort((a, b) => (b.created_at || "").localeCompare(a.created_at || ""));
+            return list;
+        }
+
+        async function putReport(reportObj) {
+            const res = await redisCmd(["HSET", KV.bugHashKey, reportObj.id, JSON.stringify(reportObj)], true);
+            if (!res || res.error) throw new Error((res && res.error) || "保存失败");
+            return true;
+        }
+
+        async function removeReport(reportId) {
+            const res = await redisCmd(["HDEL", KV.bugHashKey, reportId], true);
+            if (!res || res.error) throw new Error((res && res.error) || "删除失败");
+            return true;
+        }
+
+        // ============================================================
+        // Utilities
+        // ============================================================
+        function esc(str) {
+            return String(str == null ? "" : str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function nowStr() {
+            const d = new Date();
+            const pad = n => String(n).padStart(2, "0");
+            return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+        }
+
+        function shortTime(ts) {
+            if (!ts) return "";
+            return ts.slice(5, 16);
+        }
+
+        function makeId() {
+            return "bug_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+        }
+
+        function getPortraitUrl(botId) {
+            const ch = gCharMap[botId];
+            if (ch && ch.portrait_url) return ch.portrait_url;
+            return "portraits/" + botId + ".png";
+        }
+
+        function showToast(msg, ms = 2200) {
+            const el = document.getElementById("toastEl");
+            el.textContent = msg;
+            el.classList.add("show");
+            clearTimeout(el._t);
+            el._t = setTimeout(() => el.classList.remove("show"), ms);
+        }
+
+        function isUnresolved(status) {
+            const def = STATUS_MAP[status || "open"];
+            return def ? def.unresolved : true;
+        }
+
+        function renderStatusBadge(status) {
+            const s = STATUS_MAP[status] || STATUS_MAP.open;
+            return `<span class="status-badge st-${s.code}">${esc(s.label)}</span>`;
+        }
+
+        const POLL_INTERVAL_MS = 30 * 60 * 1000; // 30 minutes
+        const BASE_TITLE = "TFTF 角色技能问题反馈";
+        let gPollTimer = null;
+        let gNotifyEnabled = localStorage.getItem("tftf_bug_notify_enabled") === "1";
+        let gKnownBugIds = new Set();
+        let gUnreadCount = 0;
+
+        function renderClassChip(code) {
+            const c = CLASS_MAP[code];
+            if (!c) return "";
+            return `<span class="class-chip" style="color:${c.color};background:${c.color}22;border-color:${c.color}55;"><span class="tecnica-icon" style="font-size:11px;">${c.icon}</span>${esc(c.name)}</span>`;
+        }
+
+        // ============================================================
+        // Init
+        // ============================================================
+        async function initApp() {
+            const savedName = localStorage.getItem(LS_REPORTER_KEY) || "";
+            const repInp = document.getElementById("inpReporter");
+            if (repInp && savedName) repInp.value = savedName;
+
+            populateStaticSelects();
+            updateAdminUI();
+
+            try {
+                const [ov, reports] = await Promise.all([
+                    kvGetJson(KV.overviewKey),
+                    fetchAllReports()
+                ]);
+                gCharacters = (ov && Array.isArray(ov.characters)) ? ov.characters.slice() : [];
+                gCharacters.sort((a, b) => (a.name_zh || a.name_en || "").localeCompare(b.name_zh || b.name_en || "", "zh-Hans-CN"));
+                gCharMap = Object.fromEntries(gCharacters.map(c => [c.bot_id, c]));
+                gReports = reports;
+                gKnownBugIds = new Set(reports.map(r => r.id));
+                syncPollingState();
+
+                document.getElementById("wizardLoading").style.display = "none";
+                populateBotSelects();
+                updateTabCounts();
+                renderClassGrid();
+                renderBoard();
+
+                // URL deep link support: ?bot=<id> or ?view=board
+                const params = new URLSearchParams(location.search);
+                const deepBot = params.get("bot");
+                const deepView = params.get("view");
+                if (deepView === "board") {
+                    switchView("board");
+                } else if (deepBot && gCharMap[deepBot]) {
+                    gSelClass = gCharMap[deepBot].class || "";
+                    gSelBotId = deepBot;
+                    goWizardStep(3);
+                } else {
+                    goWizardStep(1);
+                }
+            } catch (err) {
+                console.error(err);
+                document.getElementById("wizardLoading").innerHTML = `
+                    <div class="panel-title">加载失败</div>
+                    <div class="panel-desc">${esc(err.message || "无法连接云端数据")}</div>
+                    <button type="button" class="btn-secondary" onclick="location.reload()">重新加载</button>
+                `;
+            }
+        }
+
+        function populateStaticSelects() {
+            const fltClass = document.getElementById("fltClass");
+            CLASS_DEFS.forEach(c => {
+                const opt = document.createElement("option");
+                opt.value = c.code;
+                opt.textContent = `${c.name} (${c.en})`;
+                fltClass.appendChild(opt);
+            });
+
+            const fltStatus = document.getElementById("fltStatus");
+            const edStatus = document.getElementById("edStatus");
+            STATUS_DEFS.forEach(s => {
+                const o1 = document.createElement("option");
+                o1.value = s.code;
+                o1.textContent = s.label;
+                fltStatus.appendChild(o1);
+
+                const o2 = document.createElement("option");
+                o2.value = s.code;
+                o2.textContent = s.label;
+                edStatus.appendChild(o2);
+            });
+        }
+
+        function populateBotSelects() {
+            const edBot = document.getElementById("edBotId");
+            edBot.innerHTML = `<option value="">请选择角色…</option>`;
+            CLASS_DEFS.forEach(cls => {
+                const bots = gCharacters.filter(c => c.class === cls.code);
+                if (!bots.length) return;
+                const grp = document.createElement("optgroup");
+                grp.label = `${cls.name} (${cls.en})`;
+                bots.forEach(b => {
+                    const opt = document.createElement("option");
+                    opt.value = b.bot_id;
+                    opt.textContent = `${b.name_zh || b.name_en} (${b.name_en || b.bot_id})`;
+                    grp.appendChild(opt);
+                });
+                edBot.appendChild(grp);
+            });
+            refreshBoardBotFilter();
+        }
+
+        function refreshBoardBotFilter() {
+            const clsVal = document.getElementById("fltClass").value;
+            const fltBot = document.getElementById("fltBot");
+            const prev = fltBot.value;
+            fltBot.innerHTML = `<option value="">全部角色</option>`;
+            const list = clsVal ? gCharacters.filter(c => c.class === clsVal) : gCharacters;
+            list.forEach(b => {
+                const opt = document.createElement("option");
+                opt.value = b.bot_id;
+                opt.textContent = `${b.name_zh || b.name_en}`;
+                fltBot.appendChild(opt);
+            });
+            if (prev && list.some(b => b.bot_id === prev)) fltBot.value = prev;
+        }
+
+        function onBoardClassFilterChange() {
+            refreshBoardBotFilter();
+            renderBoard();
+        }
+
+        function updateTabCounts() {
+            document.getElementById("tabTotalCount").textContent = String(gReports.length);
+        }
+
+        // ============================================================
+        // Navigation
+        // ============================================================
+        function switchView(view) {
+            document.getElementById("tabReport").classList.toggle("active", view === "report");
+            document.getElementById("tabBoard").classList.toggle("active", view === "board");
+            document.getElementById("viewReport").classList.toggle("active", view === "report");
+            document.getElementById("viewBoard").classList.toggle("active", view === "board");
+            if (view === "board") renderBoard();
+        }
+
+        function goWizardStep(step) {
+            document.getElementById("step1Pane").style.display = step === 1 ? "block" : "none";
+            document.getElementById("step2Pane").style.display = step === 2 ? "block" : "none";
+            document.getElementById("step3Pane").style.display = step === 3 ? "block" : "none";
+            document.getElementById("stepSuccessPane").style.display = step === 4 ? "block" : "none";
+
+            const p1 = document.getElementById("spStep1");
+            const p2 = document.getElementById("spStep2");
+            const p3 = document.getElementById("spStep3");
+            p1.className = "step-pill" + (step === 1 ? " active" : " done");
+            p2.className = "step-pill" + (step === 2 ? " active" : (step > 2 ? " done" : ""));
+            p3.className = "step-pill" + (step >= 3 ? " active" : "");
+
+            if (step === 1) renderClassGrid();
+            if (step === 2) {
+                const c = CLASS_MAP[gSelClass];
+                document.getElementById("step2Title").textContent = c ? `选择${c.name}系角色` : "选择角色";
+                document.getElementById("botSearchInput").value = "";
+                renderBotGrid();
+            }
+            if (step === 3) renderStep3();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // ============================================================
+        // Step 1: Class Grid
+        // ============================================================
+        function renderClassGrid() {
+            const grid = document.getElementById("classGrid");
+            grid.innerHTML = CLASS_DEFS.map(cls => {
+                const botCount = gCharacters.filter(b => b.class === cls.code).length;
+                const openCount = gReports.filter(r => r.bot_class === cls.code && isUnresolved(r.status)).length;
+                return `
+                    <button type="button" class="class-card" style="--cls-color:${cls.color};" onclick="selectClass('${cls.code}')">
+                        ${openCount > 0 ? `<span class="corner-badge" title="待处理问题数">${openCount}</span>` : ""}
+                        <div class="class-dot tecnica-icon" style="font-size:22px;">${cls.icon}</div>
+                        <div class="class-name">${esc(cls.name)}</div>
+                        <div class="class-en">${esc(cls.en)}</div>
+                        <div class="class-meta">${botCount} 名角色</div>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectClass(code) {
+            gSelClass = code;
+            goWizardStep(2);
+        }
+
+        // ============================================================
+        // Step 2: Bot Grid
+        // ============================================================
+        function renderBotGrid() {
+            const grid = document.getElementById("botGrid");
+            const q = (document.getElementById("botSearchInput").value || "").trim().toLowerCase();
+            let list = gCharacters.filter(c => c.class === gSelClass);
+            if (q) {
+                list = list.filter(c =>
+                    (c.name_zh || "").toLowerCase().includes(q) ||
+                    (c.name_en || "").toLowerCase().includes(q) ||
+                    (c.bot_id || "").toLowerCase().includes(q)
+                );
+            }
+            if (!list.length) {
+                grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">没有找到匹配的角色</div>`;
+                return;
+            }
+            grid.innerHTML = list.map(b => {
+                const openCnt = gReports.filter(r => r.bot_id === b.bot_id && isUnresolved(r.status)).length;
+                const totalCnt = gReports.filter(r => r.bot_id === b.bot_id).length;
+                const tagHtml = openCnt > 0
+                    ? `<span class="bot-bug-tag">● ${openCnt} 条待解决</span>`
+                    : (totalCnt > 0 ? `<span class="bot-bug-tag clean">${totalCnt} 条已归档</span>` : `<span class="bot-bug-tag clean">暂无反馈</span>`);
+                return `
+                    <button type="button" class="bot-card" onclick="selectBot('${esc(b.bot_id)}')">
+                        <img class="bot-avatar" src="${esc(getPortraitUrl(b.bot_id))}" alt="" onerror="this.style.visibility='hidden'">
+                        <div class="bot-info">
+                            <div class="bot-name-zh">${esc(b.name_zh || b.name_en)}</div>
+                            <div class="bot-name-en">${esc(b.name_en || "")}</div>
+                            ${tagHtml}
+                        </div>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectBot(botId) {
+            gSelBotId = botId;
+            document.getElementById("skillsFold").open = false;
+            document.getElementById("skillsFoldBody").innerHTML = "展开后自动加载…";
+            goWizardStep(3);
+        }
+
+        // ============================================================
+        // Step 3: Existing Bugs + Optional Skills Ref + Submit Form
+        // ============================================================
+        function renderStep3() {
+            const b = gCharMap[gSelBotId];
+            if (!b) return;
+            const banner = document.getElementById("selectedBotBanner");
+            banner.innerHTML = `
+                <img src="${esc(getPortraitUrl(b.bot_id))}" alt="" onerror="this.style.visibility='hidden'">
+                <div style="min-width:0;">
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <span style="font-size:17px;font-weight:800;">${esc(b.name_zh || b.name_en)}</span>
+                        ${renderClassChip(b.class)}
+                    </div>
+                    <div style="font-size:12px;color:var(--text-sub);margin-top:2px;">${esc(b.name_en || "")}</div>
+                </div>
+            `;
+
+            const list = gReports.filter(r => r.bot_id === gSelBotId);
+            document.getElementById("botExistingCount").textContent = `${list.length} 条`;
+            const container = document.getElementById("existingBugsList");
+            if (!list.length) {
+                container.innerHTML = `<div class="empty-state" style="padding:16px;">该角色目前还没有已汇报的 Bug，你可以直接在下方提交第一条 👇</div>`;
+                return;
+            }
+            container.innerHTML = list.map(r => {
+                const voted = gVotedIds.has(r.id);
+                return `
+                    <div class="existing-bug-item">
+                        <div class="existing-bug-top">
+                            ${renderStatusBadge(r.status)}
+                            <button type="button" class="btn-vote ${voted ? "voted" : ""}" onclick="voteReport('${esc(r.id)}')">
+                                ${voted ? "✓ 已+1" : "+1 我也遇到了"} (${r.votes || 1})
+                            </button>
+                        </div>
+                        <div class="bug-text">${esc(r.issue)}</div>
+                        ${r.expected ? `<div class="bug-expected">期望：${esc(r.expected)}</div>` : ""}
+                        ${r.admin_note ? `<div class="bug-note">回复：${esc(r.admin_note)}</div>` : ""}
+                        <div class="bug-meta-row">
+                            <span>汇报：${esc(r.reporter || "匿名小伙伴")}</span>
+                            <span>${esc(shortTime(r.created_at))}</span>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        async function loadSelectedBotSkills() {
+            const bid = gSelBotId;
+            if (!bid) return;
+            const body = document.getElementById("skillsFoldBody");
+            if (gSkillsCache[bid]) {
+                renderSkillsRef(body, gSkillsCache[bid]);
+                return;
+            }
+            body.innerHTML = `<div style="padding:10px 0;color:var(--text-muted);">正在加载技能描述…</div>`;
+            try {
+                const detail = await kvGetJson("tftf:char:" + bid);
+                if (!detail) {
+                    body.innerHTML = `<div style="padding:10px 0;color:var(--text-muted);">暂无技能描述数据</div>`;
+                    return;
+                }
+                gSkillsCache[bid] = detail;
+                if (gSelBotId === bid) renderSkillsRef(body, detail);
+            } catch (e) {
+                body.innerHTML = `<div style="padding:10px 0;color:#fca5a5;">加载失败，请稍后重试</div>`;
+            }
+        }
+
+        function renderSkillsRef(body, detail) {
+            const abs = Array.isArray(detail.abilities) ? detail.abilities : [];
+            const order = ["signature", "passive", "sp1", "sp2", "sp3", "basic", "synergy"];
+            const sorted = abs.slice().sort((a, b) => {
+                const ia = order.indexOf(a.category);
+                const ib = order.indexOf(b.category);
+                return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+            });
+            if (!sorted.length) {
+                body.innerHTML = `<div style="padding:10px 0;color:var(--text-muted);">暂无技能条目</div>`;
+                return;
+            }
+            body.innerHTML = sorted.map(a => `
+                <div class="skill-ref-row">
+                    <div>
+                        <span class="skill-ref-cat">${esc(CAT_LABELS[a.category] || a.category || "")}</span>
+                        <strong>${esc(a.title_zh || a.title_en || "未命名")}</strong>
+                    </div>
+                    <div style="color:var(--text-sub);margin-top:3px;white-space:pre-wrap;">${esc(a.desc_zh || a.desc_en || "")}</div>
+                </div>
+            `).join("");
+        }
+
+        async function submitReportForm(ev) {
+            ev.preventDefault();
+            if (!gSelBotId || !gCharMap[gSelBotId]) return;
+            const issue = (document.getElementById("inpIssue").value || "").trim();
+            const expected = (document.getElementById("inpExpected").value || "").trim();
+            const reporter = (document.getElementById("inpReporter").value || "").trim();
+            if (!issue) {
+                showToast("请填写“目前的问题”");
+                return;
+            }
+
+            if (reporter) localStorage.setItem(LS_REPORTER_KEY, reporter);
+
+            const btn = document.getElementById("btnSubmitReport");
+            btn.disabled = true;
+            btn.textContent = "正在提交…";
+            try {
+                const b = gCharMap[gSelBotId];
+                const ts = nowStr();
+                const obj = {
+                    id: makeId(),
+                    bot_id: b.bot_id,
+                    bot_name_zh: b.name_zh || b.name_en || b.bot_id,
+                    bot_name_en: b.name_en || "",
+                    bot_class: b.class || "",
+                    issue,
+                    expected,
+                    reporter,
+                    status: "open",
+                    admin_note: "",
+                    votes: 1,
+                    created_at: ts,
+                    updated_at: ts
+                };
+                await putReport(obj);
+                gReports.unshift(obj);
+                gVotedIds.add(obj.id);
+                localStorage.setItem(LS_VOTED_KEY, JSON.stringify([...gVotedIds]));
+
+                document.getElementById("inpIssue").value = "";
+                document.getElementById("inpExpected").value = "";
+                updateTabCounts();
+                renderClassGrid();
+                renderBoard();
+
+                document.getElementById("successSubText").textContent = `已记录「${obj.bot_name_zh}」的新问题，感谢你的测试反馈！`;
+                goWizardStep(4);
+            } catch (err) {
+                console.error(err);
+                showToast("提交失败：" + (err.message || "请重试"), 3200);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "提交反馈";
+            }
+        }
+
+        function continueSameBot() {
+            goWizardStep(3);
+        }
+
+        function cancelReportForm() {
+            document.getElementById("inpIssue").value = "";
+            document.getElementById("inpExpected").value = "";
+            goWizardStep(1);
+            showToast("已取消填写");
+        }
+
+        // ============================================================
+        // +1 Vote (avoid duplicate reports)
+        // ============================================================
+        async function voteReport(id) {
+            if (gVotedIds.has(id)) {
+                showToast("你已经 +1 过了");
+                return;
+            }
+            try {
+                const res = await redisCmd(["HGET", KV.bugHashKey, id], false);
+                if (!res || !res.result) {
+                    showToast("该条记录已被删除");
+                    return;
+                }
+                const obj = JSON.parse(res.result);
+                obj.votes = (Number(obj.votes) || 1) + 1;
+                obj.updated_at = nowStr();
+                await putReport(obj);
+
+                const idx = gReports.findIndex(r => r.id === id);
+                if (idx >= 0) gReports[idx] = obj;
+                gVotedIds.add(id);
+                localStorage.setItem(LS_VOTED_KEY, JSON.stringify([...gVotedIds]));
+
+                if (gSelBotId) renderStep3();
+                renderBoard();
+                showToast("已 +1，感谢确认！");
+            } catch (err) {
+                console.error(err);
+                showToast("操作失败，请稍后重试");
+            }
+        }
+
+        // ============================================================
+        // Summary Board & Filtering
+        // ============================================================
+        function getFilteredReports() {
+            const cls = document.getElementById("fltClass").value;
+            const bot = document.getElementById("fltBot").value;
+            const st = document.getElementById("fltStatus").value;
+            const sort = document.getElementById("fltSort").value;
+            const q = (document.getElementById("fltSearch").value || "").trim().toLowerCase();
+
+            let list = gReports.filter(r => {
+                if (cls && r.bot_class !== cls) return false;
+                if (bot && r.bot_id !== bot) return false;
+                if (st === "__unresolved__" && !isUnresolved(r.status)) return false;
+                if (st && st !== "__unresolved__" && r.status !== st) return false;
+                if (q) {
+                    const hay = `${r.bot_name_zh || ""} ${r.bot_name_en || ""} ${r.issue || ""} ${r.expected || ""} ${r.admin_note || ""} ${r.reporter || ""}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            if (sort === "votes") {
+                list.sort((a, b) => (Number(b.votes) || 1) - (Number(a.votes) || 1) || (b.created_at || "").localeCompare(a.created_at || ""));
+            } else {
+                list.sort((a, b) => (b.created_at || "").localeCompare(a.created_at || ""));
+            }
+            return list;
+        }
+
+        function renderStatsBar() {
+            const cnt = code => gReports.filter(r => r.status === code).length;
+            const unresolved = gReports.filter(r => isUnresolved(r.status)).length;
+            const curSt = document.getElementById("fltStatus").value;
+            const cards = [
+                { key: "", label: "全部", num: gReports.length, color: "#f1f5f9" },
+                { key: "__unresolved__", label: "未解决", num: unresolved, color: "#fcd34d" },
+                { key: "open", label: "待处理", num: cnt("open"), color: "#fbbf24" },
+                { key: "fixing", label: "修复中", num: cnt("fixing"), color: "#7dd3fc" },
+                { key: "fixed_unverified", label: "待复测", num: cnt("fixed_unverified"), color: "#d8b4fe" },
+                { key: "done", label: "已解决", num: cnt("done"), color: "#86efac" }
+            ];
+            document.getElementById("statsBar").innerHTML = cards.map(c => `
+                <div class="stat-card ${curSt === c.key ? "active" : ""}" onclick="quickFilterStatus('${c.key}')">
+                    <div class="stat-num" style="color:${c.color};">${c.num}</div>
+                    <div class="stat-label">${c.label}</div>
+                </div>
+            `).join("");
+        }
+
+        function quickFilterStatus(key) {
+            document.getElementById("fltStatus").value = key;
+            renderBoard();
+        }
+
+        function renderBoard() {
+            renderStatsBar();
+            const list = getFilteredReports();
+            const tbody = document.getElementById("boardTableBody");
+            const mCards = document.getElementById("boardMobileCards");
+            const empty = document.getElementById("boardEmptyState");
+            document.getElementById("thAdminCol").style.display = gIsAdmin ? "" : "none";
+
+            if (!list.length) {
+                tbody.innerHTML = "";
+                mCards.innerHTML = "";
+                empty.style.display = "block";
+                return;
+            }
+            empty.style.display = "none";
+
+            // Desktop table
+            tbody.innerHTML = list.map(r => {
+                const voted = gVotedIds.has(r.id);
+                const statusCell = gIsAdmin
+                    ? `<select class="status-select" onchange="adminChangeStatus('${esc(r.id)}', this.value)">
+                        ${STATUS_DEFS.map(s => `<option value="${s.code}" ${r.status === s.code ? "selected" : ""}>${s.label}</option>`).join("")}
+                       </select>`
+                    : renderStatusBadge(r.status);
+                const actionCell = gIsAdmin
+                    ? `<td>
+                        <div class="row-actions" style="margin-top:0;">
+                            <button type="button" class="btn-mini" onclick="openEditorModal('${esc(r.id)}')">编辑</button>
+                            <button type="button" class="btn-mini del" onclick="adminDeleteReport('${esc(r.id)}')">删除</button>
+                        </div>
+                       </td>`
+                    : "";
+                return `
+                    <tr>
+                        <td>
+                            <div class="tbl-bot">
+                                <img src="${esc(getPortraitUrl(r.bot_id))}" alt="" onerror="this.style.visibility='hidden'">
+                                <div>
+                                    <div style="font-weight:700;">${esc(r.bot_name_zh || r.bot_id)}</div>
+                                    <div style="margin-top:2px;">${renderClassChip(r.bot_class)}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><div class="cell-wrap">${esc(r.issue)}</div></td>
+                        <td><div class="cell-wrap" style="color:${r.expected ? "#93c5fd" : "var(--text-muted)"};">${r.expected ? esc(r.expected) : "—"}</div></td>
+                        <td>${statusCell}</td>
+                        <td><div class="cell-wrap" style="color:${r.admin_note ? "#86efac" : "var(--text-muted)"};">${r.admin_note ? esc(r.admin_note) : "—"}</div></td>
+                        <td>
+                            <button type="button" class="btn-vote ${voted ? "voted" : ""}" onclick="voteReport('${esc(r.id)}')">+1 (${r.votes || 1})</button>
+                        </td>
+                        <td class="cell-muted">
+                            <div>${esc(r.reporter || "匿名")}</div>
+                            <div>${esc(shortTime(r.created_at))}</div>
+                        </td>
+                        ${actionCell}
+                    </tr>
+                `;
+            }).join("");
+
+            // Mobile cards
+            mCards.innerHTML = list.map(r => {
+                const voted = gVotedIds.has(r.id);
+                const statusEl = gIsAdmin
+                    ? `<select class="status-select" onchange="adminChangeStatus('${esc(r.id)}', this.value)">
+                        ${STATUS_DEFS.map(s => `<option value="${s.code}" ${r.status === s.code ? "selected" : ""}>${s.label}</option>`).join("")}
+                       </select>`
+                    : renderStatusBadge(r.status);
+                return `
+                    <div class="m-card">
+                        <div class="m-card-head">
+                            <div class="m-card-bot">
+                                <img src="${esc(getPortraitUrl(r.bot_id))}" alt="" onerror="this.style.visibility='hidden'">
+                                <div>
+                                    <div style="font-weight:700;font-size:14px;">${esc(r.bot_name_zh || r.bot_id)}</div>
+                                    <div>${renderClassChip(r.bot_class)}</div>
+                                </div>
+                            </div>
+                            ${statusEl}
+                        </div>
+                        <div class="bug-text">${esc(r.issue)}</div>
+                        ${r.expected ? `<div class="bug-expected">期望：${esc(r.expected)}</div>` : ""}
+                        ${r.admin_note ? `<div class="bug-note">回复：${esc(r.admin_note)}</div>` : ""}
+                        <div class="bug-meta-row">
+                            <span>${esc(r.reporter || "匿名")} · ${esc(shortTime(r.created_at))}</span>
+                            <button type="button" class="btn-vote ${voted ? "voted" : ""}" onclick="voteReport('${esc(r.id)}')">${voted ? "✓ 已+1" : "+1"} (${r.votes || 1})</button>
+                        </div>
+                        ${gIsAdmin ? `
+                        <div class="row-actions">
+                            <button type="button" class="btn-mini" onclick="openEditorModal('${esc(r.id)}')">编辑 / 备注</button>
+                            <button type="button" class="btn-mini del" onclick="adminDeleteReport('${esc(r.id)}')">删除</button>
+                        </div>` : ""}
+                    </div>
+                `;
+            }).join("");
+        }
+
+        async function refreshReports() {
+            try {
+                gReports = await fetchAllReports();
+                updateTabCounts();
+                renderClassGrid();
+                if (gSelBotId) renderStep3();
+                renderBoard();
+                showToast("已刷新最新反馈");
+            } catch (err) {
+                showToast("刷新失败，请稍后重试");
+            }
+        }
+
+        // ============================================================
+        // Admin Auth & Editing
+        // ============================================================
+        function updateAdminUI() {
+            const btn = document.getElementById("btnAdminToggle");
+            const bar = document.getElementById("adminBar");
+            const dd = document.getElementById("adminDropdown");
+            if (gIsAdmin) {
+                btn.classList.add("unlocked");
+                btn.textContent = "🔓 管理中 ▾";
+                bar.classList.add("active");
+            } else {
+                btn.classList.remove("unlocked");
+                btn.textContent = "🔒 管理解锁";
+                bar.classList.remove("active");
+                if (dd) dd.classList.remove("open");
+            }
+            updateNotifyUI();
+            syncPollingState();
+        }
+
+        function handleAdminButtonClick(ev) {
+            if (ev) ev.stopPropagation();
+            if (gIsAdmin) {
+                const dd = document.getElementById("adminDropdown");
+                if (dd) dd.classList.toggle("open");
+                return;
+            }
+            document.getElementById("inpAdminPw").value = "";
+            document.getElementById("pwError").style.display = "none";
+            document.getElementById("pwModal").classList.add("active");
+            setTimeout(() => document.getElementById("inpAdminPw").focus(), 60);
+        }
+
+        function adminMenuGoBoard() {
+            const dd = document.getElementById("adminDropdown");
+            if (dd) dd.classList.remove("open");
+            switchView("board");
+        }
+
+        function adminMenuToggleNotify() {
+            const dd = document.getElementById("adminDropdown");
+            if (dd) dd.classList.remove("open");
+            togglePollNotify();
+        }
+
+        function adminMenuLogout() {
+            const dd = document.getElementById("adminDropdown");
+            if (dd) dd.classList.remove("open");
+            lockAdmin();
+        }
+
+        document.addEventListener("click", (ev) => {
+            const wrap = document.getElementById("adminMenuWrap");
+            const dd = document.getElementById("adminDropdown");
+            if (dd && wrap && !wrap.contains(ev.target)) {
+                dd.classList.remove("open");
+            }
+        });
+
+        window.addEventListener("focus", () => {
+            if (gUnreadCount > 0) {
+                gUnreadCount = 0;
+                document.title = BASE_TITLE;
+            }
+        });
+
+        function updateNotifyUI() {
+            const btn = document.getElementById("btnNotifyToggle");
+            const mBtn = document.getElementById("btnMenuNotify");
+            if (btn) btn.textContent = gNotifyEnabled ? "🔔 30分钟提醒: 开" : "🔔 30分钟提醒: 关";
+            if (mBtn) mBtn.textContent = gNotifyEnabled ? "🔕 关闭30分钟提醒" : "🔔 开启30分钟提醒";
+        }
+
+        async function togglePollNotify() {
+            gNotifyEnabled = !gNotifyEnabled;
+            localStorage.setItem("tftf_bug_notify_enabled", gNotifyEnabled ? "1" : "0");
+            if (gNotifyEnabled && "Notification" in window && Notification.permission === "default") {
+                try {
+                    await Notification.requestPermission();
+                } catch (e) {}
+            }
+            updateNotifyUI();
+            syncPollingState();
+            showToast(gNotifyEnabled ? "已开启每 30 分钟自动检测新反馈" : "已关闭自动检测提醒");
+        }
+
+        function testNotifyChime() {
+            playNotifyChime();
+            if ("Notification" in window && Notification.permission === "granted") {
+                new Notification("TFTF 技能反馈提醒测试", { body: "有新反馈时将以此弹窗 + 提示音提醒你。" });
+            } else {
+                showToast("已播放提示音（如未弹窗请允许浏览器通知权限）");
+            }
+        }
+
+        function playNotifyChime() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(660, ctx.currentTime);
+                osc.frequency.setValueAtTime(880, ctx.currentTime + 0.12);
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.36);
+            } catch (e) {}
+        }
+
+        function syncPollingState() {
+            if (gPollTimer) {
+                clearInterval(gPollTimer);
+                gPollTimer = null;
+            }
+            if (gIsAdmin && gNotifyEnabled) {
+                gPollTimer = setInterval(pollForNewReports, POLL_INTERVAL_MS);
+            }
+        }
+
+        async function pollForNewReports() {
+            if (!gIsAdmin || !gNotifyEnabled) return;
+            try {
+                const latest = await fetchAllReports();
+                const newItems = latest.filter(r => !gKnownBugIds.has(r.id));
+                gReports = latest;
+                latest.forEach(r => gKnownBugIds.add(r.id));
+                updateTabCounts();
+                renderClassGrid();
+                if (gSelBotId) renderStep3();
+                renderBoard();
+
+                if (newItems.length > 0) {
+                    gUnreadCount += newItems.length;
+                    document.title = `(${gUnreadCount} 条新反馈) ${BASE_TITLE}`;
+                    playNotifyChime();
+                    const first = newItems[0];
+                    const msg = newItems.length === 1
+                        ? `【${first.bot_name_zh || first.bot_id}】${(first.issue || "").slice(0, 48)}`
+                        : `收到 ${newItems.length} 条新反馈，最新：${first.bot_name_zh || first.bot_id}`;
+                    showToast("🔔 " + msg, 4000);
+                    if ("Notification" in window && Notification.permission === "granted") {
+                        const n = new Notification("TFTF 收到新技能反馈", { body: msg });
+                        n.onclick = () => {
+                            window.focus();
+                            switchView("board");
+                            n.close();
+                        };
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function closePwModal() {
+            document.getElementById("pwModal").classList.remove("active");
+        }
+
+        function submitAdminPassword(ev) {
+            ev.preventDefault();
+            const val = document.getElementById("inpAdminPw").value || "";
+            if (val === ADMIN_PASS) {
+                gIsAdmin = true;
+                sessionStorage.setItem(SS_ADMIN_KEY, "1");
+                closePwModal();
+                updateAdminUI();
+                renderBoard();
+                switchView("board");
+                showToast("✓ 已解锁管理编辑权限");
+            } else {
+                document.getElementById("pwError").style.display = "block";
+            }
+        }
+
+        function lockAdmin() {
+            gIsAdmin = false;
+            sessionStorage.removeItem(SS_ADMIN_KEY);
+            updateAdminUI();
+            renderBoard();
+            showToast("已切换回只读模式");
+        }
+
+        async function adminChangeStatus(id, newStatus) {
+            if (!gIsAdmin) return;
+            const item = gReports.find(r => r.id === id);
+            if (!item) return;
+            const prev = item.status;
+            item.status = newStatus;
+            item.updated_at = nowStr();
+            try {
+                await putReport(item);
+                renderClassGrid();
+                if (gSelBotId) renderStep3();
+                renderBoard();
+                showToast("状态已更新为：" + ((STATUS_MAP[newStatus] && STATUS_MAP[newStatus].label) || newStatus));
+            } catch (err) {
+                item.status = prev;
+                renderBoard();
+                showToast("状态保存失败，请重试");
+            }
+        }
+
+        async function adminDeleteReport(id) {
+            if (!gIsAdmin) return;
+            const item = gReports.find(r => r.id === id);
+            if (!item) return;
+            if (!confirm(`确定删除「${item.bot_name_zh || item.bot_id}」的这条反馈吗？\n\n${item.issue.slice(0, 60)}`)) return;
+            try {
+                await removeReport(id);
+                gReports = gReports.filter(r => r.id !== id);
+                updateTabCounts();
+                renderClassGrid();
+                if (gSelBotId) renderStep3();
+                renderBoard();
+                showToast("已删除");
+            } catch (err) {
+                showToast("删除失败，请重试");
+            }
+        }
+
+        function openEditorModal(id) {
+            if (!gIsAdmin) return;
+            const isEdit = Boolean(id);
+            document.getElementById("editorModalTitle").textContent = isEdit ? "编辑反馈 / 添加备注" : "直接新增问题记录";
+            document.getElementById("btnSaveAndContinue").style.display = isEdit ? "none" : "inline-flex";
+            document.getElementById("edId").value = id || "";
+            if (isEdit) {
+                const item = gReports.find(r => r.id === id);
+                if (!item) return;
+                document.getElementById("edBotId").value = item.bot_id || "";
+                document.getElementById("edIssue").value = item.issue || "";
+                document.getElementById("edExpected").value = item.expected || "";
+                document.getElementById("edStatus").value = item.status || "open";
+                document.getElementById("edNote").value = item.admin_note || "";
+                document.getElementById("edReporter").value = item.reporter || "";
+            } else {
+                document.getElementById("edBotId").value = document.getElementById("fltBot").value || "";
+                document.getElementById("edIssue").value = "";
+                document.getElementById("edExpected").value = "";
+                document.getElementById("edStatus").value = "open";
+                document.getElementById("edNote").value = "";
+                document.getElementById("edReporter").value = "管理员";
+            }
+            document.getElementById("editorModal").classList.add("active");
+        }
+
+        function closeEditorModal() {
+            document.getElementById("editorModal").classList.remove("active");
+        }
+
+        async function saveEditorModal(ev, keepOpenSameBot = false) {
+            if (ev) ev.preventDefault();
+            if (!gIsAdmin) return;
+            const id = document.getElementById("edId").value;
+            const botId = document.getElementById("edBotId").value;
+            const issue = (document.getElementById("edIssue").value || "").trim();
+            const expected = (document.getElementById("edExpected").value || "").trim();
+            const status = document.getElementById("edStatus").value || "open";
+            const admin_note = (document.getElementById("edNote").value || "").trim();
+            const reporter = (document.getElementById("edReporter").value || "").trim() || "管理员";
+            if (!botId || !issue) {
+                showToast("请选择角色并填写问题");
+                return;
+            }
+            const b = gCharMap[botId] || { bot_id: botId, name_zh: botId, name_en: "", class: "" };
+            const ts = nowStr();
+            const btn = document.getElementById("btnSaveEditor");
+            const btnCont = document.getElementById("btnSaveAndContinue");
+            btn.disabled = true;
+            if (btnCont) btnCont.disabled = true;
+            try {
+                if (id) {
+                    const existing = gReports.find(r => r.id === id);
+                    const updated = Object.assign({}, existing || { id, votes: 1, created_at: ts }, {
+                        bot_id: b.bot_id,
+                        bot_name_zh: b.name_zh || b.name_en || b.bot_id,
+                        bot_name_en: b.name_en || "",
+                        bot_class: b.class || "",
+                        issue,
+                        expected,
+                        status,
+                        admin_note,
+                        reporter,
+                        updated_at: ts
+                    });
+                    await putReport(updated);
+                    const idx = gReports.findIndex(r => r.id === id);
+                    if (idx >= 0) gReports[idx] = updated;
+                    showToast("已保存修改");
+                    closeEditorModal();
+                } else {
+                    const created = {
+                        id: makeId(),
+                        bot_id: b.bot_id,
+                        bot_name_zh: b.name_zh || b.name_en || b.bot_id,
+                        bot_name_en: b.name_en || "",
+                        bot_class: b.class || "",
+                        issue,
+                        expected,
+                        status,
+                        admin_note,
+                        reporter,
+                        votes: 1,
+                        created_at: ts,
+                        updated_at: ts
+                    };
+                    await putReport(created);
+                    gReports.unshift(created);
+                    if (gKnownBugIds) gKnownBugIds.add(created.id);
+                    if (keepOpenSameBot) {
+                        document.getElementById("edIssue").value = "";
+                        document.getElementById("edExpected").value = "";
+                        document.getElementById("edNote").value = "";
+                        document.getElementById("edStatus").value = "open";
+                        setTimeout(() => document.getElementById("edIssue").focus(), 40);
+                        showToast(`已保存「${created.bot_name_zh}」，可继续录入下一条`);
+                    } else {
+                        showToast("已新增记录");
+                        closeEditorModal();
+                    }
+                }
+                updateTabCounts();
+                renderClassGrid();
+                if (gSelBotId) renderStep3();
+                renderBoard();
+            } catch (err) {
+                console.error(err);
+                showToast("保存失败，请重试");
+            } finally {
+                btn.disabled = false;
+                if (btnCont) btnCont.disabled = false;
+            }
+        }
+
+        // ============================================================
+        // Export Helpers (Admin)
+        // ============================================================
+        async function exportUnresolvedMarkdown() {
+            const list = gReports.filter(r => isUnresolved(r.status));
+            if (!list.length) {
+                showToast("当前没有未解决的问题");
+                return;
+            }
+            const lines = ["# 未解决角色技能问题清单", ""];
+            list.forEach((r, i) => {
+                const cls = (CLASS_MAP[r.bot_class] && CLASS_MAP[r.bot_class].name) || r.bot_class || "";
+                const st = (STATUS_MAP[r.status] && STATUS_MAP[r.status].label) || r.status;
+                lines.push(`${i + 1}. **[${cls}] ${r.bot_name_zh}**（${st} | +${r.votes || 1}）：${r.issue.replace(/\n/g, " ")}`);
+                if (r.expected) lines.push(`   - 期望：${r.expected.replace(/\n/g, " ")}`);
+                if (r.admin_note) lines.push(`   - 备注：${r.admin_note.replace(/\n/g, " ")}`);
+            });
+            const text = lines.join("\n");
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast(`已复制 ${list.length} 条未解决问题 (Markdown)`);
+            } catch (e) {
+                prompt("请手动复制以下 Markdown：", text);
+            }
+        }
+
+        function exportCsv() {
+            if (!gReports.length) {
+                showToast("暂无数据可导出");
+                return;
+            }
+            const csvCell = v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+            const header = ["编号", "职业", "角色", "目前的问题", "希望的效果", "状态", "处理备注", "+1数", "汇报人", "提交时间"];
+            const rows = gReports.map(r => [
+                r.id,
+                (CLASS_MAP[r.bot_class] && CLASS_MAP[r.bot_class].name) || r.bot_class,
+                r.bot_name_zh || r.bot_id,
+                r.issue,
+                r.expected,
+                (STATUS_MAP[r.status] && STATUS_MAP[r.status].label) || r.status,
+                r.admin_note,
+                r.votes || 1,
+                r.reporter,
+                r.created_at
+            ].map(csvCell).join(","));
+            const csv = "\uFEFF" + [header.map(csvCell).join(","), ...rows].join("\n");
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `TFTF_Bug_Reports_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("已导出 CSV");
+        }
+
+        initApp();
+    </script>
+</body>
+</html>

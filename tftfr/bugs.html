@@ -616,6 +616,7 @@
         .st-done { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); }
         .st-duplicate { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
         .st-wontfix { background: rgba(100, 116, 139, 0.18); color: #94a3b8; border: 1px solid rgba(100, 116, 139, 0.35); }
+        .st-not_a_bug { background: rgba(14, 165, 233, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.38); }
 
         .existing-bug-item {
             background: rgba(7, 11, 20, 0.72);
@@ -1447,6 +1448,7 @@
             { code: "fixed_unverified", label: "已修复·待复测", unresolved: true },
             { code: "done", label: "已解决", unresolved: false },
             { code: "duplicate", label: "重复反馈", unresolved: false },
+            { code: "not_a_bug", label: "非 Bug", unresolved: false },
             { code: "wontfix", label: "暂不处理", unresolved: false }
         ];
 

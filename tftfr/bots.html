@@ -5318,8 +5318,7 @@
                 const b = bots[bId];
                 const abs = (b && Array.isArray(b.abilities)) ? b.abilities : [];
                 abs.forEach(a => {
-                    if (!a || a.category === 'synergy') return;
-                    if (a.status !== 'implemented' && a.status !== 'partial') return;
+                    if (!a || a.category === 'synergy' || a.category === 'basic') return;
                     varTotal++;
                     if (a.var_meta && a.var_meta.audited) varAudited++;
                 });
@@ -5896,7 +5895,7 @@
                     if (gActiveVarAuditFilter !== 'all') {
                         const botData = (gAllBotsData && gAllBotsData[bot.bot_id]) ? gAllBotsData[bot.bot_id] : null;
                         const abs = (botData && Array.isArray(botData.abilities)) ? botData.abilities : [];
-                        const targetAbs = abs.filter(a => a && a.category !== 'synergy' && (a.status === 'implemented' || a.status === 'partial'));
+                        const targetAbs = abs.filter(a => a && a.category !== 'synergy' && a.category !== 'basic');
                         if (targetAbs.length === 0) return false;
                         const allAudited = targetAbs.every(a => a.var_meta && a.var_meta.audited);
                         if (gActiveVarAuditFilter === 'pending' && allAudited) return false;
@@ -6906,7 +6905,7 @@
         function refreshAbilityVarAuditDom(aid) {
             if (!gCurBotDetail || !gCurBotDetail.abilities) return;
             const ab = gCurBotDetail.abilities.find(a => String(a.id) === String(aid));
-            if (!ab || ab.category === 'synergy') return;
+            if (!ab || ab.category === 'synergy' || ab.category === 'basic') return;
             const box = document.getElementById(`var_audit_box_${aid}`);
             const prev = document.getElementById(`var_preview_${aid}`);
             const ctrls = document.getElementById(`var_ctrls_${aid}`);
@@ -7078,7 +7077,7 @@
                     <textarea class="ability-desc-textarea desc-ta-zh" id="desc_zh_${ab.id}" data-orig-val="${escapeHtml(ab.desc_zh || '')}" onfocus="this.dataset.origVal = this.value" oninput="updateDraftFromInput(${ab.id})" onblur="handleAbilityInputBlur(this, ${ab.id})" placeholder="${(ab.category && ab.category.startsWith('sp')) ? '特殊技效果机制描述 (如: 100%几率施放震击，在4秒内造成...)...' : '中文机制与效果描述...'}">${escapeHtml(ab.desc_zh || '')}</textarea>
                     <textarea class="ability-desc-textarea desc-ta-en" id="desc_en_${ab.id}" data-orig-val="${escapeHtml(ab.desc_en || '')}" onfocus="this.dataset.origVal = this.value" oninput="updateDraftFromInput(${ab.id})" onblur="handleAbilityInputBlur(this, ${ab.id})" placeholder="${(ab.category && ab.category.startsWith('sp')) ? 'Special attack effect description...' : 'English mechanics & effect description...'}" style="display: none;">${escapeHtml(ab.desc_en || '')}</textarea>
                 </div>
-                ${ab.category !== 'synergy' ? `
+                ${(ab.category !== 'synergy' && ab.category !== 'basic') ? `
                 <div class="var-audit-box ${(ab.var_meta && ab.var_meta.audited) ? 'is-audited' : ''}" id="var_audit_box_${ab.id}">
                     <div class="var-audit-header">
                         <span class="var-audit-title">
@@ -9631,7 +9630,7 @@
                 gOverviewData.characters.forEach(c => {
                     const full = (gAllBotsData && gAllBotsData[c.bot_id]) ? gAllBotsData[c.bot_id] : null;
                     const abs = (full && Array.isArray(full.abilities)) ? full.abilities : [];
-                    const nonSyn = abs.filter(a => a && a.category !== 'synergy' && (a.status === 'implemented' || a.status === 'partial'));
+                    const nonSyn = abs.filter(a => a && a.category !== 'synergy' && a.category !== 'basic');
                     if (!nonSyn.length) return;
                     out.bots[c.bot_id] = {
                         name_zh: c.name_zh || '',

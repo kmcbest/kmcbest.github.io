@@ -6857,9 +6857,13 @@
             toks.forEach((tok, idx) => {
                 if (tok.start > pos) out += escapeHtml(text.slice(pos, tok.start));
                 const minBadge = (tok.kind !== 'const' && tok.min !== '') ? ` (${escapeHtml(tok.min)}→${escapeHtml(tok.num)})` : '';
-                const cls = tok.kind === 'sig' ? 'kind-sig' : (tok.kind === 'rank' ? 'kind-rank' : 'kind-const');
-                const titleTip = tok.kind === 'const' ? '常量(白字) — 点击切为升阶变量' : (tok.kind === 'rank' ? '升阶变量(黄字) — 点击切为觉醒变量' : '觉醒变量(金字) — 点击切为常量');
-                out += `<span class="var-tok ${cls}" onclick="cycleAbilityVarToken('${ab.id}', ${idx})" title="${titleTip}">${escapeHtml(tok.raw)}${minBadge}</span>`;
+                const isSig = ab.category === 'signature';
+                const varKind = isSig ? 'sig' : 'rank';
+                const varCls = tok.kind === 'const' ? 'kind-const' : (isSig ? 'kind-sig' : 'kind-rank');
+                const titleTip = tok.kind === 'const'
+                    ? (isSig ? '常量(白字) — 点击切为觉醒变量(金字)' : '常量(白字) — 点击切为升阶变量(黄字)')
+                    : (isSig ? '觉醒变量(金字) — 点击切为常量(白字)' : '升阶变量(黄字) — 点击切为常量(白字)');
+                out += `<span class="var-tok ${varCls}" onclick="cycleAbilityVarToken('${ab.id}', ${idx})" title="${titleTip}">${escapeHtml(tok.raw)}${minBadge}</span>`;
                 pos = tok.end;
             });
             if (pos < text.length) out += escapeHtml(text.slice(pos));
@@ -6869,6 +6873,8 @@
         function renderAbilityTokenControlsHtml(ab) {
             const toks = getEffectiveAbilityTokens(ab);
             if (!toks.length) return '';
+            const isSig = ab.category === 'signature';
+            const varKind = isSig ? 'sig' : 'rank';
             return toks.map((tok, idx) => {
                 const showMin = tok.kind !== 'const';
                 let curveBadge = '';
@@ -6876,19 +6882,21 @@
                 if (showMin && tok.curve && typeof tok.curve === 'object') {
                     const ks = Object.keys(tok.curve).sort((a, b) => Number(a) - Number(b));
                     if (ks.length >= 2) {
-                        const tipText = ks.map(k => (tok.kind === 'sig' ? 'Lv' : 'R') + k + ':' + tok.curve[k] + (tok.unit || '')).join(' · ');
+                        const tipText = ks.map(k => (isSig ? 'Lv' : 'R') + k + ':' + tok.curve[k] + (tok.unit || '')).join(' · ');
                         const detId = `var_curve_det_${ab.id}_${idx}`;
                         curveBadge = `<button type="button" class="var-en-hint-badge" onclick="var el=document.getElementById('${detId}'); if(el) el.classList.toggle('open');" title="点击展开/收起各阶明细">${escapeHtml('📈 Fandom ' + ks.length + '档 (' + tok.curve[ks[0]] + '→' + tok.curve[ks[ks.length - 1]] + ')')}</button>`;
                         curveDetail = `<div class="var-curve-detail" id="${detId}">${escapeHtml((tok.curve_col ? '[' + tok.curve_col + '] ' : '') + tipText)}</div>`;
                     }
                 }
+                const varBtnHtml = isSig
+                    ? `<button type="button" class="${tok.kind !== 'const' ? 'sel-sig' : ''}" onclick="setAbilityVarTokenKind('${ab.id}', ${idx}, 'sig')">金·觉醒</button>`
+                    : `<button type="button" class="${tok.kind !== 'const' ? 'sel-rank' : ''}" onclick="setAbilityVarTokenKind('${ab.id}', ${idx}, 'rank')">黄·升阶</button>`;
                 return `
                     <div class="var-ctrl-row">
                         <span class="var-ctrl-raw">${escapeHtml(tok.raw)}</span>
                         <span class="var-seg">
                             <button type="button" class="${tok.kind === 'const' ? 'sel-const' : ''}" onclick="setAbilityVarTokenKind('${ab.id}', ${idx}, 'const')">白·常量</button>
-                            <button type="button" class="${tok.kind === 'rank' ? 'sel-rank' : ''}" onclick="setAbilityVarTokenKind('${ab.id}', ${idx}, 'rank')">黄·升阶</button>
-                            <button type="button" class="${tok.kind === 'sig' ? 'sel-sig' : ''}" onclick="setAbilityVarTokenKind('${ab.id}', ${idx}, 'sig')">金·觉醒</button>
+                            ${varBtnHtml}
                         </span>
                         <span class="var-min-box" style="display:${showMin ? 'inline-flex' : 'none'}">
                             <span>Min:</span>
@@ -6942,8 +6950,8 @@
             if (!ab) return;
             const toks = getEffectiveAbilityTokens(ab);
             if (!toks[idx]) return;
-            const order = ['const', 'rank', 'sig'];
-            const nextKind = order[(order.indexOf(toks[idx].kind) + 1) % order.length];
+            const varKind = ab.category === 'signature' ? 'sig' : 'rank';
+            const nextKind = toks[idx].kind === 'const' ? varKind : 'const';
             setAbilityVarTokenKind(aid, idx, nextKind);
         }
 

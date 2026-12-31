@@ -7121,23 +7121,31 @@
             try {
                 const zhInput = document.getElementById(`sp_name_zh_${spKey}`);
                 const enInput = document.getElementById(`sp_name_en_${spKey}`);
+                const descZhInput = document.getElementById(`sp_desc_zh_${spKey}`);
+                const descEnInput = document.getElementById(`sp_desc_en_${spKey}`);
                 const name_zh = zhInput ? zhInput.value.trim() : '';
                 const name_en = enInput ? enInput.value.trim() : '';
+                const desc_zh = descZhInput ? descZhInput.value.trim() : '';
+                const desc_en = descEnInput ? descEnInput.value.trim() : '';
                 const payload = {
                     [`${spKey}_name_zh`]: name_zh,
-                    [`${spKey}_name_en`]: name_en
+                    [`${spKey}_name_en`]: name_en,
+                    [`${spKey}_desc_zh`]: desc_zh,
+                    [`${spKey}_desc_en`]: desc_en
                 };
                 const ret = await saveCharacterData(gCurBotId, payload);
                 if (ret && (ret.ok || ret.success)) {
                     if (zhInput) zhInput.dataset.origVal = zhInput.value;
                     if (enInput) enInput.dataset.origVal = enInput.value;
+                    if (descZhInput) descZhInput.dataset.origVal = descZhInput.value;
+                    if (descEnInput) descEnInput.dataset.origVal = descEnInput.value;
                     if (gCurBotDetail) {
                         Object.assign(gCurBotDetail, payload);
                     }
                     if (isAutoSave) {
-                        showToast(`特殊技 ${spKey.toUpperCase()} 招式名称已自动保存！`);
+                        showToast(`特殊技 ${spKey.toUpperCase()} 招式信息已自动保存！`);
                     } else {
-                        showToast(`特殊技 ${spKey.toUpperCase()} 招式名称已保存！`);
+                        showToast(`特殊技 ${spKey.toUpperCase()} 招式信息已保存！`);
                     }
                 } else {
                     if (!isAutoSave) {
@@ -7309,6 +7317,8 @@
                         const spAbs = abilities.filter(a => a.category === sub.key);
                         const moveNameZh = (gCurBotDetail && gCurBotDetail[`${sub.key}_name_zh`]) || (spAbs.length > 0 ? spAbs[0].title_zh : '');
                         const moveNameEn = (gCurBotDetail && gCurBotDetail[`${sub.key}_name_en`]) || (spAbs.length > 0 ? spAbs[0].title_en : '');
+                        const moveDescZh = (gCurBotDetail && gCurBotDetail[`${sub.key}_desc_zh`]) || '';
+                        const moveDescEn = (gCurBotDetail && gCurBotDetail[`${sub.key}_desc_en`]) || '';
 
                         const subBlock = document.createElement('div');
                         subBlock.className = 'sp-subgroup';
@@ -7332,7 +7342,15 @@
                                 <span class="sp-move-label">招式官方名称:</span>
                                 <input type="text" class="ability-title-edit-input" id="sp_name_zh_${sub.key}" value="${escapeHtml(moveNameZh)}" data-orig-val="${escapeHtml(moveNameZh)}" onfocus="this.dataset.origVal = this.value" onblur="handleSpNameInputBlur(this, '${sub.key}')" placeholder="中文招式名 (如: 应急响应)...">
                                 <input type="text" class="ability-title-edit-input en" id="sp_name_en_${sub.key}" value="${escapeHtml(moveNameEn)}" data-orig-val="${escapeHtml(moveNameEn)}" onfocus="this.dataset.origVal = this.value" onblur="handleSpNameInputBlur(this, '${sub.key}')" placeholder="English Move Name (e.g. Emergency Response)...">
-                                <button class="btn-card-action save" onclick="saveSpMoveName('${sub.key}')">保存名称</button>
+                                <button class="btn-card-action save" onclick="saveSpMoveName('${sub.key}')">保存</button>
+                            </div>
+                            <div class="sp-move-name-bar" style="margin-top: 6px; flex-wrap: wrap; gap: 6px;">
+                                <span class="sp-move-label">风味描述(中):</span>
+                                <input type="text" class="ability-title-edit-input" style="flex: 1; min-width: 260px;" id="sp_desc_zh_${sub.key}" value="${escapeHtml(moveDescZh)}" data-orig-val="${escapeHtml(moveDescZh)}" onfocus="this.dataset.origVal = this.value" onblur="handleSpNameInputBlur(this, '${sub.key}')" placeholder="特殊技一句话风味描述（中文）...">
+                            </div>
+                            <div class="sp-move-name-bar" style="margin-top: 4px; flex-wrap: wrap; gap: 6px;">
+                                <span class="sp-move-label">风味描述(英):</span>
+                                <input type="text" class="ability-title-edit-input en" style="flex: 1; min-width: 260px;" id="sp_desc_en_${sub.key}" value="${escapeHtml(moveDescEn)}" data-orig-val="${escapeHtml(moveDescEn)}" onfocus="this.dataset.origVal = this.value" onblur="handleSpNameInputBlur(this, '${sub.key}')" placeholder="Special attack one-line flavor description (English)...">
                             </div>
                             <div class="sp-subgroup-cards" id="sp_cards_${sub.key}"></div>
                         `;
